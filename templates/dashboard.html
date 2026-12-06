@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EDIP | Development Intelligence Dashboard</title>
+
+<style>
+:root {
+    --navy: #061B2B;
+    --navy-light: #0B2A40;
+    --card: #103047;
+    --gold: #D9A441;
+    --gold-light: #F1C66E;
+    --cyan: #19C8E8;
+    --text: #FFFFFF;
+    --muted: #AFC4D1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    min-height: 85px;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #08243A;
+    border-bottom: 1px solid rgba(217,164,65,.4);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--gold-light);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.brand-text h2 {
+    color: white;
+    letter-spacing: 2px;
+    font-size: 23px;
+}
+
+.brand-text span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.header-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 13px;
+}
+
+.header-links a:hover {
+    color: var(--gold-light);
+}
+
+/* GENERAL */
+
+.page {
+    display: none;
+    padding: 55px 6%;
+    min-height: 75vh;
+}
+
+.page.active {
+    display: block;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.section-title {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+/* WELCOME */
+
+.welcome-content {
+    text-align: center;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 35px 0;
+}
+
+.welcome-content h1 {
+    font-size: 48px;
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+.welcome-content h1 span {
+    color: var(--gold-light);
+}
+
+.welcome-content p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 760px;
+    margin: 0 auto 30px;
+}
+
+.welcome-report {
+    width: 100%;
+    height: 520px;
+    border: 1px solid rgba(25,200,232,.4);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 30px 0;
+}
+
+.welcome-report iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(217,164,65,.25);
+}
+
+/* DOMAIN CARDS */
+
+.domain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.domain-card {
+    background: linear-gradient(145deg, #103047, #092438);
+    border: 1px solid #28536B;
+    border-radius: 17px;
+    padding: 35px 28px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.domain-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.domain-icon {
+    font-size: 48px;
+    margin-bottom: 23px;
+}
+
+.domain-card h2 {
+    color: var(--gold-light);
+    margin-bottom: 14px;
+    font-size: 25px;
+}
+
+.domain-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    min-height: 85px;
+}
+
+.domain-card button {
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: var(--gold);
+    border: none;
+    border-radius: 6px;
+    color: var(--navy);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* DOMAIN PAGES */
+
+.back-btn {
+    background: transparent;
+    border: 1px solid #547184;
+    padding: 10px 18px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+.back-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.report-card {
+    background: #0D2A40;
+    border: 1px solid #28536B;
+    padding: 23px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: .3s;
+}
+
+.report-card:hover {
+    border-color: var(--gold);
+    background: #123850;
+    transform: translateY(-3px);
+}
+
+.report-number {
+    min-width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: rgba(217,164,65,.13);
+    color: var(--gold-light);
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.report-card h3 {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.report-card span {
+    color: var(--cyan);
+    font-size: 12px;
+    display: block;
+    margin-top: 6px;
+}
+
+/* POWER BI VIEWER */
+
+.viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.viewer-container {
+    width: 100%;
+    height: 78vh;
+    min-height: 500px;
+    background: #0B2438;
+    border: 1px solid rgba(25,200,232,.4);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.viewer-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.viewer-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8FA9B9;
+    border-top: 1px solid #24516A;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .domain-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .welcome-content h1 {
+        font-size: 34px;
+    }
+
+    .welcome-report {
+        height: 350px;
+    }
+}
+
+@media(max-width: 500px) {
+    .page {
+        padding: 35px 5%;
+    }
+
+    .header-links a {
+        margin: 0 6px;
+        font-size: 11px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .viewer-container {
+        height: 60vh;
+        min-height: 350px;
+    }
+}
+/* PREMIUM NAVIGATION */
+
+.site-header {
+    width: 100%;
+    min-height: 88px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(6, 24, 39, 0.96);
+    border-bottom: 1px solid rgba(217,164,65,0.18);
+
+    position: relative;
+    z-index: 1000;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1.5px solid #D9A441;
+    border-radius: 13px;
+
+    color: #F1C66E;
+    font-size: 19px;
+    font-weight: 800;
+
+    background: rgba(217,164,65,0.07);
+}
+
+.brand-text h2 {
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.brand-text span {
+    display: block;
+    margin-top: 4px;
+
+    color: #91A9B9;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+/* NAVIGATION */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px;
+
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+}
+
+.nav-link {
+    position: relative;
+
+    padding: 12px 19px;
+
+    color: #A9BDCA;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #FFFFFF;
+    background: rgba(255,255,255,0.07);
+}
+
+.nav-link.active {
+    color: #F1C66E;
+    background: rgba(217,164,65,0.12);
+}
+
+/* DASHBOARD BUTTON */
+
+.dashboard-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-left: 5px;
+
+    color: #061827;
+    background: #D9A441;
+    font-weight: 800;
+}
+
+.dashboard-link:hover {
+    color: #061827;
+    background: #F1C66E;
+    transform: translateY(-2px);
+}
+
+.nav-arrow {
+    font-size: 16px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .site-header {
+        padding: 15px 4%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .main-navigation {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+}
+
+@media(max-width: 480px) {
+
+    .brand-text span {
+        font-size: 8px;
+    }
+
+    .main-navigation {
+        gap: 3px;
+    }
+
+    .nav-link {
+        padding: 9px 8px;
+        font-size: 10px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="/" class="brand">
+        <div class="brand-icon">ED</div>
+
+        <div class="brand-text">
+            <h2>EDIP</h2>
+            <span>EGYPT DEVELOPMENT INTELLIGENCE</span>
+        </div>
+    </a>
+
+    <nav class="main-navigation">
+
+        <a href="/" class="nav-link active">
+            Home
+        </a>
+
+        <a href="/project-presentation" class="nav-link">
+            Presentation
+        </a>
+        <a href="/national-infographic" class="nav-link">
+             National Overview
+        </a>
+        <a href="/dashboard" class="nav-link dashboard-link">
+            <span>Explore Dashboard</span>
+            <span class="nav-arrow">↗</span>
+        </a>
+              </a>
+        <a href="/ai" class="nav-link">
+         AI Intelligence
+        </a>
+    </nav>
+
+</header>
+
+<!-- WELCOME PAGE -->
+
+<section id="welcomePage" class="page active">
+
+    <div class="welcome-content">
+
+        <span class="eyebrow">EGYPT DEVELOPMENT INTELLIGENCE</span>
+
+        <h1>
+            Welcome to <span>EDIP Dashboard</span>
+        </h1>
+
+        <p>
+            Explore Egypt's development journey through an integrated,
+            data-driven analysis of Economy, Environment, and Social
+            Development.
+        </p>
+
+        <div class="welcome-report">
+            <iframe
+                id="welcomeFrame"
+                title="EDIP Welcome"
+                allowFullScreen="true">
+            </iframe>
+        </div>
+
+        <button class="primary-btn" onclick="showDomains()">
+            Explore Development Dashboard →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- DOMAINS PAGE -->
+
+<section id="domainsPage" class="page">
+
+    <span class="eyebrow">NATIONAL DEVELOPMENT INTELLIGENCE</span>
+
+    <h1 class="section-title">Explore Development Domains</h1>
+
+    <p class="section-description">
+        Select a development domain to explore its indicators,
+        performance, trends, and analytical insights.
+    </p>
+
+    <div class="domain-grid">
+
+        <div class="domain-card" onclick="showDomain('economy')">
+
+            <div class="domain-icon">📊</div>
+
+            <h2>Economy</h2>
+
+            <p>
+                Explore economic performance, inflation,
+                trade, economic recovery, and labor market indicators.
+            </p>
+
+            <button>Explore Economy →</button>
+
+        </div>
+
+
+        <div class="domain-card" onclick="showDomain('environment')">
+
+            <div class="domain-icon">🌱</div>
+
+            <h2>Environment</h2>
+
+            <p>
+                Analyze air quality, water security,
+                waste management, and environmental sustainability.
+            </p>
+
+            <button>Explore Environment →</button>
+
+        </div>
+
+
+        <div class="domain-card" onclick="showDomain('social')">
+
+            <div class="domain-icon">👥</div>
+
+            <h2>Social Development</h2>
+
+            <p>
+                Explore human development, education,
+                gender equality, and social progress.
+            </p>
+
+            <button>Explore Social →</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DOMAIN REPORTS PAGE -->
+
+<section id="reportsPage" class="page">
+
+    <button class="back-btn" onclick="showDomains()">
+        ← Back to Domains
+    </button>
+
+    <span class="eyebrow" id="domainEyebrow"></span>
+
+    <h1 class="section-title" id="domainTitle"></h1>
+
+    <p class="section-description" id="domainDescription"></p>
+
+    <div class="report-grid" id="reportGrid"></div>
+
+</section>
+
+
+<!-- POWER BI VIEWER PAGE -->
+
+<section id="viewerPage" class="page">
+
+    <button class="back-btn" onclick="backToReports()">
+        ← Back to Reports
+    </button>
+
+    <div class="viewer-header">
+
+        <div>
+            <span class="eyebrow">EDIP ANALYTICAL REPORT</span>
+            <h1 class="section-title" id="viewerTitle"></h1>
+        </div>
+
+        <button class="back-btn" onclick="showDomains()">
+            All Domains
+        </button>
+
+    </div>
+
+    <div class="viewer-container">
+
+        <iframe
+            id="powerBIFrame"
+            title="EDIP Power BI Report"
+            allowFullScreen="true">
+        </iframe>
+
+    </div>
+
+    <p class="viewer-note">
+        Interactive report powered by Microsoft Power BI.
+        Access may require signing in with an authorized account.
+    </p>
+
+</section>
+
+
+<footer>
+    EDIP © 2026 | Egypt Development Intelligence Platform
+</footer>
+
+
+<script>
+
+/* POWER BI REPORT CONFIGURATION */
+
+const REPORT_BASE =
+"https://app.powerbi.com/reportEmbed?reportId=e71e300b-f1fb-4e93-89e7-d52d6f6063dd&autoAuth=true&ctid=2082de46-1afa-4b64-a440-6558f80e9840";
+
+
+const welcomePageName = "155fc0f79d1816006003";
+
+
+/* DEVELOPMENT DOMAINS */
+
+const domains = {
+
+    economy: {
+
+        title: "Economic Development",
+
+        eyebrow: "ECONOMIC INTELLIGENCE",
+
+        description:
+        "Explore Egypt's economic performance, recovery, competitiveness, and labor market.",
+
+        reports: [
+
+            {
+                name: "Overview",
+                page: "1831c1ba986d0d227c63"
+            },
+
+            {
+                name: "Economic Impact Analysis",
+                page: "b6b160444d32800122d5"
+            },
+
+            {
+                name: "Economic Intelligence",
+                page: "7053f92006e5e5375b32"
+            },
+
+            {
+                name: "External Trade & Global Competitiveness",
+                page: "94b16614c96036379679"
+            },
+
+            {
+                name: "Labor Market & Economic Opportunities",
+                page: "d8781bb75a290468a2e0"
+            }
+
+        ]
+
+    },
+
+
+    environment: {
+
+        title: "Environmental Development",
+
+        eyebrow: "ENVIRONMENTAL INTELLIGENCE",
+
+        description:
+        "Explore environmental quality, water resources, waste management, and sustainability.",
+
+        reports: [
+
+            {
+                name: "Air Quality & Environmental Pollution",
+                page: "5ab0f66ceed9472627aa"
+            },
+
+            {
+                name: "Water Resources & Water Security",
+                page: "68d9631922d2aa0ed54d"
+            },
+
+            {
+                name: "Waste Management & Circular Economy",
+                page: "6e39f6478796b2c3d5f6"
+            }
+
+        ]
+
+    },
+
+
+    social: {
+
+        title: "Social Development",
+
+        eyebrow: "SOCIAL INTELLIGENCE",
+
+        description:
+        "Explore human development, education, gender equality, and social progress.",
+
+        reports: [
+
+            {
+                name: "Human Development & Quality of Life",
+                page: "50896ec51d20d97c25f0"
+            },
+
+            {
+                name: "Education & Gender Equality",
+                page: "f3fca99e8518cd63d5d5"
+            },
+
+            {
+                name: "Education & Labor Market Intelligence",
+                page: "f6911955a7c105f76102"
+            }
+
+        ]
+
+    }
+
+};
+
+
+let currentDomain = null;
+
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function showDomains() {
+
+    showPage("domainsPage");
+
+}
+
+
+function showDomain(domainKey) {
+
+    currentDomain = domainKey;
+
+    const domain = domains[domainKey];
+
+    document.getElementById("domainTitle").textContent =
+        domain.title;
+
+    document.getElementById("domainEyebrow").textContent =
+        domain.eyebrow;
+
+    document.getElementById("domainDescription").textContent =
+        domain.description;
+
+
+    const grid = document.getElementById("reportGrid");
+
+    grid.innerHTML = "";
+
+
+    domain.reports.forEach((report, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "report-card";
+
+        card.innerHTML = `
+            <div class="report-number">
+                ${String(index + 1).padStart(2, "0")}
+            </div>
+
+            <div>
+                <h3>${report.name}</h3>
+                <span>View Interactive Report →</span>
+            </div>
+        `;
+
+        card.addEventListener("click", () => {
+            openReport(report);
+        });
+
+        grid.appendChild(card);
+
+    });
+
+
+    showPage("reportsPage");
+
+}
+
+
+function openReport(report) {
+
+    document.getElementById("viewerTitle").textContent =
+        report.name;
+
+    const reportUrl =
+        REPORT_BASE +
+        "&pageName=" +
+        encodeURIComponent(report.page) +
+        "&filterPaneEnabled=false";
+
+
+    document.getElementById("powerBIFrame").src = reportUrl;
+
+    showPage("viewerPage");
+
+}
+
+
+function backToReports() {
+
+    if (currentDomain) {
+        showDomain(currentDomain);
+    } else {
+        showDomains();
+    }
+
+}
+
+
+/* INITIALIZE WELCOME REPORT */
+
+document.getElementById("welcomeFrame").src =
+    REPORT_BASE +
+    "&pageName=" +
+    encodeURIComponent(welcomePageName) +
+    "&filterPaneEnabled=false";
+
+</script>
+
+</body>
+</html>

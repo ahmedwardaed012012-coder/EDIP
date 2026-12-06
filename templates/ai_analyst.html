@@ -1,0 +1,1282 @@
+<style>
+.ai-page {
+    max-width: 1200px;
+    margin: 36px auto;
+    padding: 0 20px;
+    color: #172033;
+}
+
+.ai-hero {
+    background: linear-gradient(135deg,#102a43,#176b87);
+    color: white;
+    border-radius: 22px;
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.ai-hero h1 {
+    font-size: clamp(26px,4vw,38px);
+    margin: 0 0 10px;
+}
+
+.ai-hero p {
+    margin: 0;
+    max-width: 760px;
+    line-height: 1.7;
+    color: #e5f3f8;
+}
+
+.ai-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 13px;
+    background: #ffffff1c;
+    padding: 8px 12px;
+    border-radius: 30px;
+}
+
+.ai-dot {
+    width: 9px;
+    height: 9px;
+    background: #62e6a5;
+    border-radius: 50%;
+}
+
+.ai-panel {
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 8px 28px #142b4310;
+    margin-bottom: 24px;
+}
+
+.ai-controls {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 12px;
+}
+
+.ai-controls select,
+.ai-controls textarea {
+    width: 100%;
+    border: 1px solid #d5dee8;
+    border-radius: 12px;
+    padding: 13px;
+    font: inherit;
+    background: white;
+}
+
+.ai-controls textarea {
+    min-height: 105px;
+    resize: vertical;
+    grid-column: 1/-1;
+}
+
+.ai-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.ai-btn {
+    border: 0;
+    border-radius: 11px;
+    padding: 12px 22px;
+    background: #087e8b;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ai-btn:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.ai-hint {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.ai-examples {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.ai-example {
+    border: 1px solid #dbe5eb;
+    background: #f8fbfc;
+    color: #285267;
+    border-radius: 30px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* RESULTS */
+
+.ai-result {
+    display: none;
+}
+
+.ai-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.ai-chip {
+    background: #edf6f8;
+    color: #145b68;
+    border-radius: 30px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+/* AI STATUS */
+
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.ai-badge.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.ai-badge.warning {
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+/* INDICATOR CARDS */
+
+.indicator-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin: 20px 0 28px;
+}
+
+.indicator-card {
+    background: #fff;
+    border: 1px solid #e1eaf0;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 18px #102a4309;
+    transition: .2s;
+}
+
+.indicator-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #102a4315;
+}
+
+.indicator-card h3 {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+    color: #173b55;
+}
+
+.indicator-domain {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.indicator-main {
+    background: #f0f8fa;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 15px;
+}
+
+.indicator-main small {
+    display: block;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.indicator-main strong {
+    color: #087e8b;
+    font-size: 27px;
+}
+
+.indicator-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.indicator-stat {
+    border-bottom: 1px solid #edf0f3;
+    padding: 8px 0;
+}
+
+.indicator-stat small {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.indicator-stat strong {
+    font-size: 14px;
+    color: #26384a;
+}
+
+.indicator-period {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.indicator-source {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* GEMINI INTERPRETATION */
+
+.ai-interpretation {
+    background: #f5f9fc;
+    border: 1px solid #dce9ef;
+    border-left: 4px solid #087e8b;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.ai-interpretation h3 {
+    color: #145b68;
+    margin: 0 0 14px;
+}
+
+.ai-answer {
+    white-space: pre-wrap;
+    line-height: 2;
+    color: #243247;
+
+    direction: rtl;
+    text-align: right;
+    unicode-bidi: plaintext;
+    overflow-wrap: anywhere;
+}
+
+.ai-answer bdi {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline;
+}
+
+.ai-interpretation {
+    direction: rtl;
+    text-align: right;
+}
+
+.ai-disclaimer {
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ai-error {
+    color: #a32626;
+    background: #fff1f1;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.ai-table-wrap {
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+.ai-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ai-table th,
+.ai-table td {
+    padding: 10px;
+    border-bottom: 1px solid #e8edf2;
+    text-align: left;
+}
+
+.ai-table th {
+    background: #f5f8fa;
+}
+
+@media(max-width:850px) {
+    .indicator-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+.charts-section {
+    margin: 35px 0;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.chart-card {
+    background: #fff;
+    border: 1px solid #e1eaf0;
+    border-radius: 16px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.chart-card h3 {
+    color: #173b55;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.chart-container {
+    position: relative;
+    height: 320px;
+    width: 100%;
+}
+
+@media(max-width:650px) {
+    .chart-container {
+        height: 250px;
+    }
+}
+@media(max-width:650px) {
+    .ai-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+    .ai-controls textarea {
+        grid-column: auto;
+    }
+
+    .ai-hero {
+        padding: 24px;
+    }
+
+    .ai-panel {
+        padding: 17px;
+    }
+
+    .indicator-grid {
+        grid-template-columns: 1fr;
+    }
+
+</style>
+
+
+<section class="ai-page">
+
+    <!-- HERO -->
+
+    <div class="ai-hero">
+
+        <h1>AI Development Analyst</h1>
+
+        <p>
+            Ask questions about Egypt's development indicators.
+            EDIP retrieves observations from its unified database
+            and provides transparent analytical insights powered by AI.
+        </p>
+
+        <div class="ai-status">
+            <span class="ai-dot"></span>
+            <span id="connectionLabel">
+                Checking EDIP database connection...
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- ASK EDIP -->
+
+    <div class="ai-panel">
+
+        <h2>Ask EDIP</h2>
+
+        <p class="ai-hint">
+            Ask about an indicator, historical values,
+            or relationships between development indicators.
+        </p>
+
+        <div class="ai-controls">
+
+            <select id="domain">
+
+                <option value="">All development domains</option>
+
+                <option value="Economy">Economy</option>
+
+                <option value="Environment">Environment</option>
+
+                <option value="Social">Social</option>
+
+            </select>
+
+            <div class="ai-hint" style="align-self:center">
+                Answers are limited to data available in EDIP.
+            </div>
+
+            <textarea
+                id="question"
+                placeholder="Example: Analyze GDP growth, inflation, and unemployment in Egypt."
+            ></textarea>
+
+        </div>
+
+        <div class="ai-actions">
+
+            <button
+                class="ai-btn"
+                id="askButton"
+                onclick="askEDIP()"
+            >
+                Ask EDIP AI
+            </button>
+
+            <span class="ai-hint" id="workingLabel">
+                Database-grounded • Source-aware • AI-powered
+            </span>
+
+        </div>
+
+        <div class="ai-examples">
+
+            <button class="ai-example"
+                onclick="useExample('Analyze GDP growth, inflation, and unemployment in Egypt.')">
+                Economic indicators
+            </button>
+
+            <button class="ai-example"
+                onclick="useExample('Analyze Egypt GDP growth')">
+                GDP Growth
+            </button>
+
+            <button class="ai-example"
+                onclick="useExample('Analyze unemployment rate in Egypt')">
+                Unemployment
+            </button>
+
+            <button class="ai-example"
+                onclick="useExample('Analyze Egypt water indicators')">
+                Water indicators
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULTS -->
+
+    <div class="ai-panel ai-result" id="resultPanel">
+
+        <h2>Analysis Results</h2>
+
+        <div id="aiStatus"></div>
+
+        <div id="indicatorMeta" class="ai-meta"></div>
+
+        <!-- MULTI INDICATOR CARDS -->
+
+        <div
+            id="indicatorCards"
+            class="indicator-grid"
+        ></div>
+<!-- INTERACTIVE CHARTS -->
+
+<div class="charts-section">
+
+    <h2>Historical Trends</h2>
+
+    <p class="ai-hint">
+        Explore how each development indicator changes over time.
+    </p>
+
+    <div id="indicatorCharts" class="charts-grid"></div>
+
+</div>
+        <!-- SINGLE INDICATOR STATS -->
+
+        <div
+            id="statsTable"
+            class="ai-table-wrap"
+        ></div>
+
+        <!-- GEMINI INTERPRETATION -->
+
+        <div class="ai-interpretation">
+
+            <h3>AI Intelligence Interpretation</h3>
+
+            <div
+                id="answerText"
+                class="ai-answer"
+            ></div>
+
+        </div>
+
+        <div
+            id="sourceList"
+            class="ai-hint"
+            style="margin-top:15px"
+        ></div>
+
+        <div
+            id="matchList"
+            style="margin-top:16px"
+        ></div>
+
+        <p
+            class="ai-disclaimer"
+            id="disclaimer"
+        ></p>
+
+    </div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+function useExample(text) {
+    document.getElementById('question').value = text;
+    document.getElementById('question').focus();
+}
+
+
+/* DATABASE CONNECTION */
+
+async function checkEDIP() {
+
+    const label = document.getElementById('connectionLabel');
+
+    try {
+
+        const response = await fetch('/api/analyst/health');
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== 'ok') {
+            throw new Error('Connection failed');
+        }
+
+        label.textContent =
+            `Connected • ${data.counts.indicators} indicators • ` +
+            `${data.counts.unique_observations.toLocaleString()} observations`;
+
+    } catch (error) {
+
+        label.textContent = 'Database connection unavailable';
+
+    }
+
+}
+
+
+/* NUMBER FORMATTING */
+
+function formatNumber(value) {
+
+    if (value === null || value === undefined) {
+        return 'N/A';
+    }
+
+    return Number(value).toLocaleString('en-US', {
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+/*
+   EDIP stores some rate indicators as fractions.
+   Example: 0.2827 = 28.27%.
+   Convert only when the metadata identifies a percentage
+   and the raw value is within the fractional range.
+*/
+
+function formatIndicatorValue(value, unit) {
+
+    if (value === null || value === undefined) {
+        return 'N/A';
+    }
+
+    const isPercent =
+        /percent|percentage|%/i.test(unit || '');
+
+    const numericValue = Number(value);
+
+    if (isPercent && Math.abs(numericValue) <= 1) {
+        return (numericValue * 100).toFixed(2) + '%';
+    }
+
+    if (isPercent) {
+        return numericValue.toFixed(2) + '%';
+    }
+
+    return formatNumber(numericValue);
+
+}
+
+
+/* MULTI INDICATOR CARDS */
+
+function renderIndicatorCards(indicators) {
+
+    const container = document.getElementById('indicatorCards');
+
+    container.innerHTML = '';
+
+    if (!indicators || !indicators.length) {
+        return;
+    }
+
+    indicators.forEach(indicator => {
+
+        const unit = indicator.unit || '';
+
+        const latest = formatIndicatorValue(
+            indicator.last_value,
+            unit
+        );
+
+        const first = formatIndicatorValue(
+            indicator.first_value,
+            unit
+        );
+
+        const average = formatIndicatorValue(
+            indicator.average,
+            unit
+        );
+
+        const minimum = formatIndicatorValue(
+            indicator.minimum,
+            unit
+        );
+
+        const maximum = formatIndicatorValue(
+            indicator.maximum,
+            unit
+        );
+
+        const ppChange =
+            indicator.percentage_points_change;
+
+        const ppText =
+            ppChange === null || ppChange === undefined
+                ? 'N/A'
+                : (ppChange > 0 ? '+' : '') +
+                  ppChange.toFixed(2) + ' pp';
+
+        const sources = (indicator.sources || [])
+            .map(source => escapeHTML(source))
+            .join('<br>');
+
+        const card = document.createElement('div');
+
+        card.className = 'indicator-card';
+
+        card.innerHTML = `
+
+            <h3>
+                ${escapeHTML(indicator.indicator_name)}
+            </h3>
+
+            <div class="indicator-domain">
+                ${escapeHTML(indicator.domain || 'Unclassified')}
+                • ${escapeHTML(unit)}
+            </div>
+
+            <div class="indicator-main">
+
+                <small>Latest recorded value</small>
+
+                <strong>${latest}</strong>
+
+            </div>
+
+            <div class="indicator-stats">
+
+                <div class="indicator-stat">
+                    <small>Initial value</small>
+                    <strong>${first}</strong>
+                </div>
+
+                <div class="indicator-stat">
+                    <small>Change (percentage points)</small>
+                    <strong>${ppText}</strong>
+                </div>
+
+                <div class="indicator-stat">
+                    <small>Average</small>
+                    <strong>${average}</strong>
+                </div>
+
+                <div class="indicator-stat">
+                    <small>Observations</small>
+                    <strong>${indicator.observations_count}</strong>
+                </div>
+
+                <div class="indicator-stat">
+                    <small>Minimum</small>
+                    <strong>${minimum}</strong>
+                </div>
+
+                <div class="indicator-stat">
+                    <small>Maximum</small>
+                    <strong>${maximum}</strong>
+                </div>
+
+            </div>
+
+            <div class="indicator-period">
+                Period:
+                ${escapeHTML(indicator.first_date)}
+                –
+                ${escapeHTML(indicator.last_date)}
+                <br>
+                Frequency:
+                ${escapeHTML(indicator.frequency || 'Unknown')}
+            </div>
+
+            <div class="indicator-source">
+                <strong>Sources:</strong><br>
+                ${sources || 'Not specified'}
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* ASK EDIP */
+let indicatorCharts = [];
+
+function renderIndicatorCharts(indicators) {
+
+    const container = document.getElementById('indicatorCharts');
+
+    container.innerHTML = '';
+
+    indicatorCharts.forEach(chart => chart.destroy());
+
+    indicatorCharts = [];
+
+    if (!indicators || !indicators.length) return;
+
+    if (typeof Chart === 'undefined') {
+        container.textContent = 'Chart.js could not be loaded.';
+        return;
+    }
+
+    indicators.forEach((indicator, index) => {
+
+        const series = indicator.series || [];
+
+        if (!series.length) return;
+
+        const isPercent =
+            /percent|percentage|%/i.test(indicator.unit || '');
+
+        const labels = series.map(item => item.date);
+
+        const values = series.map(item => {
+
+            let value = Number(item.value);
+
+            if (isPercent && Math.abs(value) <= 1) {
+                value *= 100;
+            }
+
+            return value;
+
+        });
+
+        const card = document.createElement('div');
+
+        card.className = 'chart-card';
+
+        const title = document.createElement('h3');
+
+        title.textContent = indicator.indicator_name;
+
+        const chartContainer = document.createElement('div');
+
+        chartContainer.className = 'chart-container';
+
+        const canvas = document.createElement('canvas');
+
+        canvas.id = `indicatorChart${index}`;
+
+        chartContainer.appendChild(canvas);
+
+        card.appendChild(title);
+
+        card.appendChild(chartContainer);
+
+        container.appendChild(card);
+
+        const chart = new Chart(canvas, {
+
+            type: 'line',
+
+            data: {
+
+                labels: labels,
+
+                datasets: [{
+
+                    label: indicator.indicator_name,
+
+                    data: values,
+
+                    borderColor: '#087e8b',
+
+                    backgroundColor: 'rgba(8,126,139,0.10)',
+
+                    borderWidth: 2.5,
+
+                    pointRadius: 3,
+
+                    pointHoverRadius: 6,
+
+                    fill: true,
+
+                    tension: 0.25
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                },
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            label: function(context) {
+
+                                const value = context.parsed.y;
+
+                                return isPercent
+                                    ? value.toFixed(2) + '%'
+                                    : value.toLocaleString();
+
+                            }
+
+                        }
+
+                    }
+
+                },
+
+                scales: {
+
+                    x: {
+
+                        title: {
+                            display: true,
+                            text: 'Year'
+                        },
+
+                        ticks: {
+                            maxTicksLimit: 12
+                        }
+
+                    },
+
+                    y: {
+
+                        title: {
+                            display: true,
+                            text: isPercent ? 'Percentage (%)' : 'Value'
+                        },
+
+                        ticks: {
+
+                            callback: function(value) {
+
+                                return isPercent
+                                    ? value + '%'
+                                    : value.toLocaleString();
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+        indicatorCharts.push(chart);
+
+    });
+
+}
+async function askEDIP() {
+
+    const question =
+        document.getElementById('question').value.trim();
+
+    const domain =
+        document.getElementById('domain').value;
+
+    const button =
+        document.getElementById('askButton');
+
+    const panel =
+        document.getElementById('resultPanel');
+
+    const answer =
+        document.getElementById('answerText');
+
+    if (!question) {
+
+        panel.style.display = 'block';
+
+        answer.textContent = 'Please enter a question first.';
+
+        return;
+
+    }
+
+    button.disabled = true;
+
+    button.textContent = 'Analyzing...';
+
+    panel.style.display = 'block';
+
+    answer.textContent =
+        'Searching EDIP database and generating analysis...';
+
+    document.getElementById('aiStatus').innerHTML = '';
+
+    document.getElementById('indicatorMeta').innerHTML = '';
+
+    document.getElementById('indicatorCards').innerHTML = '';
+    document.getElementById('indicatorCharts').innerHTML = '';
+
+    indicatorCharts.forEach(chart => chart.destroy());
+
+    indicatorCharts = [];
+
+    document.getElementById('statsTable').innerHTML = '';
+
+    document.getElementById('sourceList').textContent = '';
+
+    document.getElementById('matchList').innerHTML = '';
+
+    document.getElementById('disclaimer').textContent = '';
+
+    try {
+
+        const response = await fetch('/api/analyst/ask', {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({
+                question: question,
+                domain: domain || null
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || data.answer || 'Request failed');
+        }
+
+           answer.textContent =
+           data.answer || data.detail || 'No response returned.';
+
+
+        /* GEMINI STATUS */
+
+        if (data.ai_enhanced) {
+
+            document.getElementById('aiStatus').innerHTML = `
+                <span class="ai-badge success">
+                    ✓ Gemini AI Enhanced
+                    • ${escapeHTML(data.ai_model || '')}
+                </span>
+            `;
+
+        } else if (data.ai_note) {
+
+            document.getElementById('aiStatus').innerHTML = `
+                <span class="ai-badge warning">
+                    Database Analysis
+                </span>
+            `;
+
+        }
+
+
+        
+
+        /* MULTI INDICATOR RESULT */
+
+if (
+    data.analysis_type === 'multi_indicator' &&
+    data.indicators
+) {
+
+    renderIndicatorCards(data.indicators);
+
+    renderIndicatorCharts(data.indicators);
+
+}
+
+/* SINGLE INDICATOR RESULT */
+
+else if (data.indicator && data.series) {
+
+    const singleIndicator = {
+
+        topic: 'single_indicator',
+
+        indicator_id: data.indicator.indicator_id,
+
+        indicator_name: data.indicator.indicator_name,
+
+        domain: data.indicator.domain,
+
+        unit: data.indicator.unit,
+
+        first_date: data.statistics?.first_date,
+
+        last_date: data.statistics?.last_date,
+
+        observations_count: data.series.length,
+
+        series: data.series.map(row => ({
+
+            date: row.observation_date,
+
+            value: row.value
+
+        }))
+
+    };
+
+    renderIndicatorCharts([singleIndicator]);
+
+}
+
+        /* SINGLE INDICATOR RESULT */
+
+        if (data.indicator) {
+
+            const indicator = data.indicator;
+
+            document.getElementById('indicatorMeta').innerHTML = `
+
+                <span class="ai-chip">
+                    ${escapeHTML(indicator.indicator_name || 'Indicator')}
+                </span>
+
+                <span class="ai-chip">
+                    ${escapeHTML(indicator.domain || 'Unclassified')}
+                </span>
+
+                <span class="ai-chip">
+                    Unit: ${escapeHTML(indicator.unit || 'Not specified')}
+                </span>
+
+            `;
+
+        }
+
+
+        /* SINGLE INDICATOR STATISTICS */
+
+        if (data.statistics) {
+
+            const s = data.statistics;
+
+            document.getElementById('statsTable').innerHTML = `
+
+                <table class="ai-table">
+
+                    <thead>
+                        <tr>
+                            <th>Observations</th>
+                            <th>Minimum</th>
+                            <th>Maximum</th>
+                            <th>Average</th>
+                            <th>Period</th>
+                            <th>Change</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>${s.count}</td>
+                            <td>${formatNumber(s.min)}</td>
+                            <td>${formatNumber(s.max)}</td>
+                            <td>${formatNumber(s.mean)}</td>
+                            <td>
+                                ${escapeHTML(s.first_date)}
+                                –
+                                ${escapeHTML(s.last_date)}
+                            </td>
+                            <td>
+                                ${
+                                    s.change_percent === null
+                                    ? 'N/A'
+                                    : formatNumber(s.change_percent) + '%'
+                                }
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            `;
+
+        }
+
+
+        /* SOURCES */
+
+        if (data.sources && data.sources.length) {
+
+            document.getElementById('sourceList').textContent =
+                'Sources: ' + data.sources.join(' • ');
+
+        }
+
+
+        /* MATCHES */
+
+        if (
+            data.matches &&
+            data.matches.length &&
+            data.status !== 'ok'
+        ) {
+
+            document.getElementById('matchList').innerHTML =
+
+                '<strong>Possible indicators:</strong><ul>' +
+
+                data.matches.map(match => `
+                    <li>
+                        ${escapeHTML(match.indicator_name)}
+                        — ${escapeHTML(match.domain || '')}
+                    </li>
+                `).join('') +
+
+                '</ul>';
+
+        }
+
+
+        /* DISCLAIMER */
+
+        document.getElementById('disclaimer').textContent =
+            data.disclaimer || data.source_note || '';
+
+    }
+
+    catch (error) {
+
+        answer.textContent =
+            'Could not reach the EDIP analyst API: ' + error.message;
+
+    }
+
+    finally {
+
+        button.disabled = false;
+
+        button.textContent = 'Ask EDIP AI';
+
+    }
+
+}
+
+
+/* SECURITY */
+
+function escapeHTML(value) {
+
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+
+    })[char]);
+
+}
+
+
+/* INITIALIZE */
+
+checkEDIP();
+
+</script>
+

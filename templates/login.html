@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EDIP | The Future of Egypt</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #f5c76b;
+    --gold-light: #ffe8ad;
+    --cyan: #36e5f5;
+    --navy: #031326;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background: #020b18;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.scene {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 40%, #164766 0%, transparent 45%),
+        linear-gradient(145deg, #020b18, #092b43 55%, #020b18);
+}
+
+.scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(53,210,240,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(53,210,240,.045) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(2,11,24,.72),
+        transparent 50%,
+        rgba(2,11,24,.68)
+    );
+}
+
+.sun {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    top: 12%;
+    left: 43%;
+    background: radial-gradient(
+        circle,
+        rgba(255,222,151,.85),
+        rgba(228,160,75,.23) 40%,
+        transparent 72%
+    );
+    filter: blur(12px);
+    animation: sunPulse 7s infinite alternate;
+}
+
+@keyframes sunPulse {
+    from { transform: scale(.9); opacity: .6; }
+    to { transform: scale(1.12); opacity: 1; }
+}
+
+/* STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white 50%, transparent),
+        radial-gradient(2px 2px at 25% 70%, white 50%, transparent),
+        radial-gradient(2px 2px at 45% 15%, white 50%, transparent),
+        radial-gradient(2px 2px at 75% 25%, white 50%, transparent),
+        radial-gradient(2px 2px at 88% 65%, white 50%, transparent),
+        radial-gradient(2px 2px at 65% 85%, white 50%, transparent);
+    opacity: .6;
+}
+
+/* DIGITAL PARTICLES */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--cyan);
+    animation: floatParticle 9s linear infinite;
+}
+
+.particle:nth-child(1) { left: 10%; top: 75%; }
+.particle:nth-child(2) { left: 25%; top: 55%; animation-delay: 2s; }
+.particle:nth-child(3) { left: 45%; top: 80%; animation-delay: 3s; }
+.particle:nth-child(4) { left: 68%; top: 65%; animation-delay: 1s; }
+.particle:nth-child(5) { left: 85%; top: 35%; animation-delay: 4s; }
+.particle:nth-child(6) { left: 55%; top: 25%; animation-delay: 2s; }
+
+@keyframes floatParticle {
+    0% { transform: translateY(80px); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-180px); opacity: 0; }
+}
+
+/* EGYPT LANDSCAPE */
+
+.landscape {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65%;
+    opacity: .9;
+}
+
+.landscape svg {
+    width: 100%;
+    height: 100%;
+}
+
+.landscape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        #020b18 0%,
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+/* SCAN LINE */
+
+.scan-line {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    top: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(54,229,245,.5),
+        transparent
+    );
+    box-shadow: 0 0 20px var(--cyan);
+    animation: scan 9s linear infinite;
+}
+
+@keyframes scan {
+    from { top: -5%; }
+    to { top: 110%; }
+}
+
+/* MAIN LAYOUT */
+
+.main {
+    position: relative;
+    z-index: 5;
+    width: min(1450px, 94%);
+    min-height: 100vh;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 65px;
+    padding: 55px 20px;
+}
+
+/* HERO */
+
+.hero {
+    animation: revealLeft 1.2s ease both;
+}
+
+@keyframes revealLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 85px;
+}
+
+.logo-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff0bd, #d69c35);
+    color: #071a2c;
+    font-size: 25px;
+    font-weight: 900;
+    box-shadow: 0 0 35px rgba(245,199,107,.35);
+}
+
+.logo h2 {
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo p {
+    color: #a9c2d4;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.hero h1 {
+    font-size: clamp(48px, 5.5vw, 82px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 28px;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #fff0bd,
+        #e7b44d,
+        #fff0bd
+    );
+    background-size: 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: goldFlow 5s linear infinite;
+}
+
+@keyframes goldFlow {
+    to { background-position: 200%; }
+}
+
+.hero-description {
+    max-width: 590px;
+    color: #c1d4e1;
+    font-size: 15px;
+    line-height: 2.1;
+}
+
+.domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 38px;
+}
+
+.domain {
+    padding: 12px 17px;
+    border: 1px solid rgba(54,229,245,.23);
+    border-radius: 30px;
+    background: rgba(4,30,51,.65);
+    backdrop-filter: blur(12px);
+    color: #e1f2f8;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.domain:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px rgba(245,199,107,.12);
+}
+
+.domain span {
+    color: var(--gold);
+    margin-right: 7px;
+}
+
+/* LOGIN CARD */
+
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    animation: revealRight 1.2s ease both;
+}
+
+@keyframes revealRight {
+    from {
+        opacity: 0;
+        transform: translateX(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.login-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 43px 40px;
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+
+    background: rgba(3,19,37,.78);
+    border: 1px solid rgba(100,207,240,.30);
+
+    backdrop-filter: blur(28px);
+
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.48),
+        0 0 60px rgba(0,174,220,.10),
+        inset 0 1px rgba(255,255,255,.08);
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        var(--cyan),
+        transparent
+    );
+}
+
+.login-card::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -140px;
+    right: -100px;
+    background: radial-gradient(
+        circle,
+        rgba(54,229,245,.12),
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.access-icon {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 30px;
+    border: 1px solid rgba(245,199,107,.4);
+    background: rgba(245,199,107,.09);
+    box-shadow: 0 0 30px rgba(245,199,107,.09);
+    margin-bottom: 30px;
+}
+
+.login-card h2 {
+    font-size: 31px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.login-description {
+    color: #a4bacb;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+
+.field {
+    margin-bottom: 22px;
+}
+
+.field label {
+    display: block;
+    color: #d7e8f3;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.field input {
+    width: 100%;
+    height: 57px;
+    padding: 0 17px;
+    background: rgba(0,9,21,.8);
+    border: 1px solid rgba(109,183,218,.25);
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.field input:focus {
+    border-color: var(--gold);
+    box-shadow:
+        0 0 0 3px rgba(245,199,102,.10),
+        0 0 25px rgba(245,199,102,.08);
+}
+
+.field input::placeholder {
+    color: #607b91;
+}
+
+.password-input {
+    padding-right: 65px !important;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #8caabd;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.toggle-password:hover {
+    color: var(--gold);
+}
+
+/* ERROR */
+
+.error-message {
+    background: rgba(220,55,55,.12);
+    border: 1px solid rgba(255,100,100,.35);
+    color: #ffb2b2;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 22px;
+    animation: errorShake .4s ease;
+}
+
+@keyframes errorShake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* BUTTON */
+
+.login-button {
+    position: relative;
+    width: 100%;
+    height: 59px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(
+        100deg,
+        #ffe8a3,
+        #e9b94f,
+        #c58b2c
+    );
+    color: #07172a;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.login-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.45),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: .6s;
+}
+
+.login-button:hover::before {
+    left: 150%;
+}
+
+.login-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(230,180,77,.30);
+}
+
+.login-button:active {
+    transform: scale(.98);
+}
+
+/* SECURITY */
+
+.security {
+    margin-top: 29px;
+    text-align: center;
+    color: #7894aa;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+.security span {
+    color: var(--gold);
+}
+
+/* FOOTER */
+
+.footer {
+    position: absolute;
+    z-index: 6;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #7894aa;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 45px 15px 90px;
+    }
+
+    .logo {
+        margin-bottom: 45px;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .eyebrow,
+    .domains {
+        justify-content: center;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .login-card {
+        max-width: 560px;
+    }
+
+    .footer {
+        position: relative;
+        padding: 15px;
+    }
+}
+
+@media(max-width: 500px) {
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .login-card {
+        padding: 32px 23px;
+    }
+
+    .logo h2 {
+        font-size: 28px;
+    }
+
+    .logo {
+        margin-bottom: 40px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="scene">
+
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="scan-line"></div>
+
+    <div class="landscape">
+
+        <svg viewBox="0 0 1600 750"
+             preserveAspectRatio="xMidYMax slice"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+
+                <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e4a96c" stop-opacity=".65"/>
+                    <stop offset="100%" stop-color="#073c5b" stop-opacity=".95"/>
+                </linearGradient>
+
+                <linearGradient id="pyramid" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#ffe0a0"/>
+                    <stop offset="100%" stop-color="#9e6339"/>
+                </linearGradient>
+
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+
+            </defs>
+
+            <!-- Cairo -->
+
+            <path d="M0 370 Q400 300 800 365 T1600 350 L1600 750 L0 750Z"
+                  fill="#101f30" opacity=".8"/>
+
+            <g fill="#071a2b" stroke="#dba65b" stroke-opacity=".35">
+
+                <rect x="30" y="270" width="65" height="230"/>
+                <rect x="105" y="220" width="80" height="280"/>
+                <rect x="195" y="295" width="70" height="205"/>
+                <rect x="275" y="180" width="85" height="320"/>
+                <rect x="370" y="245" width="55" height="255"/>
+                <rect x="440" y="295" width="95" height="205"/>
+
+                <path d="M310 180 L310 70 L320 35 L330 70 L330 180Z"
+                      fill="#152e42"/>
+
+                <path d="M320 35 L320 0"
+                      stroke="#f7cb78" stroke-width="4"/>
+
+                <g fill="#f7c96b" opacity=".7">
+                    <path d="M45 290h10v12H45z M70 290h10v12H70z
+                    M120 245h10v12h-10z M145 245h10v12h-10z
+                    M290 210h10v12h-10z M315 210h10v12h-10z"/>
+                </g>
+
+            </g>
+
+            <!-- PYRAMIDS -->
+
+            <g filter="url(#glow)">
+
+                <path d="M850 490 L1060 125 L1270 490Z"
+                      fill="url(#pyramid)" opacity=".94"/>
+
+                <path d="M1060 125 L1060 490 L850 490Z"
+                      fill="#c68b52" opacity=".55"/>
+
+                <path d="M1140 490 L1310 245 L1480 490Z"
+                      fill="#e3b476" opacity=".85"/>
+
+                <path d="M1310 245 L1310 490 L1140 490Z"
+                      fill="#a76d40" opacity=".55"/>
+
+                <path d="M850 490 L1060 125 L1270 490"
+                      fill="none" stroke="#ffdc8b" stroke-width="2"/>
+
+                <path d="M1140 490 L1310 245 L1480 490"
+                      fill="none" stroke="#ffdc8b" stroke-width="2"/>
+
+            </g>
+
+            <!-- NILE -->
+
+            <path d="M0 490 Q350 430 700 510 T1600 480 L1600 750 L0 750Z"
+                  fill="url(#river)"/>
+
+            <path d="M0 545 Q400 475 800 545 T1600 525"
+                  fill="none"
+                  stroke="#56d8f5"
+                  stroke-width="3"
+                  stroke-opacity=".55"
+                  filter="url(#glow)"/>
+
+            <path d="M0 615 Q400 560 800 625 T1600 600"
+                  fill="none"
+                  stroke="#e8bd70"
+                  stroke-width="2"
+                  stroke-opacity=".4"/>
+
+            <!-- DIGITAL NETWORK -->
+
+            <g fill="none"
+               stroke="#40d8f6"
+               stroke-width="1.5"
+               stroke-opacity=".55">
+
+                <path d="M100 180 L300 90 L510 220 L720 100"/>
+                <path d="M880 180 L1050 90 L1250 160 L1470 80"/>
+                <path d="M250 350 L470 250 L690 360"/>
+                <path d="M920 320 L1150 210 L1390 350"/>
+
+            </g>
+
+            <g fill="#4ee3ff" filter="url(#glow)">
+
+                <circle cx="100" cy="180" r="5"/>
+                <circle cx="300" cy="90" r="5"/>
+                <circle cx="510" cy="220" r="5"/>
+                <circle cx="720" cy="100" r="5"/>
+                <circle cx="880" cy="180" r="5"/>
+                <circle cx="1050" cy="90" r="5"/>
+                <circle cx="1250" cy="160" r="5"/>
+                <circle cx="1470" cy="80" r="5"/>
+
+            </g>
+
+        </svg>
+
+    </div>
+
+    <div class="particles">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+    </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <!-- LEFT SIDE -->
+
+    <section class="hero">
+
+        <div class="logo">
+
+            <div class="logo-icon">ED</div>
+
+            <div>
+                <h2>EDIP</h2>
+                <p>EGYPT DEVELOPMENT INTELLIGENCE PLATFORM</p>
+            </div>
+
+        </div>
+
+        <div class="eyebrow">
+            INTELLIGENCE BEYOND DATA
+        </div>
+
+        <h1>
+            Discover<br>
+            <span>The Future of Egypt.</span>
+        </h1>
+
+        <p class="hero-description">
+            A unified intelligence platform transforming development
+            data into meaningful insights through artificial intelligence,
+            advanced analytics, and cross-domain intelligence.
+            Explore Egypt's progress through data.
+        </p>
+
+        <div class="domains">
+
+            <div class="domain">
+                <span>✦</span> Economy
+            </div>
+
+            <div class="domain">
+                <span>✦</span> Environment
+            </div>
+
+            <div class="domain">
+                <span>✦</span> Social Development
+            </div>
+
+            <div class="domain">
+                <span>✦</span> Artificial Intelligence
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN CARD -->
+
+    <section class="login-wrapper">
+
+        <div class="login-card">
+
+            <div class="access-icon">✦</div>
+
+            <h2>Welcome Back</h2>
+
+            <p class="login-description">
+                Access the Egypt Development Intelligence Platform.
+                Your gateway to a smarter vision of Egypt's future.
+            </p>
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <div class="field">
+
+                    <label for="username">USERNAME</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="password">PASSWORD</label>
+
+                    <div class="input-wrap">
+
+                        <input
+                            class="password-input"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword()"
+                            id="toggleBtn">
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-button">
+                    ENTER EDIP &nbsp; →
+                </button>
+
+            </form>
+
+
+            <div class="security">
+                <span>◆</span>
+                SECURE ACCESS · EDIP INTELLIGENCE SYSTEM
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    © EDIP — EGYPT DEVELOPMENT INTELLIGENCE PLATFORM
+
+    <br>
+
+    POWERED BY ARTIFICIAL INTELLIGENCE
+
+</footer>
+
+
+<script>
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const button = document.getElementById("toggleBtn");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        button.textContent = "HIDE";
+
+    } else {
+
+        password.type = "password";
+        button.textContent = "SHOW";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

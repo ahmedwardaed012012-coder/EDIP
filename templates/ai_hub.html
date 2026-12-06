@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EDIP | AI Intelligence Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050816;
+    --cyan: #42E8E0;
+    --purple: #9B72FF;
+    --blue: #438DFF;
+    --white: #F4F7FF;
+    --muted: #929DB8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, #17265a 0%, transparent 48%),
+        radial-gradient(ellipse at 0% 65%, #102c49 0%, transparent 40%),
+        radial-gradient(ellipse at 100% 80%, #29164a 0%, transparent 40%),
+        #050816;
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(66,232,224,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(66,232,224,.045) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .23;
+    animation: float 12s ease-in-out infinite alternate;
+}
+
+.orb.one {
+    width: 350px;
+    height: 350px;
+    background: #00D9FF;
+    top: 12%;
+    left: -150px;
+}
+
+.orb.two {
+    width: 400px;
+    height: 400px;
+    background: #773DFF;
+    right: -150px;
+    top: 35%;
+    animation-delay: 2s;
+}
+
+.orb.three {
+    width: 300px;
+    height: 300px;
+    background: #00BFA6;
+    bottom: -150px;
+    left: 35%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(45px,-35px) scale(1.2); }
+}
+
+/* NAVBAR */
+
+header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: rgba(5,8,22,.72);
+    backdrop-filter: blur(20px);
+    position: relative;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--cyan);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--cyan);
+    font-weight: 900;
+    box-shadow: 0 0 22px #42E8E033;
+}
+
+.brand-text strong {
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.brand-text small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #AAB5CF;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: var(--cyan);
+}
+
+.nav-links .back {
+    padding: 11px 18px;
+    border: 1px solid #42E8E055;
+    border-radius: 8px;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 95px 20px 65px;
+    position: relative;
+}
+
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid #42E8E044;
+    border-radius: 30px;
+    background: #42E8E00C;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .3; transform: scale(.7); }
+}
+
+.hero h1 {
+    font-size: clamp(40px,6vw,76px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    display: block;
+    background: linear-gradient(90deg,#42E8E0,#8A8CFF,#C28BFF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 25px #42E8E022);
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 24px auto 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* SECTION */
+
+.section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 15px 30px 100px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.system-status {
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* CARDS */
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.tool-card {
+    position: relative;
+    min-height: 255px;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 18px;
+    background: linear-gradient(145deg,rgba(25,39,70,.72),rgba(12,17,39,.78));
+    backdrop-filter: blur(18px);
+    overflow: hidden;
+    transition: .4s;
+}
+
+.tool-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: .15;
+    right: -50px;
+    top: -70px;
+    background: var(--accent);
+    transition: .4s;
+}
+
+.tool-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 45px #0005, 0 0 25px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.tool-card:hover::before {
+    opacity: .35;
+    transform: scale(1.5);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.tool-icon {
+    width: 57px;
+    height: 57px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 27px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.tool-number {
+    color: #FFFFFF30;
+    font-size: 36px;
+    font-weight: 900;
+}
+
+.tool-card h3 {
+    font-size: 19px;
+    margin: 25px 0 12px;
+    position: relative;
+}
+
+.tool-card p {
+    color: #9DAAC3;
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 440px;
+    min-height: 46px;
+    position: relative;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    position: relative;
+}
+
+.status {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.launch {
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #06101D;
+    background: var(--accent);
+    transition: .3s;
+}
+
+.launch:hover {
+    box-shadow: 0 0 20px var(--accent);
+    transform: translateX(4px);
+}
+
+.coming {
+    color: #8290A9;
+    background: rgba(255,255,255,.06);
+    cursor: not-allowed;
+}
+
+/* COLORS */
+
+.analyst { --accent: #42E8E0; }
+.predictor { --accent: #A68AFF; }
+.dashboard { --accent: #559DFF; }
+.cross { --accent: #E5A6FF; }
+
+/* BOTTOM */
+
+.bottom-note {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    color: #73809B;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.bottom-note span {
+    color: var(--cyan);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    header {
+        height: auto;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media(max-width: 450px) {
+    .tool-card {
+        padding: 23px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="grid"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+</div>
+
+<header>
+    <a href="/" class="brand">
+        <div class="brand-icon">ED</div>
+        <div class="brand-text">
+            <strong>EDIP</strong>
+            <small>ARTIFICIAL INTELLIGENCE</small>
+        </div>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/project-presentation">About EDIP</a>
+        <a href="/ai" class="active">AI Intelligence</a>
+        <a href="/" class="back">← Back to Platform</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="ai-badge">
+        <span class="pulse"></span>
+        NEXT GENERATION DATA INTELLIGENCE
+    </div>
+
+    <h1>
+        THINK BEYOND
+        <span>THE DATA.</span>
+    </h1>
+
+    <p>
+        Welcome to EDIP Artificial Intelligence Hub.
+        Transform development indicators into intelligent insights,
+        discover hidden patterns, explore future possibilities,
+        and understand Egypt through the power of AI.
+    </p>
+
+</section>
+
+<main class="section">
+
+    <div class="section-heading">
+        <div>
+            <h2>AI Intelligence Systems</h2>
+            <p>Explore the intelligent capabilities of the EDIP platform.</p>
+        </div>
+
+        <div class="system-status">
+            ● AI SYSTEMS OVERVIEW
+        </div>
+    </div>
+
+    <div class="tools-grid">
+
+        <!-- TOOL 1 -->
+        <article class="tool-card analyst">
+            <div class="card-top">
+                <div class="tool-icon">✧</div>
+                <div class="tool-number">01</div>
+            </div>
+
+            <h3>AI Development Analyst</h3>
+
+            <p>
+                Ask intelligent questions about Egypt's development
+                indicators and receive data-driven analytical answers.
+            </p>
+
+            <div class="card-footer">
+                <span class="status">● AVAILABLE NOW</span>
+                <a href="/ai-analyst" class="launch">Launch System ↗</a>
+            </div>
+        </article>
+
+        <!-- TOOL 2 -->
+        <article class="tool-card predictor">
+            <div class="card-top">
+                <div class="tool-icon">⌁</div>
+                <div class="tool-number">02</div>
+            </div>
+
+            <h3>Future Predictor</h3>
+
+            <p>
+                Explore future scenarios and forecast the potential
+                evolution of Egypt's development indicators.
+            </p>
+
+            <div class="card-footer">
+                <span class="status">● AVAILABLE NOW</span>
+                <a href="/future-predictor" class="launch">Launch System ↗</a>
+            </div>
+        </article>
+
+        <!-- TOOL 3 -->
+        <article class="tool-card dashboard">
+            <div class="card-top">
+                <div class="tool-icon">▦</div>
+                <div class="tool-number">03</div>
+            </div>
+
+            <h3>Dashboard Intelligence</h3>
+
+            <p>
+                Understand dashboard data, interpret visual trends,
+                and receive intelligent explanations of key findings.
+            </p>
+
+          <div class="card-footer">
+
+    <span class="status">● AVAILABLE NOW</span>
+
+    <a href="{{ url_for('open_dashboard_external') }}"
+       class="launch"
+       id="launchDashboardExternal">
+        Launch System ↗
+    </a>
+
+</div>
+        </article>
+
+        <!-- TOOL 4 -->
+        <article class="tool-card cross">
+            <div class="card-top">
+                <div class="tool-icon">⌘</div>
+                <div class="tool-number">04</div>
+            </div>
+
+            <h3>Cross-Domain Intelligence</h3>
+
+            <p>
+                Discover statistical relationships between economic,
+                environmental, and social development indicators.
+            </p>
+
+            <div class="card-footer">
+                <span class="status">● AVAILABLE NOW</span>
+                <a href="{{ url_for('cross_domain_intelligence') }}" class="launch">Launch System ↗</a>
+            </div>
+        </article>
+
+    </div>
+</main>
+
+<footer class="bottom-note">
+    <span>EDIP AI</span> — INTELLIGENCE POWERED BY DATA • EGYPT DEVELOPMENT INTELLIGENCE PLATFORM
+</footer>
+
+
+<script>
+// Dashboard Intelligence must open in the machine's external browser
+// because its Power BI content may not render in Visual Studio's embedded browser.
+document.addEventListener("DOMContentLoaded", function () {
+    const launchButton = document.getElementById("launchDashboardExternal");
+    if (!launchButton) return;
+
+    launchButton.addEventListener("click", async function (event) {
+        event.preventDefault();
+        launchButton.style.pointerEvents = "none";
+        launchButton.style.opacity = "0.7";
+
+        try {
+            const response = await fetch(launchButton.href, {
+                method: "GET",
+                headers: { "Accept": "application/json" }
+            });
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                alert(result.error || "Could not open Dashboard Intelligence externally.");
+            }
+        } catch (error) {
+            console.error("External dashboard launch failed:", error);
+            alert("Could not contact EDIP to open the external browser. Make sure the Flask app is running.");
+        } finally {
+            launchButton.style.pointerEvents = "";
+            launchButton.style.opacity = "";
+        }
+    });
+});
+</script>
+
+</body>
+</html>

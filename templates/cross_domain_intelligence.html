@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDIP | Cross-Domain Intelligence</title>
+<style>
+:root{
+ --bg:#080d1b;--panel:#111a30;--panel2:#0d1528;--line:rgba(255,255,255,.10);
+ --text:#eef3ff;--muted:#a8b4ce;--cyan:#42dfd0;--blue:#69a7ff;
+ --green:#45d6a1;--red:#ff7589;--amber:#ffd078;--purple:#b99aff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);
+ background:radial-gradient(ellipse at 8% 15%,#12324b 0,transparent 34%),
+ radial-gradient(ellipse at 92% 80%,#2a1748 0,transparent 36%),var(--bg);min-height:100vh}
+button,select,input{font:inherit}
+.container{max-width:1440px;margin:auto;padding:28px 34px 42px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--cyan);
+ background:#12313d;border:1px solid #28616a;font-size:23px}
+.brand h1{font-size:21px;margin:0 0 5px}.brand p{margin:0;color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:10px;align-items:center}
+.btn-secondary,.lang-btn{color:var(--text);background:#121d35;border:1px solid var(--line);
+ border-radius:10px;padding:10px 14px;text-decoration:none;cursor:pointer;font-size:13px}
+.lang-btn{color:var(--cyan);font-weight:700}
+.hero{padding:30px;border:1px solid var(--line);border-radius:18px;
+ background:linear-gradient(115deg,rgba(24,54,79,.88),rgba(36,25,65,.85));margin-bottom:20px}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.7px;margin-bottom:12px}
+.hero h2{font-size:29px;margin:0 0 12px}.hero p{color:#c1cbe0;line-height:1.8;font-size:14px;max-width:950px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stat,.panel{background:rgba(17,26,48,.94);border:1px solid var(--line);border-radius:15px}
+.stat{padding:19px}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:27px;font-weight:800;margin:9px 0 5px}
+.stat-note{color:var(--cyan);font-size:11px}
+.panel{padding:24px;margin:18px 0}
+.panel h3{font-size:18px;margin:0 0 7px}.sub{color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 20px}
+.domains{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.domain{border:1px solid var(--line);border-radius:11px;padding:15px;background:#141f38;cursor:pointer}
+.domain input{accent-color:var(--cyan);margin-inline-end:8px}.domain label{font-weight:700;font-size:13px;cursor:pointer}
+.domain small{display:block;color:var(--muted);font-size:11px;margin:8px 0 0 23px;line-height:1.5}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+.field select,.field input{width:100%;background:#091225;color:var(--text);border:1px solid var(--line);
+ border-radius:9px;padding:12px;outline:none}
+.field select:focus,.field input:focus{border-color:var(--cyan)}
+.primary{background:linear-gradient(100deg,var(--cyan),var(--blue));color:#06131c;border:0;
+ border-radius:10px;padding:13px 20px;font-weight:800;cursor:pointer}
+.primary:disabled{opacity:.55;cursor:wait}
+.status{font-size:12px;color:var(--muted);margin-top:13px;line-height:1.7}
+.loading{display:none;color:var(--cyan);font-size:12px;margin-top:12px}.loading.show{display:block}
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.results-head .count{color:var(--cyan);font-size:12px;font-weight:700}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.empty{grid-column:1/-1;text-align:center;padding:38px 15px;border:1px dashed var(--line);
+ border-radius:12px;color:var(--muted);font-size:13px;line-height:1.9}
+.card{border:1px solid var(--line);border-radius:13px;padding:19px;background:rgba(255,255,255,.025)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.pill{font-size:10px;padding:6px 9px;border-radius:20px;background:#173441;color:var(--cyan)}
+.rval{font-size:23px;font-weight:800}.pos{color:var(--green)}.neg{color:var(--red)}
+.indicator{padding:10px 0}.iname{font-size:13px;font-weight:700;line-height:1.6}
+.imeta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
+.relation{font-size:11px;color:var(--muted);padding:4px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+.metric{background:#0b1428;padding:11px;border-radius:8px;min-width:0}
+.metric span{display:block;font-size:10px;color:var(--muted);line-height:1.5}.metric strong{display:block;font-size:13px;margin-top:6px;overflow-wrap:anywhere}
+.quality{margin-top:15px}.quality-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-bottom:8px}
+.quality-row span{color:var(--muted)}.bar{height:7px;background:#263149;border-radius:20px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:15px}
+.detail-btn{border:1px solid var(--line);background:#14203a;color:var(--cyan);padding:8px 11px;border-radius:7px;cursor:pointer}
+.details{display:none;margin-top:13px;background:#0b1428;padding:13px;border-radius:9px;color:var(--muted);
+ font-size:11px;line-height:1.9;overflow-wrap:anywhere}.details.open{display:block}
+.details b{color:var(--text)}.flag{color:var(--amber)}
+
+.auto-detail-intro{margin:0 0 12px;padding:12px;border:1px solid rgba(105,167,255,.25);border-radius:9px;background:#101d34;line-height:1.8}
+.auto-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.auto-method{padding:13px;border:1px solid var(--line);border-radius:9px;background:#101d34}
+.auto-method h5{margin:0 0 7px;color:var(--cyan);font-size:13px}
+.auto-method p{margin:0;color:var(--muted);font-size:12px;line-height:1.85}
+.auto-finding{margin-top:8px;padding:10px;border-radius:8px;background:#0b1428;color:var(--text);font-size:12px;line-height:1.85}
+.auto-final{margin-top:13px;padding:15px;border:1px solid rgba(66,223,208,.3);border-radius:10px;background:rgba(66,223,208,.07);line-height:1.9}
+.auto-final h5{margin:0 0 8px;color:var(--cyan);font-size:14px}
+.auto-final p{margin:0 0 8px;font-size:13px}
+.auto-insight{margin-top:12px;padding:14px;border:1px solid rgba(105,167,255,.28);border-radius:10px;background:rgba(105,167,255,.07);line-height:1.9}
+.auto-insight h6{margin:0 0 7px;color:var(--blue);font-size:13px}
+.auto-insight p{margin:0 0 8px;color:var(--text);font-size:12px}
+.auto-insight .next-question{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted)}
+.rank-label{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:3px}
+.auto-meta-note{margin-top:10px;color:var(--muted);font-size:11px;line-height:1.8}
+@media(max-width:650px){.auto-method-grid{grid-template-columns:1fr}}
+
+
+.mode-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.mode-tab{padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:#111a30;color:var(--text);cursor:pointer;font-weight:700}
+.mode-tab.active{background:linear-gradient(100deg,var(--cyan),var(--blue));color:#06131c;border-color:transparent}
+.mode-panel[hidden]{display:none!important}
+.manual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.manual-slot{padding:15px;background:#0c1529;border:1px solid var(--line);border-radius:11px}
+.manual-slot h4{margin:0 0 12px;font-size:13px;color:var(--cyan)}
+.manual-slot .field{margin:10px 0}
+.manual-results{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.manual-results .card{background:#0b1428}
+.manual-note{padding:13px;border:1px solid rgba(66,223,208,.2);border-radius:9px;color:var(--muted);font-size:12px;line-height:1.8;margin-top:14px}
+.explain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.explain-box{background:#101d34;border:1px solid var(--line);border-radius:10px;padding:14px;line-height:1.8}
+.explain-box h5{margin:0 0 7px;color:var(--cyan);font-size:13px}
+.explain-box p{margin:0;color:var(--muted);font-size:12px}
+.final-conclusion{margin-top:14px;padding:16px;border-radius:11px;background:rgba(66,223,208,.08);border:1px solid rgba(66,223,208,.3);line-height:1.9}
+.final-conclusion h5{margin:0 0 8px;color:var(--cyan);font-size:14px}
+.final-conclusion p{margin:0;color:var(--text);font-size:13px}
+.manual-method-guide{margin:16px 0;padding:16px;border:1px solid rgba(105,167,255,.25);border-radius:12px;background:rgba(12,21,41,.9)}
+.manual-method-guide h4{margin:0 0 6px;color:var(--cyan);font-size:15px}
+.manual-method-guide>p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.8}
+.method-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.method-guide-card{padding:13px;border:1px solid var(--line);border-radius:9px;background:#101d34}
+.method-guide-card b{display:block;color:var(--cyan);font-size:13px;margin-bottom:6px}
+.method-guide-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.85}
+.final-findings{margin:10px 0 0;padding-inline-start:22px;color:var(--text);font-size:12px;line-height:2}
+@media(max-width:650px){.explain-grid,.method-guide-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.explain-grid{grid-template-columns:1fr}}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.guide{padding:15px;background:#0c1529;border:1px solid var(--line);border-radius:10px}
+.guide b{display:block;font-size:13px;margin-bottom:7px;color:var(--cyan)}.guide p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.callout{margin-top:16px;padding:14px;border-radius:10px;background:rgba(255,208,120,.07);
+ border:1px solid rgba(255,208,120,.2);color:#f1d9a9;font-size:11px;line-height:1.9}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+body[dir="rtl"]{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+body[dir="rtl"] .domain small{margin:8px 23px 0 0}
+body[dir="rtl"] .domain input{margin-inline-start:0}
+body[dir="rtl"] .imeta{direction:rtl}
+body[dir="rtl"] .hero p{line-height:2}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.results{grid-template-columns:1fr}}
+@media(max-width:650px){.container{padding:18px 13px}.domains,.controls,.guide-grid,.manual-grid{grid-template-columns:1fr}
+ .hero{padding:22px}.hero h2{font-size:23px}.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="brand"><div class="logo">⌘</div><div><h1 data-i18n="brand">Cross-Domain Intelligence</h1>
+ <p>EDIP · Development Intelligence Platform</p></div></div>
+ <div class="header-actions"><button class="lang-btn" id="languageBtn" onclick="toggleLanguage()">العربية</button>
+ <a class="btn-secondary" href="/ai" data-i18n="back">← Back to AI Hub</a></div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow" data-i18n="eyebrow">AI SYSTEM 04 · ADVANCED ANALYTICS</div>
+ <h2 data-i18n="heroTitle">Discover Hidden Development Relationships</h2>
+ <p data-i18n="heroText">Explore statistical relationships across Egypt's economic, environmental, and social indicators. Compare patterns, review data quality, and identify relationships that deserve further investigation.</p>
+</section>
+
+<div class="mode-tabs" role="tablist" aria-label="Analysis mode">
+ <button class="mode-tab active" id="autoModeBtn" onclick="switchMode('auto')" data-i18n="autoMode">Automatic Discovery</button>
+ <button class="mode-tab" id="manualModeBtn" onclick="switchMode('manual')" data-i18n="manualMode">Manual Analysis</button>
+</div>
+<section class="stats">
+ <div class="stat"><div class="stat-label" data-i18n="sIndicators">Available Indicators</div><div class="stat-value" id="statIndicators">--</div><div class="stat-note" data-i18n="sIndicatorsNote">Listed in the database</div></div>
+ <div class="stat"><div class="stat-label" data-i18n="sTested">Pairs Tested</div><div class="stat-value" id="statTested">--</div><div class="stat-note" data-i18n="sTestedNote">Cross-domain comparisons</div></div>
+ <div class="stat"><div class="stat-label" data-i18n="sValid">Valid Relationships</div><div class="stat-value" id="statValid">--</div><div class="stat-note" data-i18n="sValidNote">Passed overlap and variance checks</div></div>
+ <div class="stat"><div class="stat-label" data-i18n="sFdr">FDR-significant Pairs</div><div class="stat-value" id="statSignificant">--</div><div class="stat-note" data-i18n="sFdrNote">Adjusted q-value below 0.05</div></div>
+</section>
+
+<div id="autoPanel" class="mode-panel">
+<section class="panel">
+ <h3 data-i18n="configTitle">Analysis Configuration</h3>
+ <p class="sub" data-i18n="configSub">Choose at least two development domains, then set the statistical analysis options.</p>
+ <div class="domains">
+  <div class="domain"><input type="checkbox" id="economy" checked><label for="economy" data-i18n="economy">Economy</label><small data-i18n="economyDesc">Growth, trade, inflation, employment and other economic indicators.</small></div>
+  <div class="domain"><input type="checkbox" id="environment" checked><label for="environment" data-i18n="environment">Environment</label><small data-i18n="environmentDesc">Energy, water, emissions, waste and natural resources.</small></div>
+  <div class="domain"><input type="checkbox" id="social" checked><label for="social" data-i18n="social">Social</label><small data-i18n="socialDesc">Health, education, poverty, employment and human development.</small></div>
+ </div>
+ <div class="controls">
+  <div class="field"><label data-i18n="metricLabel" for="metric">Correlation method</label><select id="metric">
+   <option value="detrended" data-i18n="detrended">Detrended correlation</option>
+   <option value="raw" data-i18n="raw">Raw-level correlation</option>
+   <option value="first_difference" data-i18n="difference">First-difference correlation</option>
+  </select></div>
+  <div class="field"><label data-i18n="overlapLabel" for="minOverlap">Minimum overlapping years</label><input type="number" id="minOverlap" value="8" min="8" max="55"></div>
+  <div class="field"><label data-i18n="topLabel" for="top">Number of results</label><select id="top"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="100">100</option></select></div>
+ </div>
+ <button class="primary" id="discoverBtn" onclick="runDiscovery()" data-i18n="run">✦ Run Automatic Discovery</button>
+ <div class="status" id="status" data-i18n="ready">Engine ready. Select your settings and start the analysis.</div>
+ <div class="loading" id="loading" data-i18n="loading">Analyzing indicator pairs. This may take a little time...</div>
+</section>
+
+<section class="panel">
+ <div class="results-head"><div><h3 data-i18n="resultsTitle">Discovered Relationships</h3>
+ <p class="sub" data-i18n="resultsSub">Each result is a statistical association for review, not proof of cause and effect.</p></div>
+ <span class="count" id="resultCount">0 RESULTS</span></div>
+ <div class="results" id="results"><div class="empty" data-i18n="empty">No results yet. Run Automatic Discovery to find cross-domain relationships.</div></div>
+</section>
+
+</div>
+
+<section id="manualPanel" class="panel mode-panel" hidden>
+ <h3 data-i18n="manualTitle">Manual Indicator Analysis</h3>
+ <p class="sub" data-i18n="manualSub">Choose two or three eligible indicators from the EDIP database. Each selected indicator must belong to a different domain.</p>
+ <div class="field" style="max-width:260px"><label for="manualCount" data-i18n="indicatorCount">Number of indicators</label>
+ <select id="manualCount" onchange="setManualCount()"><option value="2">2</option><option value="3">3</option></select></div>
+ <div class="manual-grid" id="manualSlots"></div>
+ <button class="primary" id="manualRunBtn" onclick="runManualAnalysis()" data-i18n="manualRun">✦ Analyze Selected Indicators</button>
+ <div class="status" id="manualStatus" data-i18n="manualReady">Choose indicators to begin.</div>
+ <div class="loading" id="manualLoading" data-i18n="manualLoading">Analyzing selected indicators...</div>
+ <div id="manualMethodGuide" class="manual-method-guide"></div>
+ <div class="manual-results" id="manualResults"><div class="empty" data-i18n="manualEmpty">Your detailed comparison report will appear here.</div></div>
+ <div class="manual-note" data-i18n="manualCaution">With three indicators, the system performs three separate pairwise comparisons. This is not a joint multivariate model and does not establish causality.</div>
+</section>
+
+<section class="panel">
+ <h3 data-i18n="guideTitle">How to Read the Results</h3>
+ <p class="sub" data-i18n="guideSub">Use these definitions when reviewing the results or explaining them during your project discussion.</p>
+ <div class="guide-grid">
+  <div class="guide"><b data-i18n="pearsonTitle">Pearson correlation</b><p data-i18n="pearsonText">Measures the strength and direction of a linear relationship. Values close to +1 indicate a strong positive pattern; values close to -1 indicate a strong negative pattern; values near 0 indicate a weak linear pattern.</p></div>
+  <div class="guide"><b data-i18n="spearmanTitle">Spearman correlation</b><p data-i18n="spearmanText">Measures whether two indicators tend to move in the same or opposite order, even when the relationship is not strictly linear.</p></div>
+  <div class="guide"><b data-i18n="fdrTitle">FDR-adjusted q-value</b><p data-i18n="fdrText">Adjusts statistical results because many pairs are tested. A q-value below 0.05 passes this screening threshold; it does not prove the relationship is real or causal.</p></div>
+  <div class="guide"><b data-i18n="rawTitle">Raw-level analysis</b><p data-i18n="rawText">Compares the original indicator values. Shared long-term trends can make this correlation look strong even when short-term movements differ.</p></div>
+  <div class="guide"><b data-i18n="diffTitle">First-difference analysis</b><p data-i18n="diffText">Compares year-to-year changes instead of the original levels. It helps investigate whether increases or decreases occur together.</p></div>
+  <div class="guide"><b data-i18n="detrendedTitle">Detrended analysis</b><p data-i18n="detrendedText">Removes a fitted linear time trend from each series before comparing the remaining variation. It is a useful check, but it does not remove every time-series problem.</p></div>
+ </div>
+ <div class="callout" data-i18n="caution">Important: correlation does not establish causation. Annual data can be serially dependent, which may make conventional p-values too optimistic. The Quality Score is a heuristic review aid based on coverage, metadata and consistency; it is not a probability or a measure of causal validity. Always check indicator definitions, units and sources before presenting a conclusion.</div>
+</section>
+<footer data-i18n="footer">EDIP · Egypt Development Intelligence Platform · Cross-Domain Intelligence</footer>
+</div>
+
+<script>
+const translations = {
+ en:{
+  brand:"Cross-Domain Intelligence",back:"← Back to AI Hub",eyebrow:"AI SYSTEM 04 · ADVANCED ANALYTICS",
+  heroTitle:"Discover Hidden Development Relationships",heroText:"Explore statistical relationships across Egypt's economic, environmental, and social indicators. Compare patterns, review data quality, and identify relationships that deserve further investigation.",
+  sIndicators:"Available Indicators",sIndicatorsNote:"Listed in the database",sTested:"Pairs Tested",sTestedNote:"Cross-domain comparisons",sValid:"Valid Relationships",sValidNote:"Passed overlap and variance checks",sFdr:"FDR-significant Pairs",sFdrNote:"Adjusted q-value below 0.05",
+  configTitle:"Analysis Configuration",configSub:"Choose at least two development domains, then set the statistical analysis options.",
+  economy:"Economy",economyDesc:"Growth, trade, inflation, employment and other economic indicators.",environment:"Environment",environmentDesc:"Energy, water, emissions, waste and natural resources.",social:"Social",socialDesc:"Health, education, poverty, employment and human development.",
+  metricLabel:"Correlation method",detrended:"Detrended correlation",raw:"Raw-level correlation",difference:"First-difference correlation",overlapLabel:"Minimum overlapping years",topLabel:"Number of results",run:"✦ Run Automatic Discovery",ready:"Engine ready. Select your settings and start the analysis.",loading:"Analyzing indicator pairs. This may take a little time...",
+  resultsTitle:"Discovered Relationships",resultsSub:"Each result is a statistical association for review, not proof of cause and effect.",empty:"No results yet. Run Automatic Discovery to find cross-domain relationships.",
+  guideTitle:"How to Read the Results",guideSub:"Use these definitions when reviewing the results or explaining them during your project discussion.",
+  pearsonTitle:"Pearson correlation",pearsonText:"Measures the strength and direction of a linear relationship. Values close to +1 indicate a strong positive pattern; values close to -1 indicate a strong negative pattern; values near 0 indicate a weak linear pattern.",
+  spearmanTitle:"Spearman correlation",spearmanText:"Measures whether two indicators tend to move in the same or opposite order, even when the relationship is not strictly linear.",
+  fdrTitle:"FDR-adjusted q-value",fdrText:"Adjusts statistical results because many pairs are tested. A q-value below 0.05 passes this screening threshold; it does not prove the relationship is real or causal.",
+  rawTitle:"Raw-level analysis",rawText:"Compares the original indicator values. Shared long-term trends can make this correlation look strong even when short-term movements differ.",
+  diffTitle:"First-difference analysis",diffText:"Compares year-to-year changes instead of the original levels. It helps investigate whether increases or decreases occur together.",
+  detrendedTitle:"Detrended analysis",detrendedText:"Removes a fitted linear time trend from each series before comparing the remaining variation. It is a useful check, but it does not remove every time-series problem.",
+  caution:"Important: correlation does not establish causation. Annual data can be serially dependent, which may make conventional p-values too optimistic. The Quality Score is a heuristic review aid based on coverage, metadata and consistency; it is not a probability or a measure of causal validity. Always check indicator definitions, units and sources before presenting a conclusion.",
+  footer:"EDIP · Egypt Development Intelligence Platform · Cross-Domain Intelligence",
+  atLeastTwo:"Please select at least two domains.",overlapError:"Minimum overlap must be an integer between 8 and 55 years.",running:"Running the statistical analysis...",done:"Analysis completed. Review the ranked relationships below.",error:"Analysis failed: ",noValid:"No valid relationships were found with these settings.",
+  positive:"Positive association",negative:"Negative association",pearson:"Pearson r",spearman:"Spearman ρ",qvalue:"FDR q-value",quality:"Data-quality review score",overlap:"overlapping years",details:"View explanation",hide:"Hide explanation",rawMetric:"Raw-level Pearson",diffMetric:"First-difference Pearson",detrendMetric:"Detrended Pearson",fdrYes:"Passed FDR threshold",fdrNo:"Did not pass FDR threshold",possibleDup:"Possible same concept",noDup:"No name-based duplicate flag",flags:"Review notes",noFlags:"No automated review flags",unit:"Unit",notAvailable:"Not available",results:"results",of:"of",period:"Period",qualityNote:"Heuristic score — not a probability.",
+  pearsonHeading:"1. Pearson — original values",spearmanHeading:"2. Spearman — ranked values",differenceHeading:"3. First Difference — annual changes",detrendedHeading:"4. Detrended — after removing time trend",finalConclusion:"Final research conclusion",years:"years",
+  strengthNegligible:"negligible",strengthWeak:"weak",strengthLowModerate:"weak to moderate",strengthModerate:"moderate",strengthStrong:"strong",noDirection:"no clear direction",metricUnavailable:"This check could not be calculated from the available data.",
+  pearsonExplain:"Pearson compares the original yearly values. Its value is {value}, which indicates a {strength} {direction} linear association between the two indicators. It does not tell us that one indicator causes the other.",
+  spearmanExplain:"Spearman compares the ranking/order of the yearly values rather than requiring a straight-line relationship. Its value is {value}, indicating a {strength} {direction} ranked association. It is a second view of the same data, not a separate causal test.",
+  differenceExplain:"First Difference compares year-to-year changes (this year's value minus the previous year's value) for both indicators. Its value is {value}, indicating a {strength} {direction} association between annual changes. A value near zero means the indicators' yearly increases/decreases do not move together clearly.",
+  detrendedExplain:"Detrended analysis first estimates and removes each indicator's linear time trend, then correlates what remains. Its value is {value}, indicating a {strength} {direction} association after that trend is removed. This helps check whether the original result may be driven by long-term movement over time.",
+  conclusionUnavailable:"A reliable overall conclusion cannot be generated because the original Pearson result is unavailable.",
+  conclusionNoRaw:"The original-value result (r = {value}) is close to zero, so this analysis does not show a clear linear association in the original values.",
+  conclusionNotRobust:"The original values show a {strength} association (r = {value}), but the change/trend checks are weak. The observed relationship is therefore not consistent across methods and may be driven by long-term trends rather than year-to-year co-movement.",
+  conclusionConsistent:"The original values show a {strength} association (r = {value}), and the available change/trend checks broadly keep the same direction. This is a more consistent statistical association, but it still does not prove causation.",
+  conclusionMixed:"The original values show a {strength} association (r = {value}), but the change/trend checks differ in direction or strength. The evidence is mixed, so do not describe it as a stable relationship without further investigation.",
+
+  autoGuideTitle:"What does each test do?",
+  autoGuideIntro:"The system checks the same indicator pair in four different ways. Read all four before deciding what the relationship means.",
+  autoPearsonWhat:"Compares the original yearly values. It measures whether higher values in one indicator tend to appear with higher or lower values in the other.",
+  autoSpearmanWhat:"Compares the ranking of years, not the exact distances between values. It checks whether relatively high years in one indicator are also relatively high or low in the other.",
+  autoDiffWhat:"Compares annual changes instead of levels: this year minus last year for each indicator. It asks whether increases and decreases happen together.",
+  autoDetrendedWhat:"Removes each indicator's estimated long-term time trend, then compares what remains. It checks whether the original relationship may mainly reflect both indicators changing over time.",
+  autoResultTitle:"What did this test find?",
+  autoConclusionTitle:"What do the four tests tell us together?",
+  autoConclusionCaution:"This is an exploratory statistical interpretation, not proof of cause and effect.",
+  autoRankLabel:"Ranking score uses",autoPairInsightTitle:"What does the pattern mean?",autoPairInsightIntro:"Read the four results together; the strongest single number should not be treated as the whole story.",autoAgreementStrong:"The original-value, annual-change and detrended results mostly point in the same direction. This suggests the association is visible in more than one view of the data, although it is still not causal evidence.",autoTrendOnly:"The original values show an association, but the annual-change and detrended checks are weak. The pattern may reflect long-term movement rather than the indicators changing together from year to year.",autoMixedPattern:"The tests do not tell one consistent story: the strength or direction changes across methods. Treat this as a mixed finding and investigate the data and context before drawing a conclusion.",autoNoClearPattern:"The original-value relationship is close to zero. These data do not show a clear linear association in the original levels.",autoQPassed:"The pair passed the multiple-testing screening threshold (q < 0.05). This supports prioritizing it for review, but does not prove the association is causal or free from time-series bias.",autoQNotPassed:"The pair did not pass the multiple-testing screening threshold (q < 0.05). The observed coefficient may still be worth exploring, but statistical evidence is not strong enough under this screen.",autoQUnavailable:"The adjusted q-value is unavailable, so this report cannot state whether the pair passed the multiple-testing screen.",autoResearchTitle:"What is worth investigating next?",autoResearchPrompt:"A useful next step is to check the indicator definitions, original sources, units and any major policy or economic changes during the shared period. Then test plausible third factors before suggesting an explanation.",autoResearchQuestion:"Research question to explore",autoResearchQuestionText:"What other factors changed during the same years and could help explain the observed association?",autoRankRaw:"original-value Pearson",autoRankDiff:"first-difference Pearson",autoRankDet:"detrended Pearson",autoPairLimit:"This is an association between two recorded indicators. It does not show which indicator influences the other, and omitted factors may explain some or all of the pattern.",
+  autoQExplain:"The adjusted q-value is used to screen results when many pairs are tested. A value below 0.05 passes this screening threshold; it does not prove causality.",
+  autoQualityExplain:"The quality score is a review aid based on data coverage and metadata. It is not the probability that the relationship is correct.",
+  autoNoRaw:"The original-value Pearson result is close to zero. The data do not show a clear linear relationship in the original values.",
+  autoWeakRobust:"The original values show a {strength} association, but the annual-change and/or detrended checks are weak. The apparent relationship is not consistent across the different views.",
+  autoConsistent:"The original values show a {strength} association, and the available change/trend checks generally keep the same direction. This is a more consistent association, but it still does not establish causation.",
+  autoMixed:"The original values show a {strength} association, but the other checks disagree in direction or strength. The evidence is mixed and needs further investigation.",
+  autoDirectionPositive:"positive",autoDirectionNegative:"negative",autoDirectionNone:"near zero / no clear direction",
+  correlationNotCausation:"Important: correlation is not a percentage, does not measure impact, and does not prove cause and effect. Treat this as an exploratory statistical finding."
+ },
+ ar:{
+  brand:"تحليل العلاقات بين المجالات",back:"العودة إلى مركز الذكاء الاصطناعي ←",eyebrow:"النظام الرابع · التحليلات المتقدمة",
+  heroTitle:"اكتشف العلاقات بين مؤشرات التنمية",heroText:"حلّل الارتباطات الإحصائية بين مؤشرات الاقتصاد والبيئة والمجتمع في مصر. قارن الأنماط، وراجع جودة البيانات، وحدد العلاقات التي تستحق دراسة أعمق.",
+  sIndicators:"المؤشرات المتاحة",sIndicatorsNote:"المؤشرات المسجلة في قاعدة البيانات",sTested:"العلاقات المختبرة",sTestedNote:"مقارنات بين مجالات مختلفة",sValid:"العلاقات الصالحة للتحليل",sValidNote:"اجتازت فحوص التداخل والتباين",sFdr:"علاقات اجتازت FDR",sFdrNote:"قيمة q المعدلة أقل من 0.05",
+  configTitle:"إعداد التحليل",configSub:"اختر مجالين على الأقل، ثم حدد طريقة التحليل الإحصائي.",
+  economy:"الاقتصاد",economyDesc:"النمو والتجارة والتضخم والتوظيف والمؤشرات الاقتصادية الأخرى.",environment:"البيئة",environmentDesc:"الطاقة والمياه والانبعاثات والمخلفات والموارد الطبيعية.",social:"المجتمع",socialDesc:"الصحة والتعليم والفقر والتوظيف والتنمية البشرية.",
+  metricLabel:"طريقة قياس الارتباط",detrended:"الارتباط بعد إزالة الاتجاه العام",raw:"الارتباط بالقيم الأصلية",difference:"الارتباط بين التغيرات السنوية",overlapLabel:"أقل عدد سنوات مشتركة",topLabel:"عدد النتائج المعروضة",run:"✦ ابدأ اكتشاف العلاقات",ready:"المحرك جاهز. حدد الإعدادات وابدأ التحليل.",loading:"جاري تحليل أزواج المؤشرات. قد تستغرق العملية بعض الوقت...",
+  resultsTitle:"العلاقات المكتشفة",resultsSub:"كل نتيجة تمثل ارتباطًا إحصائيًا يحتاج إلى تفسير ومراجعة، وليست دليلًا على أن أحد المؤشرين يسبب الآخر.",empty:"لا توجد نتائج حتى الآن. اضغط على «ابدأ اكتشاف العلاقات» لبدء التحليل.",
+  guideTitle:"كيف تقرأ النتائج؟",guideSub:"استخدم التوضيحات التالية لفهم النتائج وشرحها أثناء مناقشة المشروع.",
+  pearsonTitle:"معامل ارتباط بيرسون",pearsonText:"يقيس قوة واتجاه العلاقة الخطية. الاقتراب من +1 يعني ارتباطًا طرديًا قويًا، والاقتراب من -1 يعني ارتباطًا عكسيًا قويًا، والاقتراب من الصفر يعني ضعف العلاقة الخطية.",
+  spearmanTitle:"معامل ارتباط سبيرمان",spearmanText:"يقيس ما إذا كان المؤشران يتحركان غالبًا في الاتجاه أو الترتيب نفسه أو في اتجاهين متعاكسين، حتى لو لم تكن العلاقة خطية تمامًا.",
+  fdrTitle:"قيمة q بعد تصحيح FDR",fdrText:"تُعدّل نتائج الاختبارات لأن النظام يختبر عددًا كبيرًا من أزواج المؤشرات. قيمة أقل من 0.05 تعني اجتياز حد الفحص الإحصائي، لكنها لا تثبت أن العلاقة حقيقية أو سببية.",
+  rawTitle:"تحليل القيم الأصلية",rawText:"يقارن القيم الأصلية للمؤشرين. وقد يظهر ارتباط قوي بسبب اتجاه طويل الأجل مشترك، حتى لو كانت التغيرات السنوية مختلفة.",
+  diffTitle:"تحليل التغيرات السنوية",diffText:"يقارن مقدار التغير من سنة إلى السنة التالية بدلًا من مقارنة القيم الأصلية. يساعدنا على معرفة ما إذا كانت الزيادة أو النقصان تحدث معًا.",
+  detrendedTitle:"التحليل بعد إزالة الاتجاه العام",detrendedText:"يزيل اتجاهًا خطيًا زمنيًا مقدرًا من كل سلسلة، ثم يقارن التغيرات المتبقية. هذا فحص مفيد، لكنه لا يعالج كل مشكلات تحليل السلاسل الزمنية.",
+  caution:"تنبيه مهم: الارتباط لا يثبت السببية. وقد تكون بيانات السنوات المتتابعة مترابطة زمنيًا، مما يجعل قيم الدلالة الإحصائية التقليدية أكثر تفاؤلًا من اللازم. درجة جودة البيانات تقييم استرشادي يعتمد على التغطية والبيانات الوصفية واتساق النتائج؛ وليست احتمالًا لصحة العلاقة أو مقياسًا للسببية. راجع تعريف المؤشرات ووحدات القياس والمصادر قبل عرض أي استنتاج.",
+  footer:"منصة ذكاء التنمية المصرية EDIP · تحليل العلاقات بين المجالات",
+  atLeastTwo:"من فضلك اختر مجالين على الأقل.",overlapError:"يجب أن يكون عدد السنوات المشتركة رقمًا صحيحًا بين 8 و55.",running:"جاري تنفيذ التحليل الإحصائي...",done:"اكتمل التحليل. راجع العلاقات المرتبة بالأسفل.",error:"تعذر تنفيذ التحليل: ",noValid:"لم يتم العثور على علاقات صالحة بالإعدادات الحالية.",
+  positive:"ارتباط طردي",negative:"ارتباط عكسي",pearson:"بيرسون r",spearman:"سبيرمان ρ",qvalue:"قيمة q بعد FDR",quality:"درجة مراجعة جودة البيانات",overlap:"سنوات مشتركة",details:"عرض التفسير",hide:"إخفاء التفسير",rawMetric:"بيرسون للقيم الأصلية",diffMetric:"بيرسون للتغيرات السنوية",detrendMetric:"بيرسون بعد إزالة الاتجاه",fdrYes:"اجتاز حد FDR",fdrNo:"لم يجتز حد FDR",possibleDup:"احتمال تشابه المفهوم",noDup:"لا يوجد تنبيه تشابه اسمي",flags:"ملاحظات للمراجعة",noFlags:"لا توجد تنبيهات آلية",unit:"الوحدة",notAvailable:"غير متاح",results:"نتائج",of:"من",period:"الفترة",qualityNote:"تقييم استرشادي وليس احتمالًا.",
+  pearsonHeading:"١. بيرسون — القيم الأصلية",spearmanHeading:"٢. سبيرمان — ترتيب القيم",differenceHeading:"٣. الفروق الأولى — التغير السنوي",detrendedHeading:"٤. إزالة الاتجاه الزمني",finalConclusion:"الاستنتاج النهائي للتحليل",years:"سنة",
+  strengthNegligible:"شبه معدوم",strengthWeak:"ضعيف",strengthLowModerate:"ضعيف إلى متوسط",strengthModerate:"متوسط",strengthStrong:"قوي",noDirection:"بلا اتجاه واضح",metricUnavailable:"لم يمكن حساب هذا الاختبار من البيانات المتاحة.",
+  pearsonExplain:"بيرسون يقارن القيم السنوية الأصلية للمؤشرين. النتيجة {value}، وتشير إلى ارتباط خطي {direction} {strength}. هذا لا يعني أن أحد المؤشرين يسبب الآخر.",
+  spearmanExplain:"سبيرمان يقارن ترتيب القيم السنوية: هل السنوات ذات القيم الأعلى في مؤشر تميل لأن تكون أعلى في المؤشر الآخر؟ النتيجة {value}، وتشير إلى ارتباط في الترتيب {direction} {strength}. هو زاوية قياس أخرى لنفس البيانات، وليس اختبارًا للسببية.",
+  differenceExplain:"الفروق الأولى تقارن التغير من سنة للسنة التالية في كل مؤشر، بدل مقارنة القيم نفسها. النتيجة {value}، وتشير إلى ارتباط {direction} {strength} بين التغيرات السنوية. إذا كانت قريبة من الصفر، فهذا يعني أن زيادات ونقصانات المؤشرين لا تتحرك معًا بشكل واضح.",
+  detrendedExplain:"هنا يقدّر النظام الاتجاه الزمني العام لكل مؤشر ويزيله، ثم يقارن التغيرات المتبقية. النتيجة {value}، وتشير إلى ارتباط {direction} {strength} بعد إزالة الاتجاه. يساعدنا ذلك على معرفة هل الارتباط الأصلي قد يكون ناتجًا عن اتجاه طويل الأجل مع مرور السنوات.",
+  conclusionUnavailable:"لا يمكن تكوين استنتاج إجمالي موثوق لأن نتيجة بيرسون للقيم الأصلية غير متاحة.",
+  conclusionNoRaw:"نتيجة القيم الأصلية (r = {value}) قريبة من الصفر؛ لذلك لا يظهر التحليل ارتباطًا خطيًا واضحًا بين القيم الأصلية للمؤشرين.",
+  conclusionNotRobust:"القيم الأصلية تُظهر ارتباطًا {strength} (r = {value})، لكن اختبارات التغير السنوي وإزالة الاتجاه ضعيفة. لذلك العلاقة لا تظهر بشكل متسق عبر طرق التحليل، وقد يكون الارتباط الأصلي مرتبطًا بالاتجاه طويل الأجل أكثر من ارتباط التغيرات السنوية.",
+  conclusionConsistent:"القيم الأصلية تُظهر ارتباطًا {strength} (r = {value})، والاختبارات المتاحة للتغير والاتجاه تحتفظ عمومًا بالاتجاه نفسه. هذا يجعل الارتباط أكثر اتساقًا إحصائيًا، لكنه لا يثبت السببية.",
+  conclusionMixed:"القيم الأصلية تُظهر ارتباطًا {strength} (r = {value})، لكن اختبارات التغير وإزالة الاتجاه تختلف في القوة أو الاتجاه. الأدلة هنا مختلطة، ولا يصح وصف العلاقة بأنها ثابتة دون دراسة إضافية.",
+
+  autoGuideTitle:"قبل قراءة النتيجة: كل اختبار بيعمل إيه؟",
+  autoGuideIntro:"النظام بيفحص نفس المؤشرين بأربع طرق مختلفة. لازم تقرأ النتائج مع بعض قبل ما تحكم على طبيعة العلاقة.",
+  autoPearsonWhat:"بيقارن القيم السنوية الأصلية للمؤشرين. يعني هل السنوات اللي قيمة المؤشر الأول فيها أعلى، بتكون قيمة المؤشر التاني فيها أعلى أو أقل غالبًا؟",
+  autoSpearmanWhat:"بيقارن ترتيب السنوات مش الفروق الرقمية نفسها. يعني هل السنوات الأعلى نسبيًا في المؤشر الأول بتكون أعلى أو أقل نسبيًا في المؤشر التاني؟",
+  autoDiffWhat:"بيقارن التغير السنوي بدل القيم الأصلية: قيمة السنة الحالية ناقص السنة السابقة لكل مؤشر. وبيسأل هل الزيادة أو النقصان في المؤشرين بيحصلوا مع بعض؟",
+  autoDetrendedWhat:"بيقدّر الاتجاه العام لكل مؤشر مع مرور السنين، ويزيله، وبعد كده يقارن الجزء المتبقي. الهدف نعرف هل الارتباط الأصلي ممكن يكون سببه إن المؤشرين بيتغيروا مع الزمن فقط.",
+  autoResultTitle:"الاختبار ده اكتشف إيه؟",
+  autoConclusionTitle:"الخلاصة: الاختبارات الأربعة بتقولنا إيه مع بعض؟",
+  autoConclusionCaution:"ده تفسير إحصائي استكشافي، مش دليل إن مؤشرًا تسبب في تغير المؤشر الآخر.",
+  autoRankLabel:"الترتيب محسوب باستخدام",autoPairInsightTitle:"نفهم النتائج مع بعض إزاي؟",autoPairInsightIntro:"اقرأ الاختبارات الأربعة معًا؛ ماينفعش نحكم من أقوى رقم لوحده.",autoAgreementStrong:"نتائج القيم الأصلية والتغيرات السنوية وإزالة الاتجاه بتشير غالبًا لنفس الاتجاه. ده معناه إن الارتباط ظاهر من أكتر من زاوية في البيانات، لكنه يظل ارتباطًا إحصائيًا مش دليل سببية.",autoTrendOnly:"القيم الأصلية بتظهر ارتباطًا، لكن فحص التغيرات السنوية وإزالة الاتجاه ضعيف. النمط ممكن يكون مرتبطًا بالحركة طويلة الأجل للمؤشرين، مش بالضرورة إن تغيرهما السنوي بيحصل مع بعض.",autoMixedPattern:"الاختبارات مش بتدي صورة واحدة متفقة؛ قوة العلاقة أو اتجاهها بيتغير من طريقة للتانية. اعتبر النتيجة مختلطة، وراجع البيانات والسياق قبل ما تستنتج.",autoNoClearPattern:"الارتباط في القيم الأصلية قريب من الصفر؛ البيانات دي مش بتظهر علاقة خطية واضحة بين القيم الأصلية للمؤشرين.",autoQPassed:"العلاقة اجتازت حد الفحص بعد تصحيح تعدد الاختبارات (q < 0.05). ده يدعم وضعها ضمن العلاقات الجديرة بالمراجعة، لكنه لا يثبت السببية ولا يستبعد مشكلات السلاسل الزمنية.",autoQNotPassed:"العلاقة لم تجتز حد الفحص بعد تصحيح تعدد الاختبارات (q < 0.05). ممكن تظل تستحق الاستكشاف، لكن الدليل الإحصائي غير كافٍ وفق هذا الفحص.",autoQUnavailable:"قيمة q المعدلة غير متاحة؛ لذلك لا يمكن تحديد هل العلاقة اجتازت فحص تعدد الاختبارات أم لا.",autoResearchTitle:"إيه اللي يستحق ندرسه بعد كده؟",autoResearchPrompt:"الخطوة المفيدة التالية هي مراجعة تعريف المؤشرين ومصادرهما ووحداتهما، ومعرفة التغيرات والسياسات المهمة خلال الفترة المشتركة. بعد كده نختبر عوامل ثالثة محتملة قبل اقتراح تفسير.",autoResearchQuestion:"سؤال بحثي ممكن ندرسه",autoResearchQuestionText:"إيه العوامل الأخرى اللي اتغيرت في نفس السنوات وممكن تساعدنا نفهم الارتباط اللي ظهر؟",autoRankRaw:"بيرسون للقيم الأصلية",autoRankDiff:"بيرسون للتغيرات السنوية",autoRankDet:"بيرسون بعد إزالة الاتجاه",autoPairLimit:"دي علاقة إحصائية بين مؤشرين مسجلين، ومابتوضحش مين بيأثر في مين. كمان ممكن تكون فيه عوامل غير موجودة في التحليل بتفسر جزءًا من النمط أو كله.",
+  autoQExplain:"قيمة q المعدلة بتساعدنا نراجع النتائج لما النظام يختبر أزواجًا كتير. لو أقل من 0.05 بتجتاز حد الفحص الإحصائي، لكنها مش إثبات للسببية.",
+  autoQualityExplain:"درجة الجودة أداة لمراجعة التغطية والبيانات الوصفية. مش معناها إن احتمال صحة العلاقة هو نفس الدرجة دي.",
+  autoNoRaw:"نتيجة بيرسون للقيم الأصلية قريبة من الصفر؛ لذلك البيانات لا تُظهر ارتباطًا خطيًا واضحًا بين القيم الأصلية للمؤشرين.",
+  autoWeakRobust:"القيم الأصلية بتظهر ارتباطًا {strength}، لكن اختبارات التغير السنوي و/أو إزالة الاتجاه ضعيفة. يعني العلاقة الظاهرة مش ثابتة بنفس الشكل في طرق الفحص المختلفة.",
+  autoConsistent:"القيم الأصلية بتظهر ارتباطًا {strength}، والاختبارات المتاحة للتغير وإزالة الاتجاه بتحافظ عمومًا على نفس الاتجاه. ده ارتباط أكثر اتساقًا، لكنه لا يثبت السببية.",
+  autoMixed:"القيم الأصلية بتظهر ارتباطًا {strength}، لكن الاختبارات الأخرى مختلفة في الاتجاه أو القوة. الأدلة مختلطة ومحتاجة دراسة إضافية.",
+  autoDirectionPositive:"طردي",autoDirectionNegative:"عكسي",autoDirectionNone:"قريب من الصفر / بلا اتجاه واضح",
+  correlationNotCausation:"مهم: معامل الارتباط ليس نسبة مئوية، ولا يقيس حجم التأثير، ولا يثبت أن أحد المؤشرين يسبب الآخر. اعتبر النتيجة مؤشرًا إحصائيًا استكشافيًا يحتاج إلى تفسير."
+ }
+};
+let currentLang="en";
+let lastResults=[];
+
+function t(key){return translations[currentLang][key]||translations.en[key]||key}
+function toggleLanguage(){
+ currentLang=currentLang==="en"?"ar":"en";
+ document.documentElement.lang=currentLang;
+ document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+ document.body.dir=currentLang==="ar"?"rtl":"ltr";
+ document.getElementById("languageBtn").textContent=currentLang==="en"?"العربية":"English";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[currentLang][key])el.textContent=translations[currentLang][key];
+ });
+ if(lastResults.length)renderResults(lastResults);
+ else document.getElementById("resultCount").textContent=`0 ${t("results").toUpperCase()}`;
+ if(lastManualData)renderManualReport(lastManualData);
+ if(document.getElementById("manualSlots").children.length)setManualCountPreserve();
+}
+function fmt(v){return v===null||v===undefined||!Number.isFinite(Number(v))?t("notAvailable"):Number(v).toFixed(3)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+async function loadInitialIndicators(){
+ try{
+  const r=await fetch("/api/cross-domain/indicators");
+  if(!r.ok)throw new Error("API");
+  const d=await r.json();
+  document.getElementById("statIndicators").textContent=d.count??"--";
+ }catch(e){console.error("Indicator count:",e)}
+}
+async function runDiscovery(){
+ const domains=[];
+ if(document.getElementById("economy").checked)domains.push("Economy");
+ if(document.getElementById("environment").checked)domains.push("Environment");
+ if(document.getElementById("social").checked)domains.push("Social");
+ if(domains.length<2){document.getElementById("status").textContent=t("atLeastTwo");return}
+ const minOverlap=Number(document.getElementById("minOverlap").value);
+ if(!Number.isInteger(minOverlap)||minOverlap<8||minOverlap>55){document.getElementById("status").textContent=t("overlapError");return}
+ const btn=document.getElementById("discoverBtn"),loading=document.getElementById("loading");
+ btn.disabled=true;loading.classList.add("show");document.getElementById("status").textContent=t("running");
+ try{
+  const response=await fetch("/api/cross-domain/discover",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({domains,min_overlap:minOverlap,metric:document.getElementById("metric").value,top:Number(document.getElementById("top").value)})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Request failed");
+  if(!data.summary||!Array.isArray(data.results))throw new Error("Unexpected API response");
+  lastResults=data.results;updateStats(data.summary);renderResults(lastResults);
+  document.getElementById("status").textContent=data.results.length?t("done"):t("noValid");
+ }catch(e){document.getElementById("status").textContent=t("error")+e.message;console.error(e)}
+ finally{btn.disabled=false;loading.classList.remove("show")}
+}
+function updateStats(s){
+ document.getElementById("statIndicators").textContent=s.eligible_indicators??"--";
+ document.getElementById("statTested").textContent=s.cross_domain_pairs_tested??"--";
+ document.getElementById("statValid").textContent=s.valid_pairs_ranked??"--";
+ document.getElementById("statSignificant").textContent=s.fdr_significant_pairs??"--";
+}
+function autoDirection(value){
+ if(value===null||value===undefined||!Number.isFinite(Number(value))||Math.abs(Number(value))<0.1)return t("autoDirectionNone");
+ return Number(value)>0?t("autoDirectionPositive"):t("autoDirectionNegative");
+}
+function autoStrength(value){
+ if(value===null||value===undefined||!Number.isFinite(Number(value)))return t("notAvailable");
+ return strengthText(Number(value));
+}
+function autoExplain(value,kind){
+ if(value===null||value===undefined||!Number.isFinite(Number(value)))return t("metricUnavailable");
+ const v=Number(value),strength=autoStrength(v),direction=autoDirection(v);
+ const templates={
+  pearson:currentLang==="ar"?
+   `القيمة ${fmt(v)} بتشير إلى ارتباط خطي ${direction} ${strength} بين القيم الأصلية. يعني ده وصف لطريقة تحرك المؤشرين معًا، مش دليل إن واحد سبب التاني.`:
+   `The value ${fmt(v)} indicates a ${strength} ${direction} linear association in the original values. This describes how the indicators move together; it does not mean one causes the other.`,
+  spearman:currentLang==="ar"?
+   `القيمة ${fmt(v)} بتشير إلى تشابه ${direction} ${strength} في ترتيب السنوات. يعني بنقارن ترتيب السنوات الأعلى والأقل في المؤشرين، مش مقدار الفرق بين القيم.`:
+   `The value ${fmt(v)} indicates a ${strength} ${direction} association in yearly rankings. It compares which years rank higher or lower, not the size of the gaps between values.`,
+  difference:currentLang==="ar"?
+   `القيمة ${fmt(v)} بتشير إلى ارتباط ${direction} ${strength} بين التغيرات السنوية. يعني بنشوف هل الزيادة أو النقصان من سنة للتانية بيحصلوا مع بعض.`:
+   `The value ${fmt(v)} indicates a ${strength} ${direction} association between annual changes. It checks whether increases or decreases from one year to the next happen together.`,
+  detrended:currentLang==="ar"?
+   `القيمة ${fmt(v)} بتشير إلى ارتباط ${direction} ${strength} بعد إزالة الاتجاه الزمني العام. بنستخدمه عشان نعرف هل العلاقة الأصلية فضلت موجودة بعد استبعاد الزيادة أو النقصان التدريجي مع السنين.`:
+   `The value ${fmt(v)} indicates a ${strength} ${direction} association after removing the general time trend. This checks whether the original relationship remains beyond gradual movement over the years.`
+ };
+ return templates[kind];
+}
+function autoConclusion(raw,diff,det){
+ const r=Number(raw);
+ if(!Number.isFinite(r))return t("conclusionUnavailable");
+ const strength=autoStrength(r);
+ const checks=[diff,det].filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))).map(Number);
+ if(Math.abs(r)<0.1)return t("autoNoRaw");
+ if(checks.length&&checks.every(v=>Math.abs(v)<0.3))return t("autoWeakRobust").replace("{strength}",strength);
+ if(checks.length&&checks.every(v=>Math.sign(v)===Math.sign(r)))return t("autoConsistent").replace("{strength}",strength);
+ return t("autoMixed").replace("{strength}",strength);
+}
+function autoPairInsight(raw,diff,det,qval){
+ const valid=(v)=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
+ const r=valid(raw)?Number(raw):NaN,d=valid(diff)?Number(diff):NaN,dt=valid(det)?Number(det):NaN;
+ let story;
+ if(!Number.isFinite(r)||Math.abs(r)<0.1) story=t("autoNoClearPattern");
+ else {
+  const checks=[d,dt].filter(v=>Number.isFinite(v));
+  const same=checks.length>0&&checks.every(v=>Math.sign(v)===Math.sign(r));
+  const robust=checks.length>0&&checks.every(v=>Math.abs(v)>=0.3);
+  const weak=checks.length>0&&checks.every(v=>Math.abs(v)<0.3);
+  if(same&&robust)story=t("autoAgreementStrong");
+  else if(weak)story=t("autoTrendOnly");
+  else story=t("autoMixedPattern");
+ }
+ let qStory;
+ const q=valid(qval)?Number(qval):NaN;
+ if(!Number.isFinite(q))qStory=t("autoQUnavailable");
+ else qStory=q<0.05?t("autoQPassed"):t("autoQNotPassed");
+ return `<div class="auto-insight"><h6>${t("autoPairInsightTitle")}</h6><p>${esc(t("autoPairInsightIntro"))}</p><p>${esc(story)}</p><p><b>${t("qvalue")}:</b> ${esc(qStory)}</p><div class="next-question"><b>${t("autoResearchTitle")}:</b> ${esc(t("autoResearchPrompt"))}<br><b>${t("autoResearchQuestion")}:</b> ${esc(t("autoResearchQuestionText"))}</div><p class="next-question">${esc(t("autoPairLimit"))}</p></div>`;
+}
+function renderResults(rows){
+ const box=document.getElementById("results");
+ document.getElementById("resultCount").textContent=`${rows.length} ${t("results").toUpperCase()}`;
+ if(!rows.length){box.innerHTML=`<div class="empty">${t("noValid")}</div>`;return}
+ box.innerHTML=rows.map((item,i)=>{
+  const x=item.indicator_x||{},y=item.indicator_y||{},q=item.quality_control||{};
+  const r=Number(item.ranking_r),positive=r>=0,score=Math.max(0,Math.min(100,Number(q.score)||0));
+  const metric=item.ranking_metric||"detrended",chosen=item[metric]||{};
+  const raw=item.raw||{},diff=item.first_difference||{},det=item.detrended||{};
+  const flags=Array.isArray(q.flags)?q.flags:[];
+  const flagText=flags.length?flags.map(esc).join("<br>"):t("noFlags");
+  const id=`detail-${i}`;
+  const methodCards=[
+   ["pearson","Pearson",t("autoPearsonWhat"),raw.pearson_r],
+   ["spearman","Spearman",t("autoSpearmanWhat"),raw.spearman_rho],
+   ["difference","First Difference",t("autoDiffWhat"),diff.pearson_r],
+   ["detrended","Detrended",t("autoDetrendedWhat"),det.pearson_r]
+  ];
+  const methodHtml=methodCards.map(([kind,name,what,value])=>
+   `<section class="auto-method"><h5>${name} · ${fmt(value)}</h5><p>${esc(what)}</p><div class="auto-finding"><b>${t("autoResultTitle")}:</b> ${esc(autoExplain(value,kind))}</div></section>`
+  ).join("");
+  const qval=item.ranking_q_value_bh;
+  const qText=Number.isFinite(Number(qval))?`${fmt(qval)} — ${item.fdr_significant_05?t("fdrYes"):t("fdrNo")}`:t("notAvailable");
+  const conclusion=autoConclusion(raw.pearson_r,diff.pearson_r,det.pearson_r);
+  return `<article class="card">
+   <div class="card-top"><span class="pill">${esc(x.domain)} × ${esc(y.domain)}</span><span class="rval ${positive?"pos":"neg"}">${positive?"+":""}${fmt(r)}<small class="rank-label">${t("autoRankLabel")}: ${metric==="raw"?t("autoRankRaw"):metric==="first_difference"?t("autoRankDiff"):t("autoRankDet")}</small></span></div>
+   <div class="indicator"><div class="iname">${esc(x.indicator_name||x.name||"")}</div><div class="imeta">${esc(x.domain)} · ID ${esc(x.id)} · ${t("unit")}: ${esc(x.unit||t("notAvailable"))}</div></div>
+   <div class="relation">${positive?"↗ "+t("positive"):"↘ "+t("negative")}</div>
+   <div class="indicator"><div class="iname">${esc(y.indicator_name||y.name||"")}</div><div class="imeta">${esc(y.domain)} · ID ${esc(y.id)} · ${t("unit")}: ${esc(y.unit||t("notAvailable"))}</div></div>
+   <div class="metrics">
+    <div class="metric"><span>${t("pearson")}</span><strong>${fmt(chosen.pearson_r)}</strong></div>
+    <div class="metric"><span>${t("spearman")}</span><strong>${fmt(chosen.spearman_rho)}</strong></div>
+    <div class="metric"><span>${t("qvalue")}</span><strong>${fmt(item.ranking_q_value_bh)}</strong></div>
+   </div>
+   <div class="quality"><div class="quality-row"><b>${t("quality")}</b><strong>${score}/100</strong></div><div class="bar"><i style="width:${score}%"></i></div>
+    <div class="imeta">${esc(q.label||t("notAvailable"))} · ${t("qualityNote")}</div></div>
+   <div class="card-foot"><span>${item.overlap} ${t("overlap")} · ${t("period")}: ${item.period?.start_year??"—"}–${item.period?.end_year??"—"}</span>
+    <button class="detail-btn" onclick="toggleDetails('${id}',this)">${t("details")} +</button></div>
+   <div class="details" id="${id}">
+    <div class="auto-detail-intro"><b>${t("autoGuideTitle")}</b><br>${t("autoGuideIntro")}</div>
+    <div class="auto-method-grid">${methodHtml}</div>
+    <div class="auto-final"><h5>${t("autoConclusionTitle")}</h5><p>${esc(conclusion)}</p>
+     <div class="auto-meta-note"><b>${t("qvalue")}:</b> ${qText}<br>
+      ${t("autoQExplain")}<br><br>
+      <b>${t("quality")}:</b> ${score}/100. ${t("autoQualityExplain")}
+     </div>
+    </div>
+    ${autoPairInsight(raw.pearson_r,diff.pearson_r,det.pearson_r,qval)}
+    <div class="auto-meta-note"><b>${t("possibleDup")}:</b> ${q.possible_duplicate_or_same_concept?"Yes":"No"}<br>
+     <b>${t("flags")}:</b><br><span class="flag">${flagText}</span><br><br>
+     ${t("autoConclusionCaution")}
+    </div>
+   </div>
+  </article>`;
+ }).join("");
+}
+function toggleDetails(id,button){
+ const el=document.getElementById(id);el.classList.toggle("open");
+ button.textContent=el.classList.contains("open")?t("hide")+" −":t("details")+" +";
+}
+
+const manualDomains=["Economy","Environment","Social"];
+const domainNames={Economy:{en:"Economy",ar:"الاقتصاد"},Environment:{en:"Environment",ar:"البيئة"},Social:{en:"Social",ar:"المجتمع"}};
+let manualIndicatorCache={};
+let lastManualData=null;
+function switchMode(mode){
+ const auto=mode==="auto";
+ document.getElementById("autoPanel").hidden=!auto;
+ document.getElementById("manualPanel").hidden=auto;
+ document.getElementById("autoModeBtn").classList.toggle("active",auto);
+ document.getElementById("manualModeBtn").classList.toggle("active",!auto);
+ if(!auto && !document.getElementById("manualSlots").children.length)setManualCount();
+}
+function setManualCount(){
+ const count=Number(document.getElementById("manualCount").value);
+ const box=document.getElementById("manualSlots");
+ box.innerHTML="";
+ for(let i=0;i<count;i++){
+  const slot=document.createElement("div");slot.className="manual-slot";
+  slot.innerHTML=`<h4>${t("slot")} ${i+1}</h4>
+   <div class="field"><label for="manualDomain${i}">${t("chooseDomain")}</label>
+   <select id="manualDomain${i}" onchange="loadManualIndicators(${i})">
+    <option value="">${t("chooseDomain")}</option>
+    ${manualDomains.map(d=>`<option value="${d}">${domainNames[d][currentLang]}</option>`).join("")}
+   </select></div>
+   <div class="field"><label for="manualIndicator${i}">${t("chooseIndicator")}</label>
+   <select id="manualIndicator${i}" disabled><option value="">${t("chooseIndicator")}</option></select></div>`;
+  box.appendChild(slot);
+ }
+}
+async function loadManualIndicators(index){
+ const domain=document.getElementById(`manualDomain${index}`).value;
+ const select=document.getElementById(`manualIndicator${index}`);
+ select.innerHTML=`<option value="">${t("chooseIndicator")}</option>`;select.disabled=true;
+ if(!domain)return;
+ try{
+  if(!manualIndicatorCache[domain]){
+   const r=await fetch(`/api/cross-domain/selectable-indicators?domain=${encodeURIComponent(domain)}`);
+   const d=await r.json();if(!r.ok)throw new Error(d.error||"API");
+   manualIndicatorCache[domain]=d.indicators||[];
+  }
+  const rows=manualIndicatorCache[domain];
+  select.innerHTML=`<option value="">${t("chooseIndicator")}</option>`+rows.map(x=>
+   `<option value="${esc(x.indicator_id)}">${esc(x.indicator_name)} · ${esc(x.unit||t("notAvailable"))} · ${esc(x.start_year??"—")}–${esc(x.end_year??"—")}</option>`
+  ).join("");
+  select.disabled=!rows.length;
+  if(!rows.length)select.innerHTML=`<option value="">${t("notAvailable")}</option>`;
+ }catch(e){document.getElementById("manualStatus").textContent=t("manualError")+e.message;}
+}
+async function runManualAnalysis(){
+ const count=Number(document.getElementById("manualCount").value),ids=[],domains=[];
+ for(let i=0;i<count;i++){
+  const domain=document.getElementById(`manualDomain${i}`).value;
+  const id=document.getElementById(`manualIndicator${i}`).value;
+  if(!domain||!id){document.getElementById("manualStatus").textContent=t("needSelections");return;}
+  domains.push(domain);ids.push(Number(id));
+ }
+ if(new Set(domains).size!==domains.length){document.getElementById("manualStatus").textContent=t("differentDomains");return;}
+ const btn=document.getElementById("manualRunBtn"),loading=document.getElementById("manualLoading");
+ btn.disabled=true;loading.classList.add("show");document.getElementById("manualStatus").textContent=t("manualLoading");
+ try{
+  const r=await fetch("/api/cross-domain/analyze-selected",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({indicator_ids:ids})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed");
+  lastManualData=data;renderManualReport(data);
+  document.getElementById("manualStatus").textContent=t("done");
+ }catch(e){document.getElementById("manualStatus").textContent=t("manualError")+e.message;console.error(e);}
+ finally{btn.disabled=false;loading.classList.remove("show");}
+}
+function strengthText(value){
+ if(value===null||value===undefined||!Number.isFinite(Number(value)))return t("notAvailable");
+ const a=Math.abs(Number(value));
+ if(a<0.1)return t("strengthNegligible");
+ if(a<0.3)return t("strengthWeak");
+ if(a<0.5)return t("strengthLowModerate");
+ if(a<0.7)return t("strengthModerate");
+ return t("strengthStrong");
+}
+function metricExplanation(kind,value){
+ if(value===null||value===undefined||!Number.isFinite(Number(value)))return t("metricUnavailable");
+ const v=Number(value),a=Math.abs(v),direction=v>0?t("positiveLabel"):v<0?t("negativeLabel"):t("noDirection");
+ const strength=strengthText(v);
+ if(kind==="pearson")return t("pearsonExplain").replace("{value}",fmt(v)).replace("{direction}",direction).replace("{strength}",strength);
+ if(kind==="spearman")return t("spearmanExplain").replace("{value}",fmt(v)).replace("{direction}",direction).replace("{strength}",strength);
+ if(kind==="difference")return t("differenceExplain").replace("{value}",fmt(v)).replace("{direction}",direction).replace("{strength}",strength);
+ return t("detrendedExplain").replace("{value}",fmt(v)).replace("{direction}",direction).replace("{strength}",strength);
+}
+function buildConclusion(st,diff,det){
+ const raw=Number(st.pearson_r),d=diff?.pearson_r,dt=det?.pearson_r;
+ if(!Number.isFinite(raw))return t("conclusionUnavailable");
+ const rawStrength=strengthText(raw);
+ const robustValues=[d,dt].filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))).map(Number);
+ const robustWeak=robustValues.length>0&&robustValues.every(v=>Math.abs(v)<0.3);
+ const sameDirection=robustValues.length>0&&robustValues.every(v=>Math.sign(v)===Math.sign(raw));
+ if(Math.abs(raw)<0.1)return t("conclusionNoRaw").replace("{value}",fmt(raw));
+ if(robustWeak)return t("conclusionNotRobust").replace("{value}",fmt(raw)).replace("{strength}",rawStrength);
+ if(sameDirection)return t("conclusionConsistent").replace("{value}",fmt(raw)).replace("{strength}",rawStrength);
+ return t("conclusionMixed").replace("{value}",fmt(raw)).replace("{strength}",rawStrength);
+}
+function setManualCountPreserve(){
+ // Keep existing selections while refreshing translated labels is unnecessary; selectors are rebuilt only when count changes.
+}
+function renderManualMethodGuide(){
+ const ar=currentLang==="ar";
+ const title=ar?"قبل قراءة النتيجة: الاختبارات الأربعة بتعمل إيه؟":"Before reading the result: what do the four tests do?";
+ const intro=ar?"كل اختبار ينظر إلى العلاقة من زاوية مختلفة. لا يوجد اختبار واحد يكفي وحده للحكم على العلاقة.":"Each test looks at the relationship from a different angle. No single test is enough on its own.";
+ const cards=ar?[
+  ["١) بيرسون (Pearson)","يقارن القيم الأصلية للمؤشرين سنة بسنة، ويقيس هل العلاقة بينهما خطية: هل ارتفاع أحدهما يصاحبه غالبًا ارتفاع أو انخفاض الآخر؟ النتيجة من -1 إلى +1؛ الموجب طردي، والسالب عكسي، والقريب من الصفر يعني ارتباطًا خطيًا ضعيفًا."],
+  ["٢) سبيرمان (Spearman)","لا يركز على مقدار القيم نفسه بقدر ما يقارن ترتيب السنوات. يسأل: عندما تكون قيمة المؤشر الأول أعلى نسبيًا، هل تكون قيمة المؤشر الثاني أعلى نسبيًا أيضًا؟ يفيد عندما تكون العلاقة غير خطية تمامًا أو تتأثر بالقيم الشاذة."],
+  ["٣) الفروق الأولى (First Difference)","يحوّل كل سلسلة إلى مقدار التغير السنوي: قيمة هذه السنة ناقص قيمة السنة السابقة، ثم يقارن التغيرات بين المؤشرين. هو يجيب: هل الزيادة أو النقصان في المؤشر الأول يحدثان مع زيادة أو نقصان المؤشر الثاني في السنوات نفسها؟"],
+  ["٤) إزالة الاتجاه الزمني (Detrended)","يقدّر الاتجاه العام لكل مؤشر عبر الزمن، مثل الزيادة التدريجية على مدى سنوات، ثم يزيل هذا الاتجاه ويقارن ما تبقى. الهدف معرفة هل الارتباط الأصلي ما زال ظاهرًا بعد استبعاد أثر الاتجاه الزمني العام." ]
+ ]:[
+  ["1) Pearson", "Compares the original yearly values and measures the strength and direction of a linear relationship. The result ranges from -1 to +1: positive is same-direction, negative is opposite-direction, and near zero is weak linear association."],
+  ["2) Spearman", "Compares the relative ranking of years rather than the exact value sizes. It asks whether years with relatively higher values in one indicator also tend to rank higher in the other. It can capture monotonic patterns that are not perfectly linear."],
+  ["3) First Difference", "Converts each series into year-to-year change (this year's value minus the previous year's value), then compares those changes. It asks whether increases and decreases happen together in the same years."],
+  ["4) Detrended", "Estimates each indicator's general time trend and removes it before comparing what remains. This checks whether the original association may mainly reflect both indicators moving over time." ]
+ ];
+ document.getElementById("manualMethodGuide").innerHTML=`<h4>${title}</h4><p>${intro}</p><div class="method-guide-grid">${cards.map(c=>`<div class="method-guide-card"><b>${c[0]}</b><p>${c[1]}</p></div>`).join("")}</div>`;
+}
+function buildFinalFindings(st,diff,det){
+ const ar=currentLang==="ar";
+ const vals=[st?.pearson_r,st?.spearman_rho,diff?.pearson_r,det?.pearson_r];
+ const names=ar?["بيرسون: القيم الأصلية","سبيرمان: ترتيب القيم","الفروق الأولى: التغيرات السنوية","إزالة الاتجاه: العلاقة بعد استبعاد الاتجاه الزمني"]:["Pearson: original values","Spearman: ranked values","First Difference: annual changes","Detrended: association after removing the time trend"];
+ const meanings=vals.map((v,i)=>{
+  if(v===null||v===undefined||!Number.isFinite(Number(v))) return ar?"لم يمكن حساب الاختبار من البيانات المتاحة.":"This test could not be calculated from the available data.";
+  const n=Number(v),a=Math.abs(n),strength=a<.1?(ar?"شبه معدوم":"negligible"):a<.3?(ar?"ضعيف":"weak"):a<.5?(ar?"ضعيف إلى متوسط":"weak to moderate"):a<.7?(ar?"متوسط":"moderate"):(ar?"قوي":"strong");
+  const direction=n>.0?(ar?"طردي":"positive"):n<0?(ar?"عكسي":"negative"):(ar?"بلا اتجاه واضح":"no clear direction");
+  let meaning;
+  if(i===0) meaning=ar?`ارتباط خطي ${direction} ${strength} بين القيم الأصلية.`:`A ${strength} ${direction} linear association in the original values.`;
+  if(i===1) meaning=ar?`تشابه ${direction} ${strength} في ترتيب السنوات بين المؤشرين.`:`A ${strength} ${direction} similarity in the indicators' yearly rankings.`;
+  if(i===2) meaning=ar?`ارتباط ${direction} ${strength} بين التغيرات السنوية؛ أي إن الزيادات والنقصانات ${a<.1?"لا تتحرك معًا بوضوح":"قد تتحرك في الاتجاه نفسه أو العكس"}.`:`A ${strength} ${direction} association between annual changes.`;
+  if(i===3) meaning=ar?`ارتباط ${direction} ${strength} بعد إزالة الاتجاه الزمني العام.`:`A ${strength} ${direction} association after removing the general time trend.`;
+  return `${fmt(n)} — ${meaning}`;
+ });
+ return `<ol class="final-findings">${names.map((name,i)=>`<li><b>${name}:</b> ${esc(meanings[i])}</li>`).join("")}</ol>`;
+}
+function renderManualReport(data){
+ renderManualMethodGuide();
+ const box=document.getElementById("manualResults");
+ const pairs=data.pairwise_comparisons||[];
+ if(!pairs.length){box.innerHTML=`<div class="empty">${t("manualEmpty")}</div>`;return;}
+ const commonPeriod=data.all_indicators_common_period||{};
+ const common=commonPeriod.years||[];
+ box.innerHTML=(common.length?`<div class="manual-note"><b>${t("commonYears")}:</b> ${commonPeriod.start_year}–${commonPeriod.end_year} (${commonPeriod.overlapping_years})</div>`:"")+
+ pairs.map((p,i)=>{
+  const x=p.indicator_x||{},y=p.indicator_y||{},st=p.statistics||{},rob=p.robustness_checks||{};
+  const diff=rob.first_difference_correlation||{},det=rob.detrended_correlation||{};
+  const limitations=Array.isArray(p.limitations)?p.limitations:[];
+  const direction=st.direction==="Positive"?t("positiveLabel"):t("negativeLabel");
+  return `<article class="card">
+   <div class="card-top"><span class="pill">${esc(x.domain)} × ${esc(y.domain)}</span><span class="rval ${(st.pearson_r??0)>=0?"pos":"neg"}">${fmt(st.pearson_r)}</span></div>
+   <h4>${t("report")} ${i+1}</h4>
+   <div class="indicator"><div class="iname">${esc(x.name||x.indicator_name||"")} <span class="imeta">(${esc(x.domain)} · ${t("unit")}: ${esc(x.unit||t("notAvailable"))})</span></div></div>
+   <div class="relation">×</div>
+   <div class="indicator"><div class="iname">${esc(y.name||y.indicator_name||"")} <span class="imeta">(${esc(y.domain)} · ${t("unit")}: ${esc(y.unit||t("notAvailable"))})</span></div></div>
+   <div class="metrics">
+    <div class="metric"><span>${t("rawPearson")}</span><strong>${fmt(st.pearson_r)}</strong></div>
+    <div class="metric"><span>${t("rawSpearman")}</span><strong>${fmt(st.spearman_rho)}</strong></div>
+    <div class="metric"><span>${t("periodYears")}</span><strong>${p.period?.overlapping_years??"—"}</strong></div>
+    <div class="metric"><span>${t("firstDiff")}</span><strong>${fmt(diff?.pearson_r)}</strong></div>
+    <div class="metric"><span>${t("detrendedPearson")}</span><strong>${fmt(det?.pearson_r)}</strong></div>
+    <div class="metric"><span>${t("strength")} / ${t("direction")}</span><strong>${esc(st.strength||"—")} / ${direction}</strong></div>
+   </div>
+   <div class="explain-grid">
+    <section class="explain-box"><h5>${t("pearsonHeading")} · ${fmt(st.pearson_r)}</h5><p>${metricExplanation("pearson",st.pearson_r)}</p></section>
+    <section class="explain-box"><h5>${t("spearmanHeading")} · ${fmt(st.spearman_rho)}</h5><p>${metricExplanation("spearman",st.spearman_rho)}</p></section>
+    <section class="explain-box"><h5>${t("differenceHeading")} · ${fmt(diff?.pearson_r)}</h5><p>${metricExplanation("difference",diff?.pearson_r)}</p></section>
+    <section class="explain-box"><h5>${t("detrendedHeading")} · ${fmt(det?.pearson_r)}</h5><p>${metricExplanation("detrended",det?.pearson_r)}</p></section>
+   </div>
+   <div class="final-conclusion"><h5>${t("finalConclusion")}</h5><p>${buildConclusion(st,diff,det)}</p>${buildFinalFindings(st,diff,det)}</div>
+   <div class="manual-note"><b>${t("period")}:</b> ${p.period?.start_year??"—"}–${p.period?.end_year??"—"} (${p.period?.overlapping_years??"—"} ${t("years")}). ${esc(rob.note||"")}<br>${t("correlationNotCausation")}</div>
+   ${limitations.length?`<div class="details open"><b>${t("limitations")}:</b><br>${limitations.map(v=>`• ${esc(v)}`).join("<br>")}</div>`:""}
+  </article>`;
+ }).join("");
+}
+
+loadInitialIndicators();
+</script>
+</body>
+</html>

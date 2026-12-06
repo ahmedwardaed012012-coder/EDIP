@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Egypt Development at a Glance | EDIP</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #031525;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .intro-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .infographic-image {
+            display: block;
+            width: 100%;
+            max-width: 1650px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 45px rgba(0, 190, 255, 0.18);
+        }
+
+        .enter-button {
+            position: absolute;
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+
+            padding: 17px 45px;
+
+            background: linear-gradient(
+                135deg,
+                #ffe49b,
+                #d9a441
+            );
+
+            color: #061827;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+
+            border-radius: 12px;
+            border: 1px solid #fff0bd;
+
+            box-shadow: 0 0 25px rgba(255, 195, 65, 0.55);
+
+            transition: 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .enter-button:hover {
+            transform: translateX(-50%) translateY(-6px);
+            box-shadow: 0 0 40px rgba(255, 195, 65, 0.85);
+            background: #ffe49b;
+        }
+
+        @media(max-width: 700px) {
+            .intro-container {
+                padding: 8px;
+            }
+
+            .enter-button {
+                bottom: 3%;
+                padding: 12px 22px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="intro-container">
+
+        <img
+            src="{{ url_for('static', filename='images/edip_infographic.png') }}"
+            alt="Egypt Development at a Glance"
+            class="infographic-image"
+        >
+
+        <a href="{{ url_for('home') }}" class="enter-button">
+            ENTER EDIP PLATFORM →
+        </a>
+
+    </main>
+
+</body>
+</html>

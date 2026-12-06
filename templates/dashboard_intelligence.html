@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Intelligence | EDIP</title>
+
+<style>
+
+:root {
+    --di-bg: #050b18;
+    --di-panel: rgba(7,17,34,.88);
+    --di-line: rgba(0,220,255,.42);
+    --di-cyan: #13dfff;
+    --di-teal: #35e7c4;
+    --di-purple: #8064ff;
+    --di-text: #eaf7ff;
+    --di-muted: #91a9bd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.di-page {
+    min-height: calc(100vh - 70px);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    color: var(--di-text);
+
+    background:
+        radial-gradient(
+            ellipse at 8% 0%,
+            rgba(0,220,255,.16),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 95% 100%,
+            rgba(112,75,255,.2),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #030814,
+            #07152a 55%,
+            #050a18
+        );
+}
+
+.di-page:before,
+.di-page:after {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 180px;
+    border: 2px solid transparent;
+    border-top-color: rgba(0,226,255,.65);
+    border-radius: 50%;
+    filter: blur(2px);
+    transform: rotate(-25deg);
+    pointer-events: none;
+}
+
+.di-page:before {
+    top: -105px;
+    left: -130px;
+    box-shadow: 0 -10px 30px rgba(0,220,255,.18);
+}
+
+.di-page:after {
+    right: -180px;
+    bottom: -95px;
+    transform: rotate(155deg);
+    border-top-color: rgba(135,91,255,.75);
+}
+
+.di-shell {
+    max-width: 1600px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER */
+
+.di-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.di-kicker {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--di-teal);
+    font-weight: 800;
+}
+
+.di-heading h1 {
+    font-size: clamp(25px,3vw,38px);
+    margin: 7px 0;
+
+    background: linear-gradient(
+        90deg,
+        #fff,
+        #5cecff,
+        #7dffdc
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.di-heading p {
+    color: var(--di-muted);
+    margin: 0;
+}
+
+.di-pill {
+    border: 1px solid var(--di-line);
+    border-radius: 30px;
+    padding: 10px 15px;
+    color: var(--di-teal);
+    font-size: 12px;
+    background: rgba(0,210,255,.06);
+}
+
+/* CARDS */
+
+.di-card {
+    background: var(--di-panel);
+    border: 1px solid var(--di-line);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 35px rgba(0,205,255,.08),
+        inset 0 0 25px rgba(0,190,255,.025);
+
+    backdrop-filter: blur(16px);
+}
+
+.di-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 14px;
+}
+
+.di-section-title h2 {
+    font-size: 15px;
+    letter-spacing: 1.4px;
+    margin: 0;
+}
+
+.di-section-title span {
+    font-size: 11px;
+    color: var(--di-muted);
+}
+
+/* DOMAINS */
+
+.di-domains {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.di-domain {
+    cursor: pointer;
+    text-align: left;
+    padding: 18px 16px;
+
+    border-radius: 16px;
+    border: 1px solid rgba(90,155,190,.24);
+
+    background: linear-gradient(
+        145deg,
+        rgba(15,35,57,.94),
+        rgba(5,13,28,.95)
+    );
+
+    color: var(--di-text);
+    transition: .22s;
+    min-height: 105px;
+}
+
+.di-domain:hover,
+.di-domain.active {
+    transform: translateY(-3px);
+    border-color: var(--di-cyan);
+    box-shadow: 0 0 22px rgba(0,215,255,.18);
+}
+
+.di-domain .ico {
+    font-size: 22px;
+    display: block;
+    margin-bottom: 9px;
+}
+
+.di-domain strong {
+    display: block;
+    font-size: 14px;
+}
+
+.di-domain small {
+    display: block;
+    color: var(--di-muted);
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+/* MAIN WORKSPACE */
+
+.di-workspace {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr) 355px;
+    gap: 15px;
+    height: min(700px, calc(100vh - 260px));
+    min-height: 560px;
+    align-items: stretch;
+}
+
+/* PAGE LIST */
+
+.di-pages {
+    padding: 18px;
+}
+
+.di-page-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.di-page-btn {
+    border: 1px solid transparent;
+    background: rgba(17,38,60,.65);
+    color: #cde5f4;
+
+    text-align: left;
+    padding: 12px;
+    border-radius: 11px;
+    cursor: pointer;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.di-page-btn:hover,
+.di-page-btn.active {
+    border-color: var(--di-cyan);
+    background: rgba(0,203,255,.1);
+    color: white;
+}
+
+.di-page-btn small {
+    display: block;
+    color: var(--di-muted);
+    margin-top: 4px;
+}
+
+/* POWER BI VIEWER */
+
+.di-viewer {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.di-viewer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.di-viewer-head h2 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.di-viewer-head span {
+    font-size: 11px;
+    color: var(--di-muted);
+}
+
+.di-frame-wrap {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    border: 1px solid rgba(0,205,255,.28);
+    border-radius: 13px;
+    overflow: hidden;
+    background: #061323;
+}
+
+.di-frame-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    background: #061323;
+}
+
+.di-frame-placeholder {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 30px;
+
+    color: var(--di-muted);
+
+    background: radial-gradient(
+        circle at 50% 40%,
+        rgba(0,214,255,.1),
+        transparent 45%
+    );
+}
+
+.di-frame-placeholder b {
+    display: block;
+    color: #dffaff;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.di-frame-placeholder button {
+    margin-top: 15px;
+
+    background: linear-gradient(
+        90deg,
+        var(--di-cyan),
+        var(--di-teal)
+    );
+
+    color: #04101c;
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* AI CHAT */
+.di-chat {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.di-chat-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0,210,255,.18);
+    flex: 0 0 auto;
+}
+
+.di-bot {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+        circle,
+        rgba(0,221,255,.25),
+        rgba(111,70,255,.15)
+    );
+    border: 1px solid var(--di-cyan);
+    font-size: 22px;
+    box-shadow: 0 0 18px rgba(0,220,255,.22);
+}
+
+.di-chat-head strong {
+    display: block;
+    font-size: 14px;
+}
+
+.di-chat-head small {
+    color: var(--di-teal);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.di-chat-body {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #13dfff #07152a;
+    padding: 14px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.di-suggestions,
+.di-language-row,
+.di-input,
+.di-note {
+    flex: 0 0 auto;
+}
+
+/* CHAT MESSAGES */
+
+.di-msg {
+    padding: 12px 13px;
+    border-radius: 13px;
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    max-width: 95%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.di-msg.bot {
+    align-self: flex-start;
+
+    background: rgba(0,193,225,.12);
+    border: 1px solid rgba(0,210,255,.23);
+}
+
+.di-msg.user {
+    align-self: flex-end;
+
+    background: rgba(95,76,205,.2);
+    border: 1px solid rgba(135,110,255,.28);
+}
+
+/* SUGGESTIONS */
+
+.di-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.di-suggestions button {
+    background: rgba(11,36,57,.9);
+
+    border: 1px solid rgba(0,214,255,.25);
+    color: #bfefff;
+
+    border-radius: 20px;
+    padding: 7px 9px;
+
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* LANGUAGE SELECTOR - NEW */
+
+.di-language-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+    margin: 13px 0 9px;
+
+    padding: 10px 12px;
+
+    border: 1px solid rgba(0,210,255,.22);
+    border-radius: 11px;
+
+    background: rgba(0,210,255,.045);
+}
+
+.di-language-row label {
+    color: #bfefff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.di-language-row select {
+    background: #0b2036;
+    color: #eaf7ff;
+
+    border: 1px solid var(--di-cyan);
+    border-radius: 8px;
+
+    padding: 8px 10px;
+
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+.di-language-row select option {
+    background: #0b2036;
+    color: white;
+}
+
+/* CHAT INPUT */
+
+.di-input {
+    display: flex;
+    gap: 8px;
+
+    border: 1px solid rgba(0,210,255,.35);
+    border-radius: 13px;
+
+    padding: 7px;
+    background: rgba(2,10,22,.8);
+}
+
+.di-input input {
+    flex: 1;
+    min-width: 0;
+
+    background: transparent;
+    border: 0;
+    outline: 0;
+
+    color: white;
+    padding: 8px;
+
+    font-size: 12px;
+}
+
+.di-input input::placeholder {
+    color: #8198ad;
+}
+
+.di-input button {
+    border: 0;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        90deg,
+        var(--di-cyan),
+        var(--di-teal)
+    );
+
+    color: #04101c;
+    font-weight: 900;
+
+    padding: 0 14px;
+    cursor: pointer;
+}
+
+.di-input button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.di-note {
+    font-size: 10px;
+    color: #8198ad;
+    line-height: 1.5;
+    margin-top: 9px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px) {
+
+    .di-workspace {
+        grid-template-columns:
+            220px
+            minmax(0,1fr);
+    }
+
+    .di-chat {
+        grid-column: 1/-1;
+        height: 560px;
+        min-height: 0;
+    }
+
+    .di-domains {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media(max-width:700px) {
+
+    .di-page {
+        padding: 15px;
+    }
+
+    .di-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .di-domains {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .di-workspace {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+    }
+
+    .di-pages {
+        order: 0;
+    }
+
+    .di-viewer {
+        order: 1;
+    }
+
+    .di-chat {
+        order: 2;
+        height: 560px;
+        min-height: 0;
+    }
+
+    .di-frame-wrap,
+    .di-frame-wrap iframe {
+        min-height: 420px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="di-page">
+<div class="di-shell">
+
+<!-- HEADER -->
+
+<header class="di-heading">
+
+    <div>
+        <div class="di-kicker">
+            EDIP • INTELLIGENCE LAYER / 03
+        </div>
+
+        <h1>Dashboard Intelligence</h1>
+
+        <p>
+            Explore the development dashboards with an AI assistant
+            that understands each page.
+        </p>
+    </div>
+
+    <div class="di-pill">
+        ● AI SYSTEM READY
+    </div>
+
+</header>
+
+<!-- DASHBOARD DOMAINS -->
+
+<div class="di-section-title">
+
+    <h2>CHOOSE A DASHBOARD AREA</h2>
+
+    <span>13 report pages • 5 sections</span>
+
+</div>
+
+<div class="di-domains" id="diDomains">
+
+    <button class="di-domain active" data-domain="welcome">
+        <span class="ico">⌂</span>
+        <strong>Welcome</strong>
+        <small>Platform introduction</small>
+    </button>
+
+    <button class="di-domain" data-domain="economy">
+        <span class="ico">◈</span>
+        <strong>Economy</strong>
+        <small>5 analytical pages</small>
+    </button>
+
+    <button class="di-domain" data-domain="environment">
+        <span class="ico">♧</span>
+        <strong>Environment</strong>
+        <small>3 analytical pages</small>
+    </button>
+
+    <button class="di-domain" data-domain="social">
+        <span class="ico">◎</span>
+        <strong>Social</strong>
+        <small>3 analytical pages</small>
+    </button>
+
+    <button class="di-domain" data-domain="thanks">
+        <span class="ico">✦</span>
+        <strong>Thank You</strong>
+        <small>Closing page</small>
+    </button>
+
+</div>
+
+<!-- WORKSPACE -->
+
+<div class="di-workspace">
+
+    <!-- REPORT PAGES -->
+
+    <aside class="di-card di-pages">
+
+        <div class="di-section-title">
+
+            <h2>REPORT PAGES</h2>
+
+            <span id="diPageCount">1 page</span>
+
+        </div>
+
+        <div class="di-page-list" id="diPageList"></div>
+
+    </aside>
+
+    <!-- POWER BI REPORT -->
+
+    <section class="di-card di-viewer">
+
+        <div class="di-viewer-head">
+
+            <h2 id="diCurrentTitle">Welcome</h2>
+
+            <span>POWER BI REPORT VIEW</span>
+
+        </div>
+
+        <div class="di-frame-wrap" id="diFrameWrap">
+
+            <div class="di-frame-placeholder" id="diPlaceholder">
+
+                <div>
+
+                    <b>Connect your Power BI report</b>
+
+                    Choose a page to open it here.
+                    Secure Power BI embedding must be configured
+                    for your account.
+
+                    <br>
+
+                    <button id="diOpenPowerBI">
+                        Open Power BI report ↗
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- AI ASSISTANT -->
+
+    <aside class="di-card di-chat">
+
+        <div class="di-chat-head">
+
+            <div class="di-bot">⌘</div>
+
+            <div>
+
+                <strong>EDIP AI Assistant</strong>
+
+                <small>PAGE-AWARE INTELLIGENCE</small>
+
+            </div>
+
+        </div>
+
+        <!-- CHAT MESSAGES -->
+
+        <div class="di-chat-body" id="diChatBody">
+
+            <div class="di-msg bot">
+
+                Welcome to Dashboard Intelligence.
+                Choose a report section and page, and I'll help
+                explain its purpose, visuals, indicators, and findings.
+
+            </div>
+
+        </div>
+
+        <!-- QUICK QUESTIONS -->
+
+        <div class="di-suggestions">
+
+            <button data-prompt="Explain this page in detail">
+                Explain this page
+            </button>
+
+            <button data-prompt="Summarize the key indicators">
+                Key indicators
+            </button>
+
+            <button data-prompt="What are the main insights?">
+                Main insights
+            </button>
+
+        </div>
+
+        <!-- LANGUAGE SELECTOR -->
+
+        <div class="di-language-row">
+
+            <label for="diLanguage">
+                Response Language
+            </label>
+
+            <select id="diLanguage">
+
+                <option value="English">
+                    English
+                </option>
+
+                <option value="Arabic">
+                    العربية
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- CHAT INPUT -->
+
+        <form class="di-input" id="diChatForm">
+
+            <input
+                id="diChatInput"
+                placeholder="Ask about the selected page..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="diSendButton">
+                ➤
+            </button>
+
+        </form>
+
+        <div class="di-note">
+
+            AI responses are grounded in the available
+            dashboard knowledge base. Live numerical analysis
+            requires a connected Power BI data source.
+
+        </div>
+
+    </aside>
+
+</div>
+</div>
+</div>
+
+<script>
+
+// ==========================================
+// POWER BI CONFIGURATION
+// ==========================================
+
+const REPORT_URL =
+"https://app.powerbi.com/reportEmbed?reportId=e71e300b-f1fb-4e93-89e7-d52d6f6063dd&autoAuth=true&ctid=2082de46-1afa-4b64-a440-6558f80e9840";
+
+
+// ==========================================
+// REPORT SECTIONS
+// ==========================================
+
+const sections = {
+
+    welcome: [
+        {
+            name: "Welcome",
+            id: "155fc0f79d1816006003",
+            desc: "Platform introduction"
+        }
+    ],
+
+    economy: [
+
+        {
+            name: "Overview",
+            id: "1831c1ba986d0d227c63"
+        },
+
+        {
+            name: "Economic Impact Analysis",
+            id: "b6b160444d32800122d5"
+        },
+
+        {
+            name: "Economic Intelligence",
+            id: "7053f92006e5e5375b32"
+        },
+
+        {
+            name: "External Trade & Global Competitiveness",
+            id: "94b16614c96036379679"
+        },
+
+        {
+            name: "Labor Market & Economic Opportunities",
+            id: "d8781bb75a290468a2e0"
+        }
+
+    ],
+
+    environment: [
+
+        {
+            name: "Air Quality & Environmental Pollution",
+            id: "5ab0f66ceed9472627aa"
+        },
+
+        {
+            name: "Water Resources & Water Security",
+            id: "68d9631922d2aa0ed54d"
+        },
+
+        {
+            name: "Waste Management & Circular Economy",
+            id: "6e39f6478796b2c3d5f6"
+        }
+
+    ],
+
+    social: [
+
+        {
+            name: "Human Development & Quality of Life",
+            id: "50896ec51d20d97c25f0"
+        },
+
+        {
+            name: "Education & Gender Equality",
+            id: "f3fca99e8518cd63d5d5"
+        },
+
+        {
+            name: "Education & Labor Market Intelligence",
+            id: "f6911955a7c105f76102"
+        }
+
+    ],
+
+    thanks: [
+
+        {
+            name: "Thank You!",
+            id: "3eedd2555996fca203f9",
+            desc: "Closing page"
+        }
+
+    ]
+
+};
+
+
+// ==========================================
+// APPLICATION STATE
+// ==========================================
+
+let activeDomain = "welcome";
+
+let activePage = sections.welcome[0];
+
+const $ = id => document.getElementById(id);
+
+
+// ==========================================
+// LANGUAGE MANAGEMENT
+// ==========================================
+
+const languageSelect = $("diLanguage");
+
+// Restore saved language
+
+const savedLanguage = localStorage.getItem("edip_ai_language");
+
+if (savedLanguage === "Arabic" || savedLanguage === "English") {
+
+    languageSelect.value = savedLanguage;
+
+} else {
+
+    languageSelect.value = "English";
+
+}
+
+// Save language when changed
+
+languageSelect.addEventListener("change", function () {
+
+    localStorage.setItem(
+        "edip_ai_language",
+        this.value
+    );
+
+});
+
+
+// ==========================================
+// CHAT MESSAGE DISPLAY
+// ==========================================
+
+function addMessage(text, who = "bot") {
+
+    const element = document.createElement("div");
+
+    element.className = "di-msg " + who;
+
+    // Detect Arabic / English direction automatically
+
+    element.dir = "auto";
+
+    element.textContent = text;
+
+    $("diChatBody").appendChild(element);
+
+    $("diChatBody").scrollTop =
+        $("diChatBody").scrollHeight;
+
+}
+
+
+// ==========================================
+// RENDER REPORT PAGES
+// ==========================================
+
+function renderPages() {
+
+    const list = $("diPageList");
+
+    list.innerHTML = "";
+
+    const pages = sections[activeDomain];
+
+    $("diPageCount").textContent =
+        pages.length + (pages.length === 1 ? " page" : " pages");
+
+    pages.forEach(page => {
+
+        const button = document.createElement("button");
+
+        button.className =
+            "di-page-btn" +
+            (page.id === activePage.id ? " active" : "");
+
+        button.innerHTML =
+            `${page.name}<small>Open page and analyze</small>`;
+
+        button.addEventListener("click", function () {
+
+            selectPage(page);
+
+        });
+
+        list.appendChild(button);
+
+    });
+
+}
+
+
+// ==========================================
+// SEND QUESTION TO GEMINI API
+// ==========================================
+
+async function askAI(question) {
+
+    addMessage(question, "user");
+
+    const sendButton = $("diSendButton");
+
+    sendButton.disabled = true;
+
+    sendButton.textContent = "...";
+
+    try {
+
+        const selectedLanguage =
+            $("diLanguage").value;
+
+        const response = await fetch(
+            "/api/dashboard-intelligence/chat",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    domain: activeDomain,
+
+                    page_name: activePage.name,
+
+                    page_id: activePage.id,
+
+                    question: question,
+
+                    language: selectedLanguage
+
+                })
+
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error || "AI service is unavailable."
+            );
+
+        }
+
+        addMessage(
+            data.answer || "No answer was returned."
+        );
+
+    }
+
+    catch (error) {
+
+        console.error("Dashboard Intelligence error:", error);
+
+        addMessage(
+            error.message || "Could not reach Dashboard Intelligence."
+        );
+
+    }
+
+    finally {
+
+        sendButton.disabled = false;
+
+        sendButton.textContent = "➤";
+
+    }
+
+}
+
+
+// ==========================================
+// SELECT POWER BI PAGE
+// ==========================================
+
+function selectPage(page) {
+
+    activePage = page;
+
+    $("diCurrentTitle").textContent = page.name;
+
+    renderPages();
+
+    const frameWrap = $("diFrameWrap");
+
+    const placeholder = $("diPlaceholder");
+
+    if (REPORT_URL) {
+
+        const embedUrl =
+            REPORT_URL + "&pageName=" + page.id;
+
+        let iframe = frameWrap.querySelector("iframe");
+
+        if (!iframe) {
+
+            iframe = document.createElement("iframe");
+
+            frameWrap.appendChild(iframe);
+
+        }
+
+        iframe.src = embedUrl;
+
+        placeholder.style.display = "none";
+
+    } else {
+
+        placeholder.style.display = "flex";
+
+    }
+
+}
+// ==========================================
+// DOMAIN NAVIGATION
+// ==========================================
+
+document.querySelectorAll(".di-domain").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        activeDomain = this.dataset.domain;
+
+        activePage = sections[activeDomain][0];
+
+        document.querySelectorAll(".di-domain")
+            .forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        renderPages();
+
+        selectPage(activePage);
+
+    });
+
+});
+
+
+// ==========================================
+// CHAT FORM SUBMISSION
+// ==========================================
+
+$("diChatForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const input = $("diChatInput");
+
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    input.value = "";
+
+    await askAI(question);
+
+});
+
+
+// ==========================================
+// QUICK QUESTIONS
+// ==========================================
+
+document.querySelectorAll(".di-suggestions button")
+.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const question = this.dataset.prompt;
+
+        if (question) {
+            askAI(question);
+        }
+
+    });
+
+});
+
+
+// ==========================================
+// OPEN POWER BI REPORT
+// ==========================================
+
+$("diOpenPowerBI").addEventListener("click", function() {
+
+    window.open(REPORT_URL, "_blank");
+
+});
+
+
+// ==========================================
+// INITIALIZE DASHBOARD INTELLIGENCE
+// ==========================================
+
+renderPages();
+
+selectPage(activePage);
+
+</script>
+</body>
+</html>

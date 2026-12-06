@@ -1,0 +1,12 @@
+.env
+venv/
+__pycache__/
+*.pyc   
+
+# Large source Excel files - kept locally
+data/Egypt.xlsx
+data/01_Egypt_Economic_Project/Egypt.xlsx
+data/cleaned/Egypt.xlsx
+
+# Legacy database - not used by the main platform
+database/edip.db

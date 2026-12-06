@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Presentation | EDIP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #061827;
+            --navy-light: #0B263B;
+            --card: #102F46;
+            --gold: #D9A441;
+            --gold-light: #F1C66E;
+            --turquoise: #20B8AA;
+            --white: #FFFFFF;
+            --muted: #A9BDCA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navy);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            height: 75px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(6, 24, 39, 0.96);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-light);
+        }
+
+        /* HEADER */
+
+        .page-header {
+            padding: 65px 7% 35px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: var(--turquoise);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .page-header h1 span {
+            color: var(--gold);
+        }
+
+        .page-header p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* PRESENTATION INFO */
+
+        .presentation-info {
+            width: 86%;
+            max-width: 1250px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .pdf-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(217,164,65,0.12);
+            border: 1px solid rgba(217,164,65,0.3);
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .file-info h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .file-info p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .download-btn {
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* VIEWER */
+
+        .viewer-container {
+            width: 86%;
+            max-width: 1250px;
+            margin: auto;
+            background: var(--navy-light);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+        }
+
+        /* TOOLBAR */
+
+        .toolbar {
+            min-height: 65px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: #0D3048;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tool-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 6px;
+            background: rgba(255,255,255,0.04);
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .tool-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+
+        .page-counter {
+            color: var(--muted);
+            font-size: 12px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .page-counter strong {
+            color: var(--gold-light);
+        }
+
+        .zoom-level {
+            color: var(--muted);
+            font-size: 12px;
+            min-width: 42px;
+            text-align: center;
+        }
+
+        /* PDF AREA */
+
+        .pdf-area {
+            min-height: 650px;
+            height: 75vh;
+            overflow: auto;
+            padding: 35px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background: #091D2D;
+        }
+
+        #pdf-canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .loading {
+            color: var(--gold-light);
+            margin-top: 100px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .error-message {
+            display: none;
+            color: #ff8585;
+            text-align: center;
+            padding: 40px 20px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 35px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        footer strong {
+            color: var(--gold);
+        }
+
+        /* FULLSCREEN */
+
+        .viewer-container:fullscreen {
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .viewer-container:fullscreen .pdf-area {
+            flex: 1;
+            height: auto;
+        }
+
+        @media(max-width: 700px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .presentation-info,
+            .viewer-container {
+                width: 94%;
+            }
+
+            .toolbar {
+                justify-content: center;
+            }
+
+            .pdf-area {
+                min-height: 450px;
+                height: 65vh;
+                padding: 20px 8px;
+            }
+
+            .page-header {
+                padding: 45px 5% 30px;
+            }
+        }
+       /* PREMIUM NAVIGATION */
+
+.site-header {
+    width: 100%;
+    min-height: 88px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(6, 24, 39, 0.96);
+    border-bottom: 1px solid rgba(217,164,65,0.18);
+
+    position: relative;
+    z-index: 1000;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1.5px solid #D9A441;
+    border-radius: 13px;
+
+    color: #F1C66E;
+    font-size: 19px;
+    font-weight: 800;
+
+    background: rgba(217,164,65,0.07);
+}
+
+.brand-text h2 {
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.brand-text span {
+    display: block;
+    margin-top: 4px;
+
+    color: #91A9B9;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+/* NAVIGATION */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px;
+
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+}
+
+.nav-link {
+    position: relative;
+
+    padding: 12px 19px;
+
+    color: #A9BDCA;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #FFFFFF;
+    background: rgba(255,255,255,0.07);
+}
+
+.nav-link.active {
+    color: #F1C66E;
+    background: rgba(217,164,65,0.12);
+}
+
+/* DASHBOARD BUTTON */
+
+.dashboard-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-left: 5px;
+
+    color: #061827;
+    background: #D9A441;
+    font-weight: 800;
+}
+
+.dashboard-link:hover {
+    color: #061827;
+    background: #F1C66E;
+    transform: translateY(-2px);
+}
+
+.nav-arrow {
+    font-size: 16px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .site-header {
+        padding: 15px 4%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .main-navigation {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+}
+
+@media(max-width: 480px) {
+
+    .brand-text span {
+        font-size: 8px;
+    }
+
+    .main-navigation {
+        gap: 3px;
+    }
+
+    .nav-link {
+        padding: 9px 8px;
+        font-size: 10px;
+    }
+
+} 
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+<header class="site-header">
+
+    <a href="/" class="brand">
+        <div class="brand-icon">ED</div>
+
+        <div class="brand-text">
+            <h2>EDIP</h2>
+            <span>EGYPT DEVELOPMENT INTELLIGENCE</span>
+        </div>
+    </a>
+
+    <nav class="main-navigation">
+
+        <a href="/" class="nav-link active">
+            Home
+        </a>
+
+        <a href="/project-presentation" class="nav-link">
+            Presentation
+        </a>
+        <a href="/national-infographic" class="nav-link">
+          National Overview
+        </a>
+        <a href="/dashboard" class="nav-link dashboard-link">
+            <span>Explore Dashboard</span>
+            <span class="nav-arrow">↗</span>
+        </a>
+         </a>
+        <a href="/ai" class="nav-link">
+         AI Intelligence
+        </a>
+    </nav>
+
+</header>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <div class="eyebrow">
+            PROJECT DOCUMENTATION
+        </div>
+
+        <h1>
+            Project <span>Presentation</span>
+        </h1>
+
+        <p>
+            Explore the complete journey of Egypt Development Intelligence Platform.
+            <br>
+            From data collection to analytical insights.
+        </p>
+
+    </section>
+
+
+    <!-- FILE INFORMATION -->
+
+    <div class="presentation-info">
+
+        <div class="file-info">
+
+            <div class="pdf-icon">
+                PDF
+            </div>
+
+            <div>
+                <h3>EDIP Complete Project Presentation</h3>
+                <p>30 Slides • Data Analysis Track • December 2026</p>
+            </div>
+
+        </div>
+
+        <a
+            href="{{ url_for('static', filename='documents/EDIP_Project_Presentation.pdf') }}"
+            class="download-btn"
+            download
+        >
+            ↓ Download Presentation
+        </a>
+
+    </div>
+
+
+    <!-- PDF VIEWER -->
+
+    <div class="viewer-container" id="viewer-container">
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <div class="toolbar-group">
+
+                <button class="tool-btn" id="prev-page">
+                    ←
+                </button>
+
+                <div class="page-counter">
+                    <strong id="page-num">1</strong>
+                    /
+                    <span id="page-count">--</span>
+                </div>
+
+                <button class="tool-btn" id="next-page">
+                    →
+                </button>
+
+            </div>
+
+
+            <div class="toolbar-group">
+
+                <button class="tool-btn" id="zoom-out">
+                    −
+                </button>
+
+                <span class="zoom-level" id="zoom-level">
+                    100%
+                </span>
+
+                <button class="tool-btn" id="zoom-in">
+                    +
+                </button>
+
+            </div>
+
+
+            <div class="toolbar-group">
+
+                <button class="tool-btn" id="fullscreen">
+                    ⛶ Full Screen
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PDF CANVAS -->
+
+        <div class="pdf-area" id="pdf-area">
+
+            <div class="loading" id="loading">
+                Loading presentation...
+            </div>
+
+            <canvas id="pdf-canvas" style="display:none;"></canvas>
+
+            <div class="error-message" id="error-message">
+                Unable to load the presentation.
+                <br>
+                Please check that the PDF file exists inside static/documents.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            <strong>EDIP</strong> |
+            Egypt Development Intelligence Platform
+        </p>
+
+        <p>
+            Data Analysis Track • 2026
+        </p>
+
+    </footer>
+
+
+    <!-- PDF.JS -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <script>
+
+        const pdfUrl = "{{ url_for('static', filename='documents/EDIP_Project_Presentation.pdf') }}";
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+
+        let pdfDoc = null;
+        let pageNum = 1;
+        let scale = 1;
+        let rendering = false;
+        let pendingPage = null;
+
+
+        const canvas = document.getElementById("pdf-canvas");
+        const ctx = canvas.getContext("2d");
+
+        const loading = document.getElementById("loading");
+        const errorMessage = document.getElementById("error-message");
+
+        const pageNumDisplay = document.getElementById("page-num");
+        const pageCountDisplay = document.getElementById("page-count");
+        const zoomDisplay = document.getElementById("zoom-level");
+
+
+        // LOAD PDF
+
+        pdfjsLib.getDocument(pdfUrl).promise.then(function(pdf) {
+
+            pdfDoc = pdf;
+
+            pageCountDisplay.textContent = pdf.numPages;
+
+            loading.style.display = "none";
+            canvas.style.display = "block";
+
+            renderPage(pageNum);
+
+        }).catch(function(error) {
+
+            console.error("PDF loading error:", error);
+
+            loading.style.display = "none";
+            errorMessage.style.display = "block";
+
+        });
+
+
+        // RENDER PAGE
+
+        function renderPage(number) {
+
+            rendering = true;
+
+            pdfDoc.getPage(number).then(function(page) {
+
+                const container = document.getElementById("pdf-area");
+
+                const availableWidth = container.clientWidth - 40;
+
+                const originalViewport = page.getViewport({
+                    scale: 1
+                });
+
+                const fitScale = availableWidth / originalViewport.width;
+
+                const finalScale = fitScale * scale;
+
+                const viewport = page.getViewport({
+                    scale: finalScale
+                });
+
+                const pixelRatio = window.devicePixelRatio || 1;
+
+                canvas.width = Math.floor(viewport.width * pixelRatio);
+                canvas.height = Math.floor(viewport.height * pixelRatio);
+
+                canvas.style.width = Math.floor(viewport.width) + "px";
+                canvas.style.height = Math.floor(viewport.height) + "px";
+
+                ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+                const renderContext = {
+                    canvasContext: ctx,
+                    viewport: viewport
+                };
+
+                page.render(renderContext).promise.then(function() {
+
+                    rendering = false;
+
+                    pageNumDisplay.textContent = number;
+
+                    zoomDisplay.textContent =
+                        Math.round(scale * 100) + "%";
+
+                    if (pendingPage !== null) {
+
+                        const nextPage = pendingPage;
+
+                        pendingPage = null;
+
+                        renderPage(nextPage);
+                    }
+
+                });
+
+            });
+
+        }
+
+
+        // PAGE NAVIGATION
+
+        function queueRenderPage(number) {
+
+            if (rendering) {
+
+                pendingPage = number;
+
+            } else {
+
+                renderPage(number);
+
+            }
+
+        }
+
+
+        document.getElementById("prev-page").addEventListener("click", function() {
+
+            if (pageNum <= 1) return;
+
+            pageNum--;
+
+            queueRenderPage(pageNum);
+
+        });
+
+
+        document.getElementById("next-page").addEventListener("click", function() {
+
+            if (pageNum >= pdfDoc.numPages) return;
+
+            pageNum++;
+
+            queueRenderPage(pageNum);
+
+        });
+
+
+        // ZOOM
+
+        document.getElementById("zoom-in").addEventListener("click", function() {
+
+            scale = Math.min(scale + 0.15, 2.5);
+
+            queueRenderPage(pageNum);
+
+        });
+
+
+        document.getElementById("zoom-out").addEventListener("click", function() {
+
+            scale = Math.max(scale - 0.15, 0.5);
+
+            queueRenderPage(pageNum);
+
+        });
+
+
+        // FULLSCREEN
+
+        document.getElementById("fullscreen").addEventListener("click", function() {
+
+            const viewer = document.getElementById("viewer-container");
+
+            if (!document.fullscreenElement) {
+
+                viewer.requestFullscreen();
+
+            } else {
+
+                document.exitFullscreen();
+
+            }
+
+        });
+
+
+        // KEYBOARD NAVIGATION
+
+        document.addEventListener("keydown", function(event) {
+
+            if (!pdfDoc) return;
+
+            if (event.key === "ArrowRight") {
+
+                if (pageNum < pdfDoc.numPages) {
+
+                    pageNum++;
+
+                    queueRenderPage(pageNum);
+
+                }
+
+            }
+
+            if (event.key === "ArrowLeft") {
+
+                if (pageNum > 1) {
+
+                    pageNum--;
+
+                    queueRenderPage(pageNum);
+
+                }
+
+            }
+
+        });
+
+
+        // RESIZE
+
+        window.addEventListener("resize", function() {
+
+            if (pdfDoc && !rendering) {
+
+                renderPage(pageNum);
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

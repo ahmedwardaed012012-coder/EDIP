@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDIP | Future Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root{
+      --bg:#070b16;--panel:#0d1425;--panel2:#101b30;--line:rgba(148,169,210,.13);
+      --text:#edf4ff;--muted:#8494b2;--cyan:#42d9ed;--blue:#668bff;--purple:#a78bfa;
+      --green:#4ce0b3;--orange:#ffbd69;--red:#ff718b;--radius:20px;
+    }
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 75% -15%,rgba(45,103,185,.22),transparent 38%),radial-gradient(ellipse at 0% 40%,rgba(91,62,180,.13),transparent 34%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(126,157,210,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(126,157,210,.08) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    .shell{max-width:1500px;margin:auto;padding:28px 34px 54px;position:relative}
+    .topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 22px;margin-bottom:30px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk';font-weight:700;letter-spacing:1.5px}.brandmark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#31d5e8,#6f7dff 65%,#a77bff);display:grid;place-items:center;color:#07101d;font-size:20px;box-shadow:0 0 30px #43cce455}.brand small{display:block;font:500 10px 'DM Sans';color:var(--muted);letter-spacing:2.5px;margin-top:2px}
+    .top-right{display:flex;align-items:center;gap:12px}.live{font-size:11px;color:var(--green);border:1px solid #4ce0b344;background:#4ce0b30d;border-radius:30px;padding:8px 12px;letter-spacing:1px}.back{color:#aab9d4;text-decoration:none;font-size:13px;border:1px solid var(--line);padding:9px 13px;border-radius:10px}
+    .hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:22px 0 28px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font:700 clamp(34px,4vw,55px)/1.03 'Space Grotesk';margin:12px 0 12px;letter-spacing:-2px}.hero h1 span{background:linear-gradient(90deg,#eaf8ff,#63dff0 48%,#9c8cff);background-clip:text;color:transparent}.hero p{max-width:650px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}.hero-tag{border:1px solid #668bff44;background:linear-gradient(135deg,#668bff13,#42d9ed0b);border-radius:16px;padding:15px 18px;min-width:190px}.hero-tag strong{display:block;font:700 19px 'Space Grotesk'}.hero-tag span{color:var(--muted);font-size:11px}
+    .layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}.panel{background:linear-gradient(145deg,rgba(17,28,49,.94),rgba(10,17,32,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 16px 50px #0002}.control{padding:23px;position:sticky;top:18px}.section-title{font:700 14px 'Space Grotesk';letter-spacing:.5px;margin:0 0 5px}.section-sub{font-size:11px;color:var(--muted);margin:0 0 22px}.field{margin:0 0 18px}.field label{display:block;font-size:11px;font-weight:700;color:#aebbd2;letter-spacing:.8px;margin:0 0 8px;text-transform:uppercase}.field select,.field input{width:100%;background:#080f1e;border:1px solid #263653;border-radius:11px;padding:13px 12px;color:#eaf3ff;font:500 13px 'DM Sans';outline:none}.field select:focus,.field input:focus{border-color:#42d9ed;box-shadow:0 0 0 3px #42d9ed15}.field select option{background:#0d1425}.year-row{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}.run{width:100%;border:0;border-radius:12px;padding:14px 16px;background:linear-gradient(100deg,#38d6e8,#6888ff 62%,#9b7aff);color:#07101c;font-weight:800;font-size:13px;letter-spacing:.4px;cursor:pointer;box-shadow:0 9px 28px #557fff30;transition:.2s}.run:hover{transform:translateY(-2px);filter:brightness(1.08)}.run:disabled{opacity:.55;cursor:wait;transform:none}.hint{font-size:10px;line-height:1.6;color:#71819f;margin:14px 0 0}
+    .main{display:grid;gap:18px}.statusline{display:flex;justify-content:space-between;align-items:center;padding:0 3px;color:var(--muted);font-size:11px}.statusline b{color:var(--green);font-weight:600}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.metric{padding:17px 18px;min-height:112px;position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-34px;top:-42px;background:var(--glow,#42d9ed);filter:blur(34px);opacity:.18}.metric-label{font-size:10px;color:var(--muted);letter-spacing:1.1px;text-transform:uppercase}.metric-value{font:700 24px 'Space Grotesk';margin:11px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric-note{font-size:10px;color:#71819f}.metric:nth-child(2){--glow:#668bff}.metric:nth-child(3){--glow:#a78bfa}.metric:nth-child(4){--glow:#4ce0b3}
+    .chart-panel{padding:22px 23px 18px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}.panel-head h2{font:700 16px 'Space Grotesk';margin:0 0 5px}.panel-head p{font-size:11px;color:var(--muted);margin:0}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:#aab8d0}.legend span{display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block}.chart-wrap{height:340px;position:relative}.scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.scenario{padding:18px;position:relative;overflow:hidden}.scenario:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}.scenario h3{font:700 12px 'Space Grotesk';margin:0 0 9px;color:var(--accent);letter-spacing:.7px}.scenario .big{font:700 22px 'Space Grotesk';margin-bottom:5px}.scenario p{font-size:10px;line-height:1.5;color:var(--muted);margin:0}.optimistic{--accent:var(--green)}.baseline{--accent:var(--cyan)}.pessimistic{--accent:var(--orange)}
+    .bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.details{padding:21px 22px}.details h2{font:700 14px 'Space Grotesk';margin:0 0 15px}.detail-row{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px}.detail-row:last-child{border:0}.detail-row span:first-child{color:var(--muted)}.detail-row strong{text-align:right;font-weight:600}.notice{padding:19px 20px;border:1px solid #ffbd6930;background:linear-gradient(135deg,#ffbd690b,#a78bfa08);border-radius:var(--radius)}.notice h3{font:700 12px 'Space Grotesk';color:var(--orange);margin:0 0 9px}.notice p{font-size:11px;line-height:1.7;color:#9aa9c2;margin:0}.empty{height:100%;min-height:280px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px}.empty .orb{width:62px;height:62px;border-radius:50%;margin:0 auto 17px;background:radial-gradient(circle at 35% 35%,#8cf4ff,#547cff 45%,#30235e 75%);box-shadow:0 0 45px #4b8fff55;animation:pulse 3s infinite}.empty h3{color:#e8f2ff;font:700 17px 'Space Grotesk';margin:0 0 8px}.empty p{font-size:11px;max-width:340px;line-height:1.6;margin:0 auto}@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 65px #4b8fff88}}
+    .toast{position:fixed;bottom:22px;right:22px;z-index:5;background:#18243b;border:1px solid #ff718b66;color:#ffdce3;padding:12px 16px;border-radius:12px;font-size:12px;max-width:390px;display:none}.footer{text-align:center;color:#5e6e8c;font-size:10px;margin-top:26px;letter-spacing:.7px}
+    .ai-insights{padding:22px 23px;border-color:#42d9ed30;background:linear-gradient(135deg,rgba(17,28,49,.97),rgba(12,20,39,.97) 60%,rgba(37,30,75,.35))}
+    .ai-insights .panel-head{align-items:center;margin-bottom:15px}
+    .ai-insights .panel-head h2{font-size:18px}
+    .insight-content{border-top:1px solid var(--line);padding-top:17px;min-height:105px}
+    .insight-placeholder{display:flex;gap:14px;align-items:center;color:var(--muted);font-size:12px}
+    .insight-placeholder strong{display:block;color:#eaf4ff;font:600 14px 'Space Grotesk';margin-bottom:5px}
+    .insight-placeholder p{margin:0;line-height:1.6}
+    .insight-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:23px;background:linear-gradient(135deg,#42d9ed20,#a78bfa20);border:1px solid #42d9ed35}
+    .insight-answer{white-space:pre-wrap;color:#c4d2e8;font-size:12px;line-height:1.9}
+    .insight-answer strong{color:#f0f6ff}
+    .insight-error{color:#ffbd69;font-size:11px;line-height:1.6}
+
+    .lang-toggle{border:1px solid #42d9ed55;background:#42d9ed12;color:#bff8ff;border-radius:10px;padding:9px 13px;font:700 12px 'DM Sans';cursor:pointer}
+    html[dir="rtl"] .hero,html[dir="rtl"] .panel-head,html[dir="rtl"] .topbar,html[dir="rtl"] .top-right,html[dir="rtl"] .statusline{direction:rtl}
+    html[dir="rtl"] .hero h1{letter-spacing:0}
+    html[dir="rtl"] .field label,html[dir="rtl"] .section-title,html[dir="rtl"] .section-sub,html[dir="rtl"] .metric,html[dir="rtl"] .scenario,html[dir="rtl"] .details,html[dir="rtl"] .notice{text-align:right}
+    html[dir="rtl"] .scenario:before{left:auto;right:0}
+    html[dir="rtl"] .detail-row{direction:rtl}
+    html[dir="rtl"] .detail-row strong{text-align:left}
+    .insight-answer{line-height:1.9;font-size:13px;color:#c4d2e8}
+    .insight-answer h3{color:#7ce8f5;font-size:14px;margin:18px 0 8px}
+    .insight-answer p{margin:7px 0}
+    .insight-answer ul{padding-inline-start:24px}
+    .insight-answer li{margin:6px 0}
+    html[dir="rtl"] .insight-answer{direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif}
+
+    @media(max-width:1050px){.layout{grid-template-columns:260px 1fr}.metrics{grid-template-columns:repeat(2,1fr)}.bottom-grid{grid-template-columns:1fr}}
+    @media(max-width:760px){.shell{padding:18px 14px 35px}.hero{display:block}.hero-tag{display:inline-block;margin-top:18px}.layout{grid-template-columns:1fr}.control{position:static}.scenario-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.top-right{flex-direction:column;align-items:flex-end}.chart-wrap{height:280px}.panel-head{display:block}.legend{margin-top:12px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">↗</div><div>EDIP <small>EGYPT DEVELOPMENT INDICATORS PLATFORM</small></div></div>
+    <div class="top-right"><button class="lang-toggle" id="languageToggle" type="button">العربية</button><span class="live">● FORECASTING LAB</span><a class="back" href="/ai">← AI Intelligence Hub</a></div>
+  </header>
+
+  <section class="hero">
+    <div><div class="eyebrow">Predictive intelligence / 01</div><h1>See Beyond <span>Today.</span></h1><p>Explore where Egypt's development indicators could be heading. Compare historical performance, model-driven forecasts, and alternative future scenarios in one intelligence workspace.</p></div>
+    <div class="hero-tag"><strong>FUTURE / 2030+</strong><span>Data-led outlook · Scenario exploration</span></div>
+  </section>
+
+  <div class="layout">
+    <aside class="panel control">
+      <h2 class="section-title">Forecast configuration</h2><p class="section-sub">Define the indicator and your forecast horizon.</p>
+      <div class="field"><label for="domain">Development domain</label><select id="domain"><option value="Economy">Economy</option><option value="Environment">Environment</option><option value="Social">Social</option></select></div>
+      <div class="field"><label for="indicator">Target indicator</label><select id="indicator"><option value="47">Gross Domestic Product (GDP)</option></select></div>
+      <div class="field"><label for="targetYear">Forecast horizon</label><input id="targetYear" type="range" min="2025" max="2040" value="2030"><div class="year-row"><span>2025</span><strong id="yearValue" style="color:var(--cyan)">2030</strong><span>2040</span></div></div>
+      <div class="field"><label for="adjustment">Scenario intensity</label><select id="adjustment"><option value="1">Moderate · ±1%</option><option value="2">Elevated · ±2%</option><option value="3">High · ±3%</option></select></div>
+      <button class="run" id="runBtn">✦ GENERATE FORECAST</button>
+      <p class="hint">Forecasts are generated from available historical observations. Scenario intensity controls the illustrative distance between optimistic and pessimistic paths.</p>
+    </aside>
+
+    <main class="main">
+      <div class="statusline"><span id="resultStatus">READY TO EXPLORE THE FUTURE</span><span><b>●</b> Forecast engine interface</span></div>
+      <section class="metrics">
+        <div class="panel metric"><div class="metric-label">Selected indicator</div><div class="metric-value" id="metricIndicator" style="font-size:17px">GDP</div><div class="metric-note" id="metricDomain">Economy</div></div>
+        <div class="panel metric"><div class="metric-label">Last observed year</div><div class="metric-value" id="metricLast">—</div><div class="metric-note">Latest year in the database</div></div>
+        <div class="panel metric"><div class="metric-label">Selected model</div><div class="metric-value" id="metricModel">—</div><div class="metric-note">Chosen through historical backtesting</div></div>
+        <div class="panel metric"><div class="metric-label">Backtest MAPE</div><div class="metric-value" id="metricMape">—</div><div class="metric-note">Historical test error · not future certainty</div></div>
+      </section>
+
+      <section class="panel chart-panel">
+        <div class="panel-head"><div><h2>Development trajectory</h2><p>Historical observations versus projected future paths</p></div><div class="legend"><span><i class="dot" style="background:#edf4ff"></i> Historical</span><span><i class="dot" style="background:#42d9ed"></i> Baseline</span><span><i class="dot" style="background:#4ce0b3"></i> Optimistic</span><span><i class="dot" style="background:#ffbd69"></i> Pessimistic</span></div></div>
+        <div class="chart-wrap" id="chartWrap"><div class="empty"><div><div class="orb"></div><h3>Your future starts here</h3><p>Select an indicator and generate a forecast to reveal its historical trajectory and possible future paths.</p></div></div></div>
+      </section>
+
+      <section class="scenario-grid">
+        <div class="panel scenario optimistic"><h3>↗ OPTIMISTIC OUTLOOK</h3><div class="big" id="optValue">—</div><p>Illustrative higher path by the selected target year.</p></div>
+        <div class="panel scenario baseline"><h3>◎ BASELINE OUTLOOK</h3><div class="big" id="baseValue">—</div><p>Central forecast produced by the selected predictive model.</p></div>
+        <div class="panel scenario pessimistic"><h3>↘ PESSIMISTIC OUTLOOK</h3><div class="big" id="pessValue">—</div><p>Illustrative lower path by the selected target year.</p></div>
+      </section>
+
+      <section class="panel details ai-insights" id="aiInsightsPanel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:7px">AI-powered interpretation</div>
+            <h2>What Could This Future Mean?</h2>
+            <p>AI explains the forecast, compares scenarios, and highlights what the data does—and does not—tell us.</p>
+          </div>
+          <span class="live" id="insightStatus">● WAITING FOR FORECAST</span>
+        </div>
+        <div id="insightContent" class="insight-content">
+          <div class="insight-placeholder">
+            <div class="insight-icon">✧</div>
+            <div><strong>Let the data tell its story.</strong><p>Generate a forecast to receive an evidence-grounded explanation in clear language.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="panel details"><h2>MODEL & DATA INTELLIGENCE</h2><div class="detail-row"><span>Forecast period</span><strong id="period">—</strong></div><div class="detail-row"><span>Model selection</span><strong>Rolling-origin backtesting</strong></div><div class="detail-row"><span>Scenario method</span><strong>Illustrative sensitivity paths</strong></div><div class="detail-row"><span>Data frequency</span><strong>Annual series</strong></div><div class="detail-row"><span>Unit</span><strong id="unit">—</strong></div></div>
+        <div class="notice"><h3>INTERPRET WITH CONTEXT</h3><p id="warningText">A forecast is an analytical estimate, not a promise. Results depend on historical data quality, structural changes, and the assumptions used to create alternative scenarios. Optimistic and pessimistic paths do not represent causal policy impacts.</p></div>
+      </section>
+    </main>
+  </div>
+  <div class="footer">EDIP · EGYPT DEVELOPMENT INDICATORS PLATFORM · PREDICTIVE INTELLIGENCE</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  let forecastChart = null;
+  let lastForecastData = null;
+  const $ = id => document.getElementById(id);
+  let currentLanguage = localStorage.getItem('edip-language') || 'ar';
+  const labels = {
+    en: {
+      config:'Forecast configuration', configSub:'Define the indicator and your forecast horizon.',
+      domain:'Development domain', indicator:'Target indicator', horizon:'Forecast horizon', intensity:'Scenario intensity',
+      generate:'✦ GENERATE FORECAST', selected:'Selected indicator', last:'Last observed year',
+      latest:'Latest year in the database', model:'Selected model', modelNote:'Chosen through historical backtesting',
+      mape:'Backtest MAPE', mapeNote:'Historical test error · not future certainty',
+      trajectory:'Development trajectory', trajectorySub:'Historical observations versus projected future paths',
+      opt:'↗ OPTIMISTIC OUTLOOK', optSub:'Illustrative higher path by the selected target year.',
+      base:'◎ BASELINE OUTLOOK', baseSub:'Central forecast produced by the selected predictive model.',
+      pess:'↘ PESSIMISTIC OUTLOOK', pessSub:'Illustrative lower path by the selected target year.',
+      insight:'What Could This Future Mean?', insightSub:'AI explains the forecast, compares scenarios, and highlights what the data does—and does not—tell us.',
+      modelData:'MODEL & DATA INTELLIGENCE', context:'INTERPRET WITH CONTEXT',
+      historical:'Historical', baseline:'Baseline', optimistic:'Optimistic', pessimistic:'Pessimistic',
+      waiting:'● WAITING FOR FORECAST', analyzing:'◌ ANALYZING DATA', ready:'● ANALYSIS READY',
+      busy:'◌ CALCULATING FUTURE PATHS...'
+    },
+    ar: {
+      config:'إعدادات التنبؤ', configSub:'حدد المؤشر والفترة الزمنية للتوقع.',
+      domain:'مجال التنمية', indicator:'المؤشر المستهدف', horizon:'الفترة المستقبلية', intensity:'قوة السيناريو',
+      generate:'✦ إنشاء التوقع', selected:'المؤشر المختار', last:'آخر سنة فعلية',
+      latest:'أحدث سنة متاحة في قاعدة البيانات', model:'النموذج المختار', modelNote:'تم اختياره بالاختبار التاريخي',
+      mape:'متوسط نسبة الخطأ (MAPE)', mapeNote:'خطأ الاختبار التاريخي وليس ضمانًا للمستقبل',
+      trajectory:'المسار المتوقع للمؤشر', trajectorySub:'القيم التاريخية مقارنة بالمسارات المستقبلية المحتملة',
+      opt:'↗ السيناريو المتفائل', optSub:'مسار افتراضي أعلى حتى السنة المستهدفة.',
+      base:'◎ السيناريو الأساسي', baseSub:'التوقع المركزي الناتج عن النموذج المختار.',
+      pess:'↘ السيناريو المتحفظ', pessSub:'مسار افتراضي أقل حتى السنة المستهدفة.',
+      insight:'ماذا يمكن أن يعني هذا المستقبل؟', insightSub:'يشرح الذكاء الاصطناعي التوقعات، ويقارن السيناريوهات، ويوضح ما تقوله البيانات وما لا يمكنها إثباته.',
+      modelData:'معلومات النموذج والبيانات', context:'اقرأ النتائج في سياقها',
+      historical:'البيانات التاريخية', baseline:'السيناريو الأساسي', optimistic:'السيناريو المتفائل', pessimistic:'السيناريو المتحفظ',
+      waiting:'● في انتظار التوقع', analyzing:'◌ جارٍ تحليل البيانات', ready:'● اكتمل التحليل',
+      busy:'◌ جارٍ حساب المسارات المستقبلية...'
+    }
+  };
+  function tr(key){return labels[currentLanguage][key] || labels.en[key] || key;}
+  function setLanguage(){
+    const ar=currentLanguage==='ar';
+    document.documentElement.lang=ar?'ar':'en';
+    document.documentElement.dir=ar?'rtl':'ltr';
+    $('languageToggle').textContent=ar?'English':'العربية';
+    const map={
+      'Forecast configuration':'config','Define the indicator and your forecast horizon.':'configSub',
+      'Development domain':'domain','Target indicator':'indicator','Forecast horizon':'horizon','Scenario intensity':'intensity',
+      'Selected indicator':'selected','Last observed year':'last','Latest year in the database':'latest',
+      'Selected model':'model','Chosen through historical backtesting':'modelNote',
+      'Backtest MAPE':'mape','Historical test error · not future certainty':'mapeNote',
+      'Development trajectory':'trajectory','Historical observations versus projected future paths':'trajectorySub',
+      '↗ OPTIMISTIC OUTLOOK':'opt','Illustrative higher path by the selected target year.':'optSub',
+      '◎ BASELINE OUTLOOK':'base','Central forecast produced by the selected predictive model.':'baseSub',
+      '↘ PESSIMISTIC OUTLOOK':'pess','Illustrative lower path by the selected target year.':'pessSub',
+      'What Could This Future Mean?':'insight',
+      'AI explains the forecast, compares scenarios, and highlights what the data does—and does not—tell us.':'insightSub',
+      'MODEL & DATA INTELLIGENCE':'modelData','INTERPRET WITH CONTEXT':'context'
+    };
+    Object.entries(map).forEach(([english,key])=>{ map[labels.ar[key]]=key; });
+    document.querySelectorAll('h2,h3,p,label,.metric-label,.metric-note,.section-title,.section-sub').forEach(el=>{
+      const key=map[el.textContent.trim()];
+      if(key) el.textContent=tr(key);
+    });
+    const heroTitle=$('.hero h1');
+    if(heroTitle) heroTitle.innerHTML=ar?'استشرف <span>المستقبل.</span>':'See Beyond <span>Today.</span>';
+    const heroEyebrow=$('.hero .eyebrow');
+    if(heroEyebrow) heroEyebrow.textContent=ar?'الذكاء التنبؤي / 01':'Predictive intelligence / 01';
+    const heroText=$('.hero > div:first-child p');
+    if(heroText) heroText.textContent=ar?'اكتشف الاتجاهات المحتملة لمؤشرات التنمية في مصر. قارن الأداء التاريخي والتوقعات المبنية على النماذج والسيناريوهات المستقبلية في مساحة تحليلية واحدة.':"Explore where Egypt's development indicators could be heading. Compare historical performance, model-driven forecasts, and alternative future scenarios in one intelligence workspace.";
+    const heroTag=$('.hero-tag span');
+    if(heroTag) heroTag.textContent=ar?'رؤية مبنية على البيانات · استكشاف السيناريوهات':'Data-led outlook · Scenario exploration';
+    const back=$('.back');
+    if(back) back.textContent=ar?'العودة إلى مركز الذكاء الاصطناعي ←':'← AI Intelligence Hub';
+    const lab=document.querySelector('.top-right .live');
+    if(lab) lab.textContent=ar?'● مختبر التنبؤات':'● FORECASTING LAB';
+    if(lastForecastData){
+      const scenarios=lastForecastData.scenarios;
+      const base=scenarios.baseline.forecast, opt=scenarios.optimistic.forecast, pess=scenarios.pessimistic.forecast;
+      $('optValue').textContent=formatValue(opt[opt.length-1]?.value);
+      $('baseValue').textContent=formatValue(base[base.length-1]?.value);
+      $('pessValue').textContent=formatValue(pess[pess.length-1]?.value);
+      const unit=lastForecastData.indicator?.unit || (ar?'كما هو مسجل في قاعدة البيانات':'As recorded in source database');
+      $('unit').textContent=unit;
+    }
+    $('domain').options[0].text=ar?'الاقتصاد':'Economy';
+    $('domain').options[1].text=ar?'البيئة':'Environment';
+    $('domain').options[2].text=ar?'المجتمع':'Social';
+    $('adjustment').options[0].text=ar?'معتدل · ±1%':'Moderate · ±1%';
+    $('adjustment').options[1].text=ar?'مرتفع · ±2%':'Elevated · ±2%';
+    $('adjustment').options[2].text=ar?'عالٍ · ±3%':'High · ±3%';
+    if(forecastChart){
+      forecastChart.data.datasets[0].label=tr('historical');
+      forecastChart.data.datasets[1].label=tr('baseline');
+      forecastChart.data.datasets[2].label=tr('optimistic');
+      forecastChart.data.datasets[3].label=tr('pessimistic');
+      forecastChart.update();
+    }
+    localStorage.setItem('edip-language',currentLanguage);
+    if(lastForecastData && $('insightContent').querySelector('.insight-answer')){
+      loadAIInsights(lastForecastData);
+    }
+  }
+  const yearSlider = $('targetYear');
+  yearSlider.addEventListener('input', () => $('yearValue').textContent = yearSlider.value);
+
+  function showToast(message){const t=$('toast');t.textContent=message;t.style.display='block';setTimeout(()=>t.style.display='none',6500)}
+  function formatValue(v){
+    if(v===null||v===undefined||!Number.isFinite(Number(v))) return '—';
+    const n=Number(v), abs=Math.abs(n), locale=currentLanguage==='ar'?'ar-EG':'en-US';
+    if(abs>=1e12) return new Intl.NumberFormat(locale,{maximumFractionDigits:2}).format(n/1e12)+(currentLanguage==='ar'?' تريليون':'T');
+    if(abs>=1e9) return new Intl.NumberFormat(locale,{maximumFractionDigits:2}).format(n/1e9)+(currentLanguage==='ar'?' مليار':'B');
+    if(abs>=1e6) return new Intl.NumberFormat(locale,{maximumFractionDigits:2}).format(n/1e6)+(currentLanguage==='ar'?' مليون':'M');
+    return new Intl.NumberFormat(locale,{maximumFractionDigits:2}).format(n);
+  }
+  function renderChart(data){
+    const wrap=$('chartWrap');wrap.innerHTML='<canvas id="trajectoryChart"></canvas>';
+    const history=data.history||[], scenarios=data.scenarios||{};
+    const histLabels=history.map(x=>x.year), forecastLabels=(scenarios.baseline?.forecast||[]).map(x=>x.year);
+    const labels=[...histLabels,...forecastLabels];
+    const histValues=[...history.map(x=>x.value),...forecastLabels.map(()=>null)];
+    const lastHist=history.length?history[history.length-1].value:null;
+    const connect=[...history.map(x=>x.value),...forecastLabels.map((_,i)=>scenarios.baseline.forecast[i]?.value??null)];
+    const makeFuture=key=>[...history.map(()=>null),...(scenarios[key]?.forecast||[]).map(x=>x.value)];
+    const ctx=$('trajectoryChart').getContext('2d');
+    forecastChart?.destroy();
+    forecastChart=new Chart(ctx,{type:'line',data:{labels,datasets:[
+      {label:tr('historical'),data:histValues,borderColor:'#edf4ff',backgroundColor:'#edf4ff',pointRadius:0,borderWidth:2.4,tension:.25},
+      {label:tr('baseline'),data:connect,borderColor:'#42d9ed',backgroundColor:'#42d9ed',pointRadius:0,borderWidth:2.5,borderDash:[7,5],tension:.25},
+      {label:tr('optimistic'),data:makeFuture('optimistic'),borderColor:'#4ce0b3',pointRadius:0,borderWidth:2,tension:.25},
+      {label:tr('pessimistic'),data:makeFuture('pessimistic'),borderColor:'#ffbd69',pointRadius:0,borderWidth:2,tension:.25}
+    ]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#101b30',borderColor:'#344563',borderWidth:1,titleColor:'#edf4ff',bodyColor:'#b9c8df',padding:12,callbacks:{label:c=>`${c.dataset.label}: ${formatValue(c.raw)}`}}},scales:{x:{grid:{color:'rgba(148,169,210,.08)'},ticks:{color:'#8494b2',maxTicksLimit:12}},y:{grid:{color:'rgba(148,169,210,.08)'},ticks:{color:'#8494b2',callback:v=>formatValue(v)}}}}});
+  }
+  function escapeHTML(value){
+    return value.replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function renderMarkdown(text){
+    let out='', inList=false;
+    for(const raw of String(text).replace(/\r/g,'').split('\n')){
+      const line=raw.trim();
+      if(!line){if(inList){out+='</ul>';inList=false;}continue;}
+      const heading=line.match(/^#{1,4}\s+(.+)$/);
+      if(heading){if(inList){out+='</ul>';inList=false;}out+='<h3>'+inlineMarkdown(heading[1])+'</h3>';continue;}
+      if(/^[-*•]\s+/.test(line)){
+        if(!inList){out+='<ul>';inList=true;}
+        out+='<li>'+inlineMarkdown(line.replace(/^[-*•]\s+/,''))+'</li>';continue;
+      }
+      if(inList){out+='</ul>';inList=false;}
+      out+='<p>'+inlineMarkdown(line)+'</p>';
+    }
+    if(inList)out+='</ul>';
+    return out;
+  }
+  function inlineMarkdown(value){
+    return escapeHTML(value).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+  }
+  async function loadAIInsights(data){
+    const content=$('insightContent'), status=$('insightStatus');
+    status.textContent=tr('analyzing');
+    content.innerHTML='<div class="insight-placeholder"><div class="insight-icon">✧</div><div><strong>AI is interpreting the forecast...</strong><p>Comparing historical movement, model output, and scenario assumptions.</p></div></div>';
+    try{
+      const res=await fetch('/api/future-predictor/insights',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({forecast_result:data,language:currentLanguage==='ar'?'Arabic':'English'})
+      });
+      const payload=await res.json();
+      if(!res.ok) throw new Error(payload.error||'AI interpretation service is unavailable.');
+      const answer=payload.insight||payload.answer||'No interpretation was returned.';
+      content.innerHTML='';
+      const article=document.createElement('div');
+      article.className='insight-answer';
+      article.dir=currentLanguage==='ar'?'rtl':'ltr';
+      article.innerHTML=renderMarkdown(answer);
+      content.appendChild(article);
+      status.textContent=tr('ready');
+    }catch(e){
+      content.innerHTML='';
+      const msg=document.createElement('div');
+      msg.className='insight-error';
+      msg.textContent=e.message+' Check the Gemini configuration and the insights API route.';
+      content.appendChild(msg);
+      status.textContent='● INSIGHTS UNAVAILABLE';
+    }
+  }
+  function applyResult(data){
+    lastForecastData=data;
+    const base=data.scenarios.baseline.forecast, opt=data.scenarios.optimistic.forecast, pess=data.scenarios.pessimistic.forecast;
+    const last=base[base.length-1], o=opt[opt.length-1], p=pess[pess.length-1];
+    $('metricIndicator').textContent=data.indicator?.name||'Selected indicator';
+    $('metricDomain').textContent=data.indicator?.domain||$('domain').value;
+    $('metricLast').textContent=data.last_observed_year??'—';
+    $('metricModel').textContent=data.selected_model||'—';
+    const comparisons=Object.values(data.model_comparison||{});
+    const selected=data.model_comparison?.[data.selected_model];
+    $('metricMape').textContent=selected?.mape_pct!=null?Number(selected.mape_pct).toFixed(2)+'%':'—';
+    $('optValue').textContent=formatValue(o?.value);$('baseValue').textContent=formatValue(last?.value);$('pessValue').textContent=formatValue(p?.value);
+    $('period').textContent=`${base[0]?.year||'—'} – ${last?.year||'—'}`;
+    $('unit').textContent=data.indicator?.unit||'As recorded in source database';
+    $('warningText').textContent=(data.warnings||[]).join(' ')||'Forecasts are estimates based on historical observations. Scenario paths are illustrative assumptions, not causal policy impacts.';
+    $('resultStatus').textContent='FORECAST GENERATED · '+(data.indicator?.name||'INDICATOR').toUpperCase();
+    renderChart(data);
+    loadAIInsights(data);
+  }
+  async function loadIndicators(){
+    try{
+      const res=await fetch(`/api/future-predictor/indicators?domain=${encodeURIComponent($('domain').value)}`);
+      if(!res.ok) throw new Error('Indicator service is not connected yet.');
+      const payload=await res.json(), items=payload.indicators||payload;
+      const select=$('indicator');select.innerHTML='';
+      items.forEach(item=>{const o=document.createElement('option');o.value=item.indicator_id??item.id;o.textContent=item.indicator_name??item.name;select.appendChild(o)});
+      if(!items.length) throw new Error('No eligible annual indicators found for this domain.');
+    }catch(e){showToast(e.message+' The API will be connected in the next integration step.');}
+  }
+  $('languageToggle').addEventListener('click',()=>{
+    currentLanguage=currentLanguage==='ar'?'en':'ar';
+    setLanguage();
+  });
+  $('domain').addEventListener('change',loadIndicators);
+  setLanguage();
+  $('insightStatus').textContent=tr('waiting');
+  $('runBtn').addEventListener('click',async()=>{
+    const btn=$('runBtn');btn.disabled=true;btn.textContent=tr('busy');
+    try{
+      const res=await fetch('/api/future-predictor/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({indicator_id:Number($('indicator').value),target_year:Number(yearSlider.value),adjustment_pct:Number($('adjustment').value)})});
+      const data=await res.json();if(!res.ok) throw new Error(data.error||'Forecast request failed.');
+      applyResult(data);
+    }catch(e){showToast(e.message+' Make sure the Future Predictor Flask API is running.');}
+    finally{btn.disabled=false;btn.textContent=tr('generate');}
+  });
+</script>
+</body>
+</html>

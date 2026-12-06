@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDIP SQL Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='sql_studio/css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">E</div><div><div class="brand-name">EDIP <span>SQL STUDIO</span></div><div class="brand-sub">DATABASE EXPLORER</div></div></div>
+      <div class="top-status"><span class="status-dot"></span> READ-ONLY CONNECTION <span class="divider"></span> SQLITE DATABASE</div>
+    </header>
+    <section class="overview-strip panel" aria-label="Database overview">
+      <div class="overview-title"><span class="eyebrow">DATABASE OVERVIEW</span><strong>Your database, <span>at a glance.</span></strong></div>
+      <div class="overview-metric"><strong id="stat-tables">—</strong><span>Tables</span></div>
+      <div class="overview-metric"><strong id="stat-views">—</strong><span>Views</span></div>
+      <div class="overview-metric"><strong id="stat-records">—</strong><span>Total records</span></div>
+      <div class="overview-status"><span class="status-dot"></span> EDIP database · Read only</div>
+    </section>
+    <main class="layout">
+      <aside class="sidebar panel">
+        <div class="section-heading"><div><span class="eyebrow">DEVELOPMENT DATA</span><h2>Indicator Explorer</h2></div><span class="count-pill" id="indicator-count">265</span></div>
+        <div class="domain-filters" id="domain-filters"><button class="domain-chip active" data-domain="">All domains</button></div>
+        <div class="search-wrap"><span>⌕</span><input id="indicator-search" placeholder="Search real indicator names..."></div>
+        <div class="object-label">ECONOMY · ENVIRONMENT · SOCIAL</div>
+        <div id="indicator-list" class="object-list indicator-list"><div class="loading">Loading indicators…</div></div>
+        <details class="database-directory">
+          <summary><span><span class="eyebrow">DATABASE DIRECTORY</span><strong>Tables &amp; Views</strong></span><span class="count-pill" id="object-count">—</span></summary>
+          <div class="search-wrap"><span>⌕</span><input id="object-search" placeholder="Search tables and views..."></div>
+          <div id="object-list" class="object-list"><div class="loading">Loading database objects…</div></div>
+        </details>
+        <div class="sidebar-foot"><span class="status-dot"></span> Connected to EDIP database</div>
+      </aside>
+      <section class="editor-main">
+        <section class="indicator-panel panel hidden" id="indicator-panel">
+          <div class="detail-head"><div><div class="eyebrow" id="indicator-domain">DEVELOPMENT INDICATOR</div><h1 id="indicator-title">—</h1><p id="indicator-meta">—</p></div><span class="readonly-tag">◉ Read only</span></div>
+          <div class="indicator-stats" id="indicator-stats"></div>
+          <div class="table-toolbar"><span id="indicator-result-summary">Observation history</span><span class="source-hint">Values are joined to their original source files</span></div>
+          <div class="table-scroll"><table id="indicator-data-table"><thead></thead><tbody></tbody></table></div>
+        </section>
+        <section class="detail-panel panel hidden" id="detail-panel">
+          <div class="detail-head"><div><div class="eyebrow" id="object-type">DATABASE TABLE</div><h1 id="object-title">—</h1><p id="object-meta">—</p></div><div class="detail-actions"><button class="ghost-btn" id="refresh-btn">↻ Refresh</button><span class="readonly-tag">◉ Read only</span></div></div>
+          <div class="tabs"><button class="tab active" data-tab="data">Data Preview</button><button class="tab" data-tab="structure">Structure</button></div>
+          <div id="data-tab" class="tab-content"><div class="table-toolbar"><span id="result-summary">Records</span><span class="page-controls"><button id="prev-page" class="ghost-btn">←</button><span id="page-label">Page 1</span><button id="next-page" class="ghost-btn">→</button></span></div><div class="table-scroll"><table id="data-table"><thead></thead><tbody></tbody></table></div></div>
+          <div id="structure-tab" class="tab-content hidden"><div class="table-scroll"><table id="structure-table"><thead><tr><th>Column</th><th>Data type</th><th>Key</th></tr></thead><tbody></tbody></table></div></div>
+        </section>
+        <section class="sql-studio-panel panel" id="sql-studio-panel">
+          <div class="sql-head"><div><div class="eyebrow">QUERY WORKSPACE</div><h1>SQL Editor</h1><p>Write SQL yourself, or choose a real-data query from the library on the right.</p></div><span class="readonly-tag">◉ Main database · Read only</span></div>
+          <div class="sql-workspace-grid">
+            <div class="editor-column">
+              <div class="editor-toolbar"><span>SQL EDITOR</span><div><button class="ghost-btn" id="clear-sql">Clear</button><button class="run-btn" id="run-sql">▶ Run query</button></div></div>
+              <textarea id="sql-editor" spellcheck="false" aria-label="SQL query editor" placeholder="-- Write a read-only SQL query here
+SELECT i.indicator_name, i.domain, o.observation_date, o.value
+FROM indicators i
+JOIN observations o ON o.indicator_id = i.indicator_id
+LIMIT 20;"></textarea>
+              <div class="editor-foot"><span>Supported: SELECT · WITH · EXPLAIN</span><span>Maximum 1,000 result rows · 3 sec limit</span></div>
+            </div>
+          </div>
+          <div class="query-result-panel">
+            <div class="result-head"><div><div class="eyebrow">EXECUTION OUTPUT</div><h2>Query Results</h2></div><div class="result-actions"><span id="query-status">Ready</span><button class="ghost-btn" id="export-query-csv" disabled>↓ Export CSV</button></div></div>
+            <div id="query-message" class="query-message">Choose a query or write SQL, then press Run query.</div>
+            <div class="sql-result-tabs" role="tablist" aria-label="Query output">
+              <button type="button" class="sql-result-tab active" data-output-tab="results">Results</button>
+              <button type="button" class="sql-result-tab" data-output-tab="messages">Messages</button>
+            </div>
+            <div id="sql-results-pane" class="sql-output-pane">
+              <div class="query-table-wrap"><table id="query-result-table"><thead></thead><tbody></tbody></table></div>
+            </div>
+            <div id="sql-messages-pane" class="sql-output-pane hidden">
+              <div id="sql-messages-content" class="sql-messages-content">لم يتم تنفيذ أي استعلام بعد.</div>
+            </div>
+            <div id="query-result-foot" class="query-result-foot"></div>
+            <section class="query-explanation" id="query-explanation" hidden>
+              <div class="query-explanation-title">شرح وتحليل الاستعلام — ماذا فعلنا وماذا تعني النتائج؟</div>
+              <p id="query-explanation-text"></p>
+            </section>
+          </div>
+        </section>
+        <div class="bottom-note"><span>EDIP SQL STUDIO</span><span>Final Phase · EDIP SQL workspace</span><span>Safe read-only preview</span></div>
+      </section>
+      <aside class="library-column panel">
+        <div class="library-title"><div><span class="eyebrow">READY-MADE QUERIES</span><h2>Query Library <b id="library-count">30</b></h2></div><div class="language-switch"><button type="button" class="active" data-lang="en">EN</button><button type="button" data-lang="ar">عربي</button></div></div>
+        <p class="library-intro">30 selected SQL examples using EDIP’s actual Economy, Environment and Social data.</p>
+        <input id="library-search" class="library-search" placeholder="Search queries...">
+        <select id="library-category" class="library-category"><option value="">All categories</option></select>
+        <div id="query-library-list" class="query-library-list"><div class="loading">Loading query library…</div></div>
+      </aside>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='sql_studio/js/app.js') }}"></script>
+</body></html>

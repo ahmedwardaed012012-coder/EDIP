@@ -1,0 +1,2851 @@
+{
+  "source_file": "Final Project(2).pbix",
+  "pages": [
+    {
+      "page_id": "155fc0f79d1816006003",
+      "page_name": "Welcome",
+      "visual_count": 1,
+      "visuals": [
+        {
+          "visual_id": "9651fb75d6d3a5aadb0a",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 1000,
+            "height": 1080.3738516841966,
+            "width": 1919.6421248835043,
+            "tabOrder": 0
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "1831c1ba986d0d227c63",
+      "page_name": "Overview",
+      "visual_count": 15,
+      "visuals": [
+        {
+          "visual_id": "015a8e85129ade5592b9",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1756.0790758374014,
+            "y": 0,
+            "z": 1000,
+            "height": 174.84755691652245,
+            "width": 147.2400479297031,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "0fb00295b290b4718158",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Egypt_USD_Exchange_Rates",
+              "name": "Latest Selling Rate"
+            }
+          ],
+          "position": {
+            "x": 1181.6013846358676,
+            "y": 195.09306350685662,
+            "z": 7000,
+            "height": 160.12355212355214,
+            "width": 220.86007189455466,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "1ad9e3f79967c38d7962",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Unemployment Rate Measure"
+            }
+          ],
+          "position": {
+            "x": 646.0157102915724,
+            "y": 193.25256290773532,
+            "z": 5000,
+            "height": 160.12355212355214,
+            "width": 220.86007189455466,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "1b4fc990e64510e001e6",
+          "visual_type": "scatterChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Inflation Rate"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "GDP Growth Rate (WB)"
+            }
+          ],
+          "position": {
+            "x": 354.9116682909542,
+            "y": 685.8722424027642,
+            "z": 15000,
+            "height": 381.0401346682023,
+            "width": 775.1445025250288,
+            "tabOrder": 15000
+          }
+        },
+        {
+          "visual_id": "2670190205b454bd2080",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Manufacturing Value Added"
+            }
+          ],
+          "position": {
+            "x": 1682.2175475968581,
+            "y": 193.25256290773532,
+            "z": 9000,
+            "height": 160.12355212355214,
+            "width": 220.86007189455466,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "341a75c67b94588c59e3",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Inflation Rate"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "GDP Growth Rate (WB)"
+            }
+          ],
+          "position": {
+            "x": 1160.160471748272,
+            "y": 685.0094252984677,
+            "z": 12000,
+            "height": 382.1006331867176,
+            "width": 742.4235100778191,
+            "tabOrder": 12000
+          }
+        },
+        {
+          "visual_id": "553900c736372705485d",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "GDP Growth Rate (WB)"
+            }
+          ],
+          "position": {
+            "x": 355.21661563040874,
+            "y": 380.9836240181068,
+            "z": 10000,
+            "height": 285.2775928637998,
+            "width": 776.6912528291839,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "5ea785f2d318a1d388dc",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Inflation Rate"
+            }
+          ],
+          "position": {
+            "x": 911.047796565038,
+            "y": 193.25256290773532,
+            "z": 6000,
+            "height": 160.12355212355214,
+            "width": 220.86007189455466,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "65482c66000b02e5b60b",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Latest GDP Growth"
+            }
+          ],
+          "position": {
+            "x": 355.21661563040874,
+            "y": 193.25256290773532,
+            "z": 4000,
+            "height": 160.12355212355214,
+            "width": 257.67008387698047,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "87f8133126568d8d2c76",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 189.57156170949276,
+            "z": 13000,
+            "height": 853.9922779922781,
+            "width": 336.81160963919586,
+            "tabOrder": 13000
+          }
+        },
+        {
+          "visual_id": "af5af752e7de20094023",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 336.81160963919586,
+            "y": 0,
+            "z": 0,
+            "height": 189.57156170949276,
+            "width": 1205.5278924244442,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "b662beb6105c057e8900",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 11.043003594727734,
+            "z": 3000,
+            "height": 154.60205032618828,
+            "width": 336.81160963919586,
+            "tabOrder": 3000
+          }
+        },
+        {
+          "visual_id": "bda9902f333d920d7332",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Unemployment Rate Measure"
+            }
+          ],
+          "position": {
+            "x": 1159.515377446412,
+            "y": 380.9836240181068,
+            "z": 11000,
+            "height": 285.2775928637998,
+            "width": 743.5622420450007,
+            "tabOrder": 11000
+          }
+        },
+        {
+          "visual_id": "d6074ae9645b97a5711d",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1579.8772294455991,
+            "y": 9.898980134370921,
+            "z": 2000,
+            "height": 154.42409009618638,
+            "width": 146.50490598868964,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "da55d5a9a6d528958c38",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Egypt_Debt_Long",
+              "name": "Government Debt %"
+            }
+          ],
+          "position": {
+            "x": 1431.9094661163629,
+            "y": 193.25256290773532,
+            "z": 8000,
+            "height": 160.12355212355214,
+            "width": 220.86007189455466,
+            "tabOrder": 8000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "b6b160444d32800122d5",
+      "page_name": "Economic Impact Analysis",
+      "visual_count": 14,
+      "visuals": [
+        {
+          "visual_id": "0dc87c6facb9031e8381",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 13000,
+            "height": 179.07435635437778,
+            "width": 395.19857954069585,
+            "tabOrder": 13000
+          }
+        },
+        {
+          "visual_id": "2c21f956dac50474a540",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Economic Events",
+              "name": "Event"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 328.783201913706,
+            "z": 9000,
+            "height": 232.97882519712942,
+            "width": 307.0094799326659,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "3234a779de8800782b09",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1515.1515151515152,
+            "y": 0,
+            "z": 1000,
+            "height": 197.84543325526934,
+            "width": 184.3559718969555,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "37c2645d2c43581aa051",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.2121212121212,
+            "y": 0,
+            "z": 2000,
+            "height": 197.84543325526934,
+            "width": 197.84543325526934,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "3f86e3b94c300b50e828",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 395.1515151515152,
+            "y": 0,
+            "z": 0,
+            "height": 179.3939393939394,
+            "width": 1066.6666666666667,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "460b4eb3ecbd20dd7b5a",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Actual GDP Growth"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Expected GDP Growth"
+            }
+          ],
+          "position": {
+            "x": 324.428457517498,
+            "y": 341.8474351023301,
+            "z": 3000,
+            "height": 296.12261894214583,
+            "width": 988.5269779392221,
+            "tabOrder": 3000
+          }
+        },
+        {
+          "visual_id": "7869487ee74be26e44a1",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 614.0189598653318,
+            "z": 12000,
+            "height": 465.95765039425885,
+            "width": 307.0094799326659,
+            "tabOrder": 12000
+          }
+        },
+        {
+          "visual_id": "880eb7a63a00016d5200",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "GDP Growth Deviation"
+            }
+          ],
+          "position": {
+            "x": 72.03813696601306,
+            "y": 191.4697850938768,
+            "z": 4000,
+            "height": 132.70183125318195,
+            "width": 424.6458600101822,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "cc2a088dd2a53c15d186",
+          "visual_type": "tableEx",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Economic Events",
+              "name": "Event"
+            },
+            {
+              "kind": "column",
+              "table": "Economic Events",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Pre-Event GDP Growth"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Lowest GDP Growth During Event"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Post-Event GDP Growth"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Recovery Time (Years)"
+            }
+          ],
+          "position": {
+            "x": 324.428457517498,
+            "y": 664.0985204217241,
+            "z": 6000,
+            "height": 182.89926464073713,
+            "width": 988.5269779392221,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "cc580419936a07c04091",
+          "visual_type": "clusteredColumnChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Estimated Negative Impact"
+            }
+          ],
+          "position": {
+            "x": 1332.5517852396563,
+            "y": 341.8474351023301,
+            "z": 5000,
+            "height": 296.12261894214583,
+            "width": 563.9393993089394,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "e603f589c072a007352b",
+          "visual_type": "clusteredColumnChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Event Comparison",
+              "name": "Event"
+            },
+            {
+              "kind": "column",
+              "table": "Event Comparison",
+              "name": "Period"
+            },
+            {
+              "kind": "column",
+              "table": "Economic Events",
+              "name": "Event"
+            },
+            {
+              "kind": "measure",
+              "table": "Event Comparison",
+              "name": "Event GDP Growth"
+            }
+          ],
+          "position": {
+            "x": 1332.5517852396563,
+            "y": 655.3890316293081,
+            "z": 7000,
+            "height": 402.8138566492425,
+            "width": 563.9393993089394,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "e93a3f76034551d67455",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Economic Stability Index"
+            }
+          ],
+          "position": {
+            "x": 610.4284237646369,
+            "y": 195.26126598682487,
+            "z": 11000,
+            "height": 128.91035036023388,
+            "width": 453.0819667072926,
+            "tabOrder": 11000
+          }
+        },
+        {
+          "visual_id": "eb25d20520e93a75104c",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "GDP Growth Volatility"
+            }
+          ],
+          "position": {
+            "x": 324.428457517498,
+            "y": 866.5941348453973,
+            "z": 8000,
+            "height": 191.60875343315317,
+            "width": 988.5269779392221,
+            "tabOrder": 8000
+          }
+        },
+        {
+          "visual_id": "ed62f521a31e814e0996",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "Average GDP Growth"
+            }
+          ],
+          "position": {
+            "x": 1150.7144510097348,
+            "y": 199.0527468797729,
+            "z": 10000,
+            "height": 128.91035036023388,
+            "width": 464.4564093861368,
+            "tabOrder": 10000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "7053f92006e5e5375b32",
+      "page_name": "Economic Intelligence",
+      "visual_count": 13,
+      "visuals": [
+        {
+          "visual_id": "0be9f1818d0a61f1c131",
+          "visual_type": "textbox",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 224.23707400764252,
+            "z": 8000,
+            "height": 40.24767995008968,
+            "width": 275.9840910863293,
+            "tabOrder": 8000
+          }
+        },
+        {
+          "visual_id": "0e9bdc30a69c34314140",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 336.81160963919586,
+            "y": 0,
+            "z": 6000,
+            "height": 198.7740647050992,
+            "width": 1177.9203834376249,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "1706f5966ef8fd7771b5",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Inflation Insight"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 450.3907042033846,
+            "z": 10000,
+            "height": 150,
+            "width": 255,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "3c41881167b285669bee",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1515.1515151515152,
+            "y": 0,
+            "z": 0,
+            "height": 197.84543325526934,
+            "width": 184.3559718969555,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "3da54b208274b233db05",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 826.7521224731557,
+            "z": 12000,
+            "height": 225.8171711495527,
+            "width": 255.67729295445224,
+            "tabOrder": 12000
+          }
+        },
+        {
+          "visual_id": "467f39e326301e12c1cc",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Purchasing Power Insight"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 638.2132106371364,
+            "z": 11000,
+            "height": 150,
+            "width": 255,
+            "tabOrder": 11000
+          }
+        },
+        {
+          "visual_id": "4a0abdb21cd0c0de0aad",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.2121212121212,
+            "y": 0,
+            "z": 1000,
+            "height": 197.84543325526934,
+            "width": 197.84543325526934,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "6b4766efb254bd725317",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 20.245506590334177,
+            "z": 7000,
+            "height": 160.12355212355214,
+            "width": 336.81160963919586,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "8b5ca94bebb67239693e",
+          "visual_type": "clusteredBarChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "DimYear",
+              "name": "Economic Performance Score"
+            }
+          ],
+          "position": {
+            "x": 275.9840910863293,
+            "y": 390.9774623722998,
+            "z": 5000,
+            "height": 672.7112220229276,
+            "width": 812.6198237541918,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "9296346319a3a8ca095d",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Purchasing Power Index"
+            }
+          ],
+          "position": {
+            "x": 1107.7694767215162,
+            "y": 655.462216330032,
+            "z": 3000,
+            "height": 396.7271309365983,
+            "width": 812.6198237541918,
+            "tabOrder": 3000
+          }
+        },
+        {
+          "visual_id": "942874584c0ab50cb3a5",
+          "visual_type": "tableEx",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "GDP vs Inflation Correlation"
+            },
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "GDP vs Unemployment Correlation"
+            },
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Inflation vs Unemployment Correlation"
+            }
+          ],
+          "position": {
+            "x": 276.07508986819334,
+            "y": 224.54107309279726,
+            "z": 2000,
+            "height": 111.14960049582069,
+            "width": 813.0387443675774,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "cae3d98194760d836d10",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimDate",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_USD_Exchange_Rates",
+              "name": "Average Selling Rate 2"
+            },
+            {
+              "kind": "measure",
+              "table": "Economic",
+              "name": "Inflation Rate2"
+            }
+          ],
+          "position": {
+            "x": 1107.7694767215162,
+            "y": 224.23707400764252,
+            "z": 4000,
+            "height": 413.9761366294939,
+            "width": 812.6198237541918,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "f00396a943f6c8ac8875",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "Egypt_GDP_Growth_WB",
+              "name": "GDP Growth Volatility"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 297.06620915542385,
+            "z": 9000,
+            "height": 128.4092646026671,
+            "width": 254.90197301723467,
+            "tabOrder": 9000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "94b16614c96036379679",
+      "page_name": "External Trade & Global Competitiveness",
+      "visual_count": 13,
+      "visuals": [
+        {
+          "visual_id": "22093fbe85e3bd9f91cf",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.3323253984172,
+            "y": 0,
+            "z": 1000,
+            "height": 180.09534241503263,
+            "width": 197.1570064332989,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "28140b9f56a3c8d170e9",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Total Merchandise Imports"
+            }
+          ],
+          "position": {
+            "x": 765.8791403755072,
+            "y": 197.1570064332989,
+            "z": 5000,
+            "height": 157.3464570573443,
+            "width": 318.4843950076367,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "29bd3a49a04b8a93bbad",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear (2)",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Trade Balance (USD bn)"
+            }
+          ],
+          "position": {
+            "x": 22.727356798046866,
+            "y": 731.8208888971092,
+            "z": 11000,
+            "height": 309,
+            "width": 936,
+            "tabOrder": 11000
+          }
+        },
+        {
+          "visual_id": "3849e7e56a70ac8c622b",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear (2)",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Merchandise Imports (USD bn)"
+            },
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Merchandise Exports (USD bn)"
+            }
+          ],
+          "position": {
+            "x": 981.8218136756246,
+            "y": 390.9105369264061,
+            "z": 10000,
+            "height": 309.0920524534374,
+            "width": 920.4579503208981,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "3b01a5e69b62c809da27",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Trade Balance"
+            }
+          ],
+          "position": {
+            "x": 1118.4868634196764,
+            "y": 197.1570064332989,
+            "z": 6000,
+            "height": 155.45071661087027,
+            "width": 348.8162421512211,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "8d13558ffd081575dede",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Total Merchandise Exports"
+            }
+          ],
+          "position": {
+            "x": 428.4373409031303,
+            "y": 197.1570064332989,
+            "z": 4000,
+            "height": 157.3464570573443,
+            "width": 316.5886545611626,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "a13dbf92c6fc554795d2",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 381.8195942071874,
+            "y": 0,
+            "z": 2000,
+            "height": 197.72800414300775,
+            "width": 1154.549725340781,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "a175dd9615f4a793ecb2",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Export Coverage Ratio"
+            }
+          ],
+          "position": {
+            "x": 1497.6349527144819,
+            "y": 193.36552554035083,
+            "z": 7000,
+            "height": 159.24219750381835,
+            "width": 369.6693870624354,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "adb3bf80d7446ff3abf2",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 22.727356798046866,
+            "y": 202.27347550261712,
+            "z": 8000,
+            "height": 152.273290546914,
+            "width": 379.5468585273827,
+            "tabOrder": 8000
+          }
+        },
+        {
+          "visual_id": "d3074835319164dfa913",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 20.245506590334177,
+            "z": 3000,
+            "height": 160.12355212355214,
+            "width": 336.81160963919586,
+            "tabOrder": 3000
+          }
+        },
+        {
+          "visual_id": "e348db891891f4d0e1c8",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1514.6966167327482,
+            "y": 0,
+            "z": 0,
+            "height": 180.09534241503263,
+            "width": 183.8868233079807,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "e406697d7ab275b31eb1",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear (2)",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Merchandise Exports (USD bn)"
+            }
+          ],
+          "position": {
+            "x": 22.748885357688334,
+            "y": 390.52253197364973,
+            "z": 9000,
+            "height": 309.00569277526654,
+            "width": 936.4957805581697,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "e53c603767eed1512eba",
+          "visual_type": "clusteredColumnChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Export Growth Rate (%)"
+            }
+          ],
+          "position": {
+            "x": 982,
+            "y": 732,
+            "z": 12000,
+            "height": 309,
+            "width": 920,
+            "tabOrder": 12000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "d8781bb75a290468a2e0",
+      "page_name": "Labor Market & Economic Opportunities.",
+      "visual_count": 12,
+      "visuals": [
+        {
+          "visual_id": "07b229118bb659708ccd",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Manufacturing_Labor_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Manufacturing_Labor_Indicators",
+              "name": "Manufacturing Value Added (% of GDP)"
+            }
+          ],
+          "position": {
+            "x": 16.5645053920916,
+            "y": 721.4762348555453,
+            "z": 6000,
+            "height": 344.173612035681,
+            "width": 933.1338037544934,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "173f369fc91b7d811fdd",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Labor Force Participation"
+            }
+          ],
+          "position": {
+            "x": 382.9395701877536,
+            "y": 197.1570064332989,
+            "z": 9000,
+            "height": 159.24219750381835,
+            "width": 388.62679152717567,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "44c7072741a90317cca1",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Employment Gap"
+            }
+          ],
+          "position": {
+            "x": 1432.1544430421166,
+            "y": 197.20843266489038,
+            "z": 8000,
+            "height": 159.24219750381835,
+            "width": 371.5651275089094,
+            "tabOrder": 8000
+          }
+        },
+        {
+          "visual_id": "4a5c57f698f1cf134e6b",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Employment Gap (Percentage Points)"
+            }
+          ],
+          "position": {
+            "x": 961.1404063623321,
+            "y": 722.2771101066046,
+            "z": 7000,
+            "height": 345.02476125827303,
+            "width": 942.1830018975918,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "5697aa666cf9e7e8f13c",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Employment_to_Population_Ratio",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Employment_to_Population_Ratio",
+              "name": "SLEMPTOTLSPZSEGY"
+            }
+          ],
+          "position": {
+            "x": 960.7413127413129,
+            "y": 375.46212222074297,
+            "z": 5000,
+            "height": 316.5661030488617,
+            "width": 942.3363067500999,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "b3a73daf3c4bbf2af137",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Labor_Force_Participation",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Labor_Force_Participation",
+              "name": "Labor Force Participation Rate"
+            }
+          ],
+          "position": {
+            "x": 17.06166401826625,
+            "y": 375.3566084018575,
+            "z": 4000,
+            "height": 316.5886545611626,
+            "width": 932.7042996652217,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "b8590329ce9bd89c1485",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 20.245506590334177,
+            "z": 2000,
+            "height": 160.12355212355214,
+            "width": 336.81160963919586,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "c2cf94d2a7e4bbd79153",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Employment-to-Population Ratio"
+            }
+          ],
+          "position": {
+            "x": 890.9980098427931,
+            "y": 197.1570064332989,
+            "z": 10000,
+            "height": 159.24219750381835,
+            "width": 424.6458600101822,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "d1443c73d01649a9d8ca",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 197,
+            "z": 11000,
+            "height": 159,
+            "width": 337,
+            "tabOrder": 11000
+          }
+        },
+        {
+          "visual_id": "e198bd621a37c4fc1836",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1514.7319930768208,
+            "y": 0,
+            "z": 0,
+            "height": 197.84543325526934,
+            "width": 184.3559718969555,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "ea6e8f3633054c80f039",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.2121212121212,
+            "y": 0,
+            "z": 1000,
+            "height": 197.84543325526934,
+            "width": 197.84543325526934,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "f0a7edd531ab22d30289",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 382.8241246172281,
+            "y": 0,
+            "z": 3000,
+            "height": 185.8905605112502,
+            "width": 1131.9078684595927,
+            "tabOrder": 3000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "5ab0f66ceed9472627aa",
+      "page_name": "Air Quality & Environmental Pollution",
+      "visual_count": 12,
+      "visuals": [
+        {
+          "visual_id": "049780158cb6ee317072",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Air_Pollutant_Emissions",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 197,
+            "z": 8000,
+            "height": 164,
+            "width": 337,
+            "tabOrder": 8000
+          }
+        },
+        {
+          "visual_id": "0ca1059bd9fa81b10a44",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.2121212121212,
+            "y": 0,
+            "z": 0,
+            "height": 197.84543325526934,
+            "width": 197.84543325526934,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "110ef3e14aac92e93f88",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1514.7319930768208,
+            "y": 0,
+            "z": 1000,
+            "height": 197.84543325526934,
+            "width": 184.3559718969555,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "29558048a9e04c27ce42",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_PM25_Air_Pollution",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_PM25_Air_Pollution",
+              "name": "PM25_Value"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 383.33126372378285,
+            "z": 4000,
+            "height": 327.50632240478535,
+            "width": 960.188990686757,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "51b5e2df5608ba6750a9",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest PM2.5 Level"
+            }
+          ],
+          "position": {
+            "x": 448.46036192927994,
+            "y": 197.24812599379118,
+            "z": 7000,
+            "height": 163.75316120239268,
+            "width": 377.7487695918831,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "535aecc8992432131e60",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Annual Emissions Change (%)"
+            }
+          ],
+          "position": {
+            "x": 1468.1959566896344,
+            "y": 197.24812599379118,
+            "z": 10000,
+            "height": 163.75316120239268,
+            "width": 366.5837813280836,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "5d9aed0ef2d073ae72e6",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Total Air Pollutant Emissions"
+            }
+          ],
+          "position": {
+            "x": 960.188990686757,
+            "y": 197.24812599379118,
+            "z": 9000,
+            "height": 163.75316120239268,
+            "width": 366.5837813280836,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "7e89cd10b28d13888806",
+          "visual_type": "donutChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Air_Pollutant_Emissions_Long",
+              "name": "Pollutant"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Air_Pollutant_Emissions_Long",
+              "name": "Emissions (Gg)"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 733.1675626561672,
+            "z": 6000,
+            "height": 333.0888165366851,
+            "width": 960.188990686757,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "81649526ca5ed66b3f12",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Air_Pollutant_Emissions",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Air_Pollutant_Emissions",
+              "name": "NH3 Emissions (Gg)"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Air_Pollutant_Emissions",
+              "name": "NOx Emissions (Gg)"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Air_Pollutant_Emissions",
+              "name": "SO2 Emissions (Gg)"
+            }
+          ],
+          "position": {
+            "x": 980.6581358370562,
+            "y": 383.33126372378285,
+            "z": 5000,
+            "height": 327.50632240478535,
+            "width": 924.8331945180587,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "b87c50aed1ff7634b03b",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 357.05711622953004,
+            "y": 0,
+            "z": 2000,
+            "height": 196.93356410597792,
+            "width": 1142.9508720543204,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "cad2073f677e4446506a",
+          "visual_type": "clusteredColumnChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Air_Pollutant_Emissions",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Annual Emissions Change (%)"
+            }
+          ],
+          "position": {
+            "x": 980.986819331647,
+            "y": 732.519238450273,
+            "z": 11000,
+            "height": 333.1306084409533,
+            "width": 925.7718013580084,
+            "tabOrder": 11000
+          }
+        },
+        {
+          "visual_id": "d7d4ae314edc515af64b",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 20.245506590334177,
+            "z": 3000,
+            "height": 160.12355212355214,
+            "width": 336.81160963919586,
+            "tabOrder": 3000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "68d9631922d2aa0ed54d",
+      "page_name": "Water Resources & Water Security",
+      "visual_count": 12,
+      "visuals": [
+        {
+          "visual_id": "0f912e7f47b8ba85c39d",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Basic Drinking Water Services (% of population)"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Safely Managed Sanitation Services (% of population)"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Basic Sanitation Services (% of population)"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Safely Managed Drinking Water Services (% of population)"
+            }
+          ],
+          "position": {
+            "x": 996.9415757575757,
+            "y": 667.2756363636364,
+            "z": 5000,
+            "height": 399.1738181818182,
+            "width": 899.6305454545454,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "15ff80007e033d2963e7",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.8094545454546,
+            "y": 0,
+            "z": 1000,
+            "height": 172.77672727272727,
+            "width": 196.608,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "2c8c3613c9752751da65",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 389.24412121212123,
+            "y": 0,
+            "z": 11000,
+            "height": 150.93139393939393,
+            "width": 1126.0276363636365,
+            "tabOrder": 11000
+          }
+        },
+        {
+          "visual_id": "4e972240233e089e1bac",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Agricultural Freshwater Withdrawals (% of total)"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Domestic Freshwater Withdrawals (% of total)"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Industrial Freshwater Withdrawals (% of total)"
+            }
+          ],
+          "position": {
+            "x": 11.915636363636363,
+            "y": 667.2756363636364,
+            "z": 4000,
+            "height": 399.1738181818182,
+            "width": 947.2930909090909,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "4f0ed2ece06f2f8be845",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Water Stress"
+            }
+          ],
+          "position": {
+            "x": 466.69575757575757,
+            "y": 172.77672727272727,
+            "z": 6000,
+            "height": 168.8048484848485,
+            "width": 399.1738181818182,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "6d7769b98de43c513d00",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Renewable Internal Freshwater Resources per Capita (m³/person)"
+            }
+          ],
+          "position": {
+            "x": 996.9415757575757,
+            "y": 363.4269090909091,
+            "z": 3000,
+            "height": 289.9471515151515,
+            "width": 899.6305454545454,
+            "tabOrder": 3000
+          }
+        },
+        {
+          "visual_id": "755fe43be2c26dcd5b03",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1515.2717575757576,
+            "y": 0,
+            "z": 0,
+            "height": 172.77672727272727,
+            "width": 184.69236363636364,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "8903101af8244ea4e117",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Renewable Water per Capita"
+            }
+          ],
+          "position": {
+            "x": 939.3493333333333,
+            "y": 172.77672727272727,
+            "z": 7000,
+            "height": 168.8048484848485,
+            "width": 363.4269090909091,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "b04afdb71f8f93877817",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 20.245506590334177,
+            "z": 10000,
+            "height": 160.12355212355214,
+            "width": 336.81160963919586,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "ba0d9cc96df9236775a3",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Water Stress (% of available freshwater resources)"
+            }
+          ],
+          "position": {
+            "x": 11.915636363636363,
+            "y": 365.4128484848485,
+            "z": 2000,
+            "height": 287.9612121212121,
+            "width": 947.2930909090909,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "cd65fb3254d36e5d9a30",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Water_Indicators",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 39.71878787878788,
+            "y": 188.66424242424242,
+            "z": 9000,
+            "height": 156.88921212121213,
+            "width": 349.5253333333333,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "f40c7904ce265f52d711",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Safely Managed Drinking Water"
+            }
+          ],
+          "position": {
+            "x": 1400.0872727272726,
+            "y": 172.77672727272727,
+            "z": 8000,
+            "height": 168.8048484848485,
+            "width": 417.04727272727274,
+            "tabOrder": 8000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "6e39f6478796b2c3d5f6",
+      "page_name": "Waste Management & Circular Economy",
+      "visual_count": 13,
+      "visuals": [
+        {
+          "visual_id": "013a1d202f970bab98b5",
+          "visual_type": "clusteredBarChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Other Waste Streams",
+              "name": "Indicator"
+            },
+            {
+              "kind": "column",
+              "table": "Other Waste Streams",
+              "name": "Egypt value"
+            }
+          ],
+          "position": {
+            "x": 800.6177606177607,
+            "y": 364.41911862601523,
+            "z": 9000,
+            "height": 380.9836240181068,
+            "width": 1085.8953534815605,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "05f4a977ecec634ff26b",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Waste Recycling Rate"
+            }
+          ],
+          "position": {
+            "x": 1179.7608840367461,
+            "y": 195.09306350685662,
+            "z": 5000,
+            "height": 160.12355212355214,
+            "width": 320.2471042471043,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "18163f18bf3604414d99",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "DimYear",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 53.37451737451738,
+            "y": 195.09306350685662,
+            "z": 11000,
+            "height": 141.71854613233924,
+            "width": 231.9030754892824,
+            "tabOrder": 11000
+          }
+        },
+        {
+          "visual_id": "5381d892876345561ed4",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1515.2717575757576,
+            "y": 0,
+            "z": 0,
+            "height": 172.77672727272727,
+            "width": 184.69236363636364,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "67d92a3506b6a5169d44",
+          "visual_type": "clusteredBarChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Collection & Treatment",
+              "name": "Indicator"
+            },
+            {
+              "kind": "column",
+              "table": "Collection & Treatment",
+              "name": "Egypt value"
+            }
+          ],
+          "position": {
+            "x": 800.6177606177607,
+            "y": 774.8507522300627,
+            "z": 8000,
+            "height": 305.52309945413396,
+            "width": 1085.8953534815605,
+            "tabOrder": 8000
+          }
+        },
+        {
+          "visual_id": "75d0f4a01bac1cadbb55",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.8094545454546,
+            "y": 0,
+            "z": 1000,
+            "height": 172.77672727272727,
+            "width": 196.608,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "9c37f55545dfbeb09e18",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Open Dumping Rate"
+            }
+          ],
+          "position": {
+            "x": 1606.7570230328852,
+            "y": 193.25256290773532,
+            "z": 6000,
+            "height": 160,
+            "width": 280,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "af6ffbde4f97f66b78fc",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Waste Collection Coverage"
+            }
+          ],
+          "position": {
+            "x": 760.1267474370924,
+            "y": 193.25256290773532,
+            "z": 4000,
+            "height": 160.12355212355214,
+            "width": 322.0876048462256,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "c8ac22ac39032edb3007",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 373.62162162162167,
+            "y": 0,
+            "z": 12000,
+            "height": 193.25256290773532,
+            "width": 1141.1103714551991,
+            "tabOrder": 12000
+          }
+        },
+        {
+          "visual_id": "ceab58138f062186dfa5",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "MSW Generation",
+              "name": "Total MSW Generated"
+            }
+          ],
+          "position": {
+            "x": 336.81160963919586,
+            "y": 195.09306350685662,
+            "z": 3000,
+            "height": 160.12355212355214,
+            "width": 320.2471042471043,
+            "tabOrder": 3000
+          }
+        },
+        {
+          "visual_id": "d9ab7677b5e074869b39",
+          "visual_type": "donutChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Waste Composition",
+              "name": "Indicator"
+            },
+            {
+              "kind": "column",
+              "table": "Waste Composition",
+              "name": "Egypt value"
+            }
+          ],
+          "position": {
+            "x": 16.5645053920916,
+            "y": 364.41911862601523,
+            "z": 7000,
+            "height": 380.9836240181068,
+            "width": 743.5622420450007,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "e3ae074b994b5030bdcb",
+          "visual_type": "donutChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Workforce Gender",
+              "name": "Gender"
+            },
+            {
+              "kind": "column",
+              "table": "Workforce Gender",
+              "name": "Workers"
+            }
+          ],
+          "position": {
+            "x": 16.5645053920916,
+            "y": 774.8507522300627,
+            "z": 10000,
+            "height": 305.52309945413396,
+            "width": 743.5622420450007,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "e6e4eeb8d955aa86d501",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 20.245506590334177,
+            "z": 2000,
+            "height": 160.12355212355214,
+            "width": 336.81160963919586,
+            "tabOrder": 2000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "50896ec51d20d97c25f0",
+      "page_name": "Human Development & Quality of Life",
+      "visual_count": 12,
+      "visuals": [
+        {
+          "visual_id": "072bf6b108722f561b13",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Life Expectancy"
+            }
+          ],
+          "position": {
+            "x": 936.814804952736,
+            "y": 196.93356410597792,
+            "z": 9000,
+            "height": 160,
+            "width": 337,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "470bc517fa37b720b8df",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 33.1290107841832,
+            "y": 196.93356410597792,
+            "z": 8000,
+            "height": 160,
+            "width": 337,
+            "tabOrder": 8000
+          }
+        },
+        {
+          "visual_id": "50a948a5785856d9e478",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Maternal Mortality Ratio (deaths per 100,000 live births) "
+            }
+          ],
+          "position": {
+            "x": 986.5083211290108,
+            "y": 708.5927306616962,
+            "z": 7000,
+            "height": 355.21661563040874,
+            "width": 920.2502995606445,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "597e27ee6a2312298b81",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1515.2717575757576,
+            "y": 0,
+            "z": 0,
+            "height": 172.77672727272727,
+            "width": 184.69236363636364,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "7bfa5e41a8fc155be3a6",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.8094545454546,
+            "y": 0,
+            "z": 1000,
+            "height": 172.77672727272727,
+            "width": 196.608,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "92f726172db90f359a4b",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest HDI"
+            }
+          ],
+          "position": {
+            "x": 428.8366395952603,
+            "y": 196.93356410597792,
+            "z": 4000,
+            "height": 160,
+            "width": 337,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "ade8f75173e81355af2d",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Maternal Mortality"
+            }
+          ],
+          "position": {
+            "x": 1439.2714685128478,
+            "y": 196.93356410597792,
+            "z": 10000,
+            "height": 160,
+            "width": 337,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "ae1c576e314b86ee06a4",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Human Development Index (value) "
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 403.0696312075623,
+            "z": 3000,
+            "height": 272.39408866995075,
+            "width": 960.7413127413129,
+            "tabOrder": 3000
+          }
+        },
+        {
+          "visual_id": "b00c3f19d9a14e356c05",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "HDI Male"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "HDI female"
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 708.5927306616962,
+            "z": 6000,
+            "height": 355.21661563040874,
+            "width": 960.7413127413129,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "c7f1a6c7f2c215477fbe",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Life Expectancy at Birth (years) "
+            }
+          ],
+          "position": {
+            "x": 986.5083211290108,
+            "y": 403.0696312075623,
+            "z": 5000,
+            "height": 272.39408866995075,
+            "width": 920.2502995606445,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "d0b3eafcd75f05a11e34",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 20.245506590334177,
+            "z": 2000,
+            "height": 160.12355212355214,
+            "width": 336.81160963919586,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "d7a3f7f2f121f378a9cc",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 384.8436404431356,
+            "y": 5.7439349319870985,
+            "z": 11000,
+            "height": 158.91553311830972,
+            "width": 1129.6405366241293,
+            "tabOrder": 11000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "f3fca99e8518cd63d5d5",
+      "page_name": "Education & Gender Equality.",
+      "visual_count": 12,
+      "visuals": [
+        {
+          "visual_id": "56fa8914355a3326efa6",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1515.2717575757576,
+            "y": 0,
+            "z": 0,
+            "height": 172.77672727272727,
+            "width": 184.69236363636364,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "e2c700e6fd63ab9ccb17",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.8094545454546,
+            "y": 0,
+            "z": 1000,
+            "height": 172.77672727272727,
+            "width": 196.608,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "f50b999920068474da74",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 20.245506590334177,
+            "z": 2000,
+            "height": 160.12355212355214,
+            "width": 336.81160963919586,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "88fe0cb58d33f37672c7",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Primary_Education_Enrollment",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_Primary_Education_Enrollment",
+              "name": "Primary Education Enrollment"
+            }
+          ],
+          "position": {
+            "x": 18.882827506723014,
+            "y": 394.651094890511,
+            "z": 3000,
+            "height": 319.1197848636189,
+            "width": 923.3702650787553,
+            "tabOrder": 3000
+          }
+        },
+        {
+          "visual_id": "716725bbef3eb5aa2a90",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Primary_Education_Enrollment",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Gender Development Index (value)"
+            }
+          ],
+          "position": {
+            "x": 959.2476373415291,
+            "y": 394.651094890511,
+            "z": 4000,
+            "height": 319.1197848636189,
+            "width": 944.1413753361506,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "da5334e62bfd0deb651f",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Mean Years of Schooling, female (years) "
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Mean Years of Schooling, male (years) "
+            }
+          ],
+          "position": {
+            "x": 19.485860276627612,
+            "y": 733.9674037529734,
+            "z": 5000,
+            "height": 322.59924235750157,
+            "width": 922.3307197603735,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "6ef11f4a2498fdadd4a6",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Share of seats in parliament, female (% held by women)"
+            }
+          ],
+          "position": {
+            "x": 959.1373447273369,
+            "y": 736.1324993392653,
+            "z": 6000,
+            "height": 320.4341467712096,
+            "width": 943.9816756232931,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "b4c48f37078065b043d0",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Primary Education Enrollment"
+            }
+          ],
+          "position": {
+            "x": 452.50497753501895,
+            "y": 194.8586027662761,
+            "z": 7000,
+            "height": 168.87745573077262,
+            "width": 337.75491146154525,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "e3757d9bca556e97d592",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Gender Development Index"
+            }
+          ],
+          "position": {
+            "x": 959.1373447273369,
+            "y": 194.8586027662761,
+            "z": 8000,
+            "height": 168.87745573077262,
+            "width": 337.75491146154525,
+            "tabOrder": 8000
+          }
+        },
+        {
+          "visual_id": "c9659d5255f45a14f304",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Women's Parliamentary Representation"
+            }
+          ],
+          "position": {
+            "x": 1439.7885648841511,
+            "y": 194.8586027662761,
+            "z": 9000,
+            "height": 168.87745573077262,
+            "width": 337.75491146154525,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "07421b0b08ac87efd9be",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Primary_Education_Enrollment",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 33.1290107841832,
+            "y": 196.93356410597792,
+            "z": 10000,
+            "height": 160,
+            "width": 337,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "af9fb91aaa38726cdc4b",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 337.75491146154525,
+            "y": 0,
+            "z": 11000,
+            "height": 158.05197779931285,
+            "width": 1177.8119989428244,
+            "tabOrder": 11000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "f6911955a7c105f76102",
+      "page_name": "EDUCATION & LABOR MARKET INTELLIGENCE",
+      "visual_count": 12,
+      "visuals": [
+        {
+          "visual_id": "7dc905e680e2d28048c4",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Primary_Education_Enrollment",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Primary_Education_Enrollment",
+              "name": "Female unemployment (% of female labor force)"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Primary_Education_Enrollment",
+              "name": "Male unemployment (% of male labor force)"
+            }
+          ],
+          "position": {
+            "x": 13.21797925470611,
+            "y": 400.3159431425279,
+            "z": 0,
+            "height": 317.2315021129466,
+            "width": 929.0351133307722,
+            "tabOrder": 0
+          }
+        },
+        {
+          "visual_id": "11dff188d5eec70080f2",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1515.2717575757576,
+            "y": 0,
+            "z": 1000,
+            "height": 172.77672727272727,
+            "width": 184.69236363636364,
+            "tabOrder": 1000
+          }
+        },
+        {
+          "visual_id": "e600b9b8ba57801b99d6",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 1721.8094545454546,
+            "y": 0,
+            "z": 2000,
+            "height": 172.77672727272727,
+            "width": 196.608,
+            "tabOrder": 2000
+          }
+        },
+        {
+          "visual_id": "3588453570577ee90c7d",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 20.245506590334177,
+            "z": 3000,
+            "height": 160.12355212355214,
+            "width": 336.81160963919586,
+            "tabOrder": 3000
+          }
+        },
+        {
+          "visual_id": "8c7adb62dda0b224bb87",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Women's civil rights index (central estimate)"
+            }
+          ],
+          "position": {
+            "x": 959.1373447273369,
+            "y": 400.542683464012,
+            "z": 4000,
+            "height": 318.26905118491766,
+            "width": 939.6514844507092,
+            "tabOrder": 4000
+          }
+        },
+        {
+          "visual_id": "e21243b51e6f3a3a00f9",
+          "visual_type": "lineChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Year"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Social_Indicators",
+              "name": "Women's civil society participation index (central estimate)"
+            }
+          ],
+          "position": {
+            "x": 12.99057351775174,
+            "y": 742.6277860981412,
+            "z": 5000,
+            "height": 320.4341467712096,
+            "width": 928.8260065192494,
+            "tabOrder": 5000
+          }
+        },
+        {
+          "visual_id": "52301d6e487ac5715616",
+          "visual_type": "lineClusteredColumnComboChart",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Takaful_Karama",
+              "name": "Year"
+            },
+            {
+              "kind": "measure",
+              "table": "Egypt_Takaful_Karama",
+              "name": "Total Takaful & Karama Beneficiaries"
+            },
+            {
+              "kind": "column",
+              "table": "Egypt_Takaful_Karama",
+              "name": "billion"
+            }
+          ],
+          "position": {
+            "x": 959.1373447273369,
+            "y": 742.6277860981412,
+            "z": 6000,
+            "height": 320.4341467712096,
+            "width": 939.6514844507092,
+            "tabOrder": 6000
+          }
+        },
+        {
+          "visual_id": "e9c32dea8c7b548b23c5",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Female Unemployment Rate"
+            }
+          ],
+          "position": {
+            "x": 454.6700731213109,
+            "y": 199.18879393886002,
+            "z": 7000,
+            "height": 160,
+            "width": 337,
+            "tabOrder": 7000
+          }
+        },
+        {
+          "visual_id": "337c05273d2b5e905b13",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Male Unemployment Rate"
+            }
+          ],
+          "position": {
+            "x": 959.1373447273369,
+            "y": 199.18879393886002,
+            "z": 8000,
+            "height": 160.2170733856048,
+            "width": 370.2313452559246,
+            "tabOrder": 8000
+          }
+        },
+        {
+          "visual_id": "41b249642f0c8e4f8656",
+          "visual_type": "cardVisual",
+          "fields": [
+            {
+              "kind": "measure",
+              "table": "CPI Data",
+              "name": "Latest Total Unemployment Rate"
+            }
+          ],
+          "position": {
+            "x": 1515.5669104043698,
+            "y": 199.18879393886002,
+            "z": 9000,
+            "height": 160.2170733856048,
+            "width": 383.22191877367635,
+            "tabOrder": 9000
+          }
+        },
+        {
+          "visual_id": "2790134ffd802777bbdb",
+          "visual_type": "slicer",
+          "fields": [
+            {
+              "kind": "column",
+              "table": "Egypt_Primary_Education_Enrollment",
+              "name": "Year"
+            }
+          ],
+          "position": {
+            "x": 33.1290107841832,
+            "y": 196.93356410597792,
+            "z": 10000,
+            "height": 160,
+            "width": 337,
+            "tabOrder": 10000
+          }
+        },
+        {
+          "visual_id": "4f1d5f55144713a83a1a",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 379.1431234189855,
+            "y": 0,
+            "z": 11000,
+            "height": 173.00705631740115,
+            "width": 1126.3863666622287,
+            "tabOrder": 11000
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "3eedd2555996fca203f9",
+      "page_name": "THANK YOU!",
+      "visual_count": 1,
+      "visuals": [
+        {
+          "visual_id": "b331f5d0e7e8fb5d8925",
+          "visual_type": "image",
+          "fields": [],
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "height": 1080.3738516841966,
+            "width": 1919.6421248835043,
+            "tabOrder": 0
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Visual metadata extracted from PBIX report definition.",
+    "Visual field bindings are captured where available; images/textboxes may not expose analytical fields.",
+    "This catalog does not contain live rendered visual values or guarantee the semantic model's current runtime results."
+  ]
+}

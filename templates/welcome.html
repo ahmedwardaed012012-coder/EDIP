@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome to EDIP</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 50% 40%,
+                #123d55 0%,
+                #061c30 45%,
+                #020b17 100%);
+
+            font-family: Arial, sans-serif;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .background-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: rgba(0, 210, 255, 0.12);
+            filter: blur(120px);
+            border-radius: 50%;
+        }
+
+        .welcome-container {
+            position: relative;
+            width: 90%;
+            max-width: 1100px;
+            text-align: center;
+            padding: 40px 20px;
+            z-index: 2;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #f3c86b;
+            margin-bottom: 20px;
+        }
+
+        .welcome-title {
+            font-size: clamp(35px, 5vw, 65px);
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .welcome-title span {
+            color: #f3c86b;
+        }
+
+        .subtitle {
+            color: #b9d0df;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .robot-container {
+            margin: 10px auto 20px;
+            width: 100%;
+            max-width: 650px;
+            animation: floatRobot 4s ease-in-out infinite;
+        }
+
+        .robot-container img {
+            width: 100%;
+            max-height: 440px;
+            object-fit: contain;
+            filter:
+                drop-shadow(0 0 20px rgba(0, 210, 255, 0.35));
+        }
+
+        @keyframes floatRobot {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .welcome-message {
+            font-size: 17px;
+            color: #d4e7f3;
+            margin: 15px 0 30px;
+        }
+
+        .enter-button {
+            display: inline-block;
+            padding: 17px 55px;
+
+            background: linear-gradient(
+                135deg,
+                #f8dc91,
+                #d9a441
+            );
+
+            color: #061827;
+            text-decoration: none;
+
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 2px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 0 20px rgba(240, 190, 80, 0.3);
+
+            transition: 0.3s ease;
+        }
+
+        .enter-button:hover {
+            transform: translateY(-5px) scale(1.04);
+
+            box-shadow:
+                0 0 35px rgba(240, 190, 80, 0.6);
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #66869b;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        @media(max-width: 600px) {
+            .robot-container img {
+                max-height: 280px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .enter-button {
+                padding: 15px 35px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <main class="welcome-container">
+
+        <div class="logo">
+            EDIP
+        </div>
+
+        <h1 class="welcome-title">
+            Welcome to <span>EDIP!</span>
+        </h1>
+
+        <p class="subtitle">
+            Egypt Development Intelligence Platform
+        </p>
+
+        <div class="robot-container">
+            <img
+                src="{{ url_for('static', filename='images/edip_robot.png') }}"
+                alt="EDIP Welcome Robot"
+            >
+        </div>
+
+        <p class="welcome-message">
+            Hello! I'm your EDIP assistant.<br>
+            Let's explore Egypt's development through intelligence and data.
+        </p>
+
+        <a
+           href="{{ url_for('infographic_intro') }}"
+            class="enter-button"
+        >
+            CONTINUE →
+        </a>
+
+        <div class="footer">
+            INTELLIGENCE BEYOND DATA • EGYPT
+        </div>
+
+    </main>
+
+</body>
+</html>
