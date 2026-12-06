@@ -605,30 +605,44 @@ header {
 
 
 <script>
-// Dashboard Intelligence must open in the machine's external browser
-// because its Power BI content may not render in Visual Studio's embedded browser.
+// Dashboard Intelligence external launch
 document.addEventListener("DOMContentLoaded", function () {
     const launchButton = document.getElementById("launchDashboardExternal");
     if (!launchButton) return;
 
     launchButton.addEventListener("click", async function (event) {
         event.preventDefault();
+
         launchButton.style.pointerEvents = "none";
         launchButton.style.opacity = "0.7";
 
         try {
+            const hostname = window.location.hostname;
+
+            // Railway: navigate directly to the dashboard route
+            if (
+                hostname.endsWith(".up.railway.app") ||
+                (hostname !== "localhost" && hostname !== "127.0.0.1")
+            ) {
+                window.location.href = launchButton.href;
+                return;
+            }
+
+            // Local: keep the existing external browser behavior
             const response = await fetch(launchButton.href, {
                 method: "GET",
                 headers: { "Accept": "application/json" }
             });
+
             const result = await response.json();
 
             if (!response.ok || !result.success) {
                 alert(result.error || "Could not open Dashboard Intelligence externally.");
             }
+
         } catch (error) {
             console.error("External dashboard launch failed:", error);
-            alert("Could not contact EDIP to open the external browser. Make sure the Flask app is running.");
+            alert("Could not open Dashboard Intelligence.");
         } finally {
             launchButton.style.pointerEvents = "";
             launchButton.style.opacity = "";
