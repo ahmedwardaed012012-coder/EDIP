@@ -531,7 +531,6 @@ def cross_domain_analyze_selected():
         }), 500
 
 
-
 # ==========================================
 # OPEN DASHBOARD INTELLIGENCE IN EXTERNAL BROWSER
 # ==========================================
@@ -542,6 +541,10 @@ def open_dashboard_external():
         "dashboard_intelligence",
         _external=True
     )
+
+    # Railway deployment: redirect visitor to the dashboard
+    if os.environ.get("RAILWAY_ENVIRONMENT"):
+        return redirect(dashboard_url)
 
     # Chrome installation paths
     chrome_paths = [
@@ -601,21 +604,3 @@ def open_dashboard_external():
             "success": False,
             "error": str(error)
         }), 500
-
-
-# ==========================================
-# RUN APPLICATION
-# ==========================================
-if __name__ == "__main__":
-
-    def open_login():
-        webbrowser.open_new("http://127.0.0.1:5000/login")
-
-    Timer(1.5, open_login).start()
-
-    app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True,
-        use_reloader=False
-    )
